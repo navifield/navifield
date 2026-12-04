@@ -12,3 +12,7 @@
 ## 用自己的工况查询
 
 [模型选型](model-selection/)、[湍流模型选型](turbulence-selection/)和[设备求解链](device-chains/)目录提供查询用的 JSON 请求。可以修改其中的目标和已知输入，再按[查询说明](../../docs/quick-start.md#按目标量或论文查询)检索候选路线。
+
+## 三维流场视频
+
+[JAXA 着陆构型的外翼与翼尖](jaxa-jsm/README.zh-CN.md)展示同一稳态计算的两种后处理。深色短片演示示踪运动，亮底短片从半模全景转到翼尖，用颜色显示局部速度。
