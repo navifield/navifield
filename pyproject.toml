@@ -16,6 +16,12 @@ dependencies = ["psutil>=5.9", "pydantic>=2.5"]
 [project.optional-dependencies]
 fin = ["numpy>=1.26"]
 plots = ["numpy>=1.26", "pyvista>=0.44", "vtk>=9.2", "matplotlib>=3.8"]
+test = ["pytest>=7.4", "numpy>=1.26"]
+
+[project.urls]
+Homepage = "https://github.com/navifield/navifield"
+Issues = "https://github.com/navifield/navifield/issues"
+Changelog = "https://github.com/navifield/navifield/blob/main/CHANGELOG.md"
 
 [project.scripts]
 navifield = "navifield.local_cli:main"
@@ -25,3 +31,6 @@ include = ["navifield*"]
 
 [tool.setuptools.package-data]
 navifield = ["live_monitor.html", "templates/**/*", "capability_data/*.json", "capability_data/*.txt", "capability_data/features/*.json", "capability_data/suitability/*.json", "capability_data/models/*.json", "capability_data/chains/*.json", "capability_data/targets/*.json", "capability_data/readouts/*.json", "capability_data/papers/*.json", "capability_data/*.sqlite3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
