@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文**
 
+[CFD 后处理 Skill 的真实算例试用](skill-trial/README.zh-CN.md)收录计算域、网格、切面、三维尾迹图、风洞对照，以及这次实跑发现的兼容问题。
+
 ![示踪标记在 JAXA 半模的外翼和翼尖附近沿稳态流线运动](wingtip-preview.gif)
 
 [播放或下载粒子示踪短片 · 8 秒，1.29 MB](wingtip-tracers.mp4?raw=1)
