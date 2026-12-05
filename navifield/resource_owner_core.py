@@ -25,6 +25,8 @@ class ResourceOwner:
         if os.name == 'nt':
             self._windows_create()
         elif os.name == 'posix':
+            if not hasattr(os, 'sched_getaffinity'):
+                raise ValueError('CPU pinning unavailable on this platform')
             if self.memory is not None:
                 raise ValueError('aggregate memory limit unavailable on this platform')
             available = sorted(os.sched_getaffinity(0))
