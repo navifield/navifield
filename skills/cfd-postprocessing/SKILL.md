@@ -41,30 +41,31 @@ Choose planes for a physical reason and state it in the caption. Typical choices
 
 Per plane, show velocity magnitude and pressure (and temperature or the quantity the user cares about), side by side with identical geometry framing. Rules:
 - **Colormaps**: sequential, perceptually uniform for magnitudes (`viridis`, `cividis`; `inferno` for temperature); diverging centred on a meaningful zero for signed quantities (`RdBu_r`/`coolwarm` for gauge pressure or Cp, a velocity component, vorticity). Never `jet`/`rainbow`: they invent boundaries that are not in the data.
-- **Colour limits** fixed and shared across panels that will be compared (same quantity, different planes or cases); diverging maps centred on 0 (an asymmetric range around 0 is fine). Default to the full data range: the extremes are usually the physics (stagnation Cp = 1, suction peak, hot spot), and percentile clipping silently removes exactly those. Clip (e.g. 1st–99th percentile) only when a numerical singularity (corner, sharp edge) washes out the rest of the field, then say so in the caption and mark the colour bar with extend arrows.
+- **Colour limits** fixed and shared across panels that will be compared: the same quantity on planes of the same orientation, or the same plane in different cases. Do not force one range on a wing section and a wake plane: a −3 suction peak on the section turns the whole wake plane white. Diverging maps are centred on 0. Default to the full data range, because the extremes are usually the physics (stagnation Cp = 1, suction peak, hot spot). Clip only when the extremes occupy so few points that they wash out everything else (a slat suction peak, a singular corner): then use the 0.5–99.5 percentiles, put extend arrows on the colour bar and say so in the caption. The script applies exactly this rule.
 - **Non-dimensionalise**: x/L, U/U_ref, Cp = (p − p_ref)/(½ρU_ref²), θ = (T − T_ref)/ΔT. Label colour bars with symbol and unit, e.g. `|U|/U∞ (–)` or `p (Pa)`.
 - Overlay geometry (solid bodies in grey) and a few contour lines on top of the colour field when gradients matter.
-- Equal aspect ratio. Crop to the region of interest; a full 50D domain makes a 1D cylinder invisible.
+- Equal aspect ratio. **Crop to the physics**: a section through a body is framed around the body's cut (about 0.6 body sizes upstream, 1.6 downstream to show the wake, 0.8 to the sides); a cross-flow wake plane is framed around where the flow differs from the free stream. A full 50D domain, or a 3-chord wing in a 30-chord box, shows nothing.
+- For an inclined free stream (an aircraft at incidence), plot secondary flow on cross-flow planes *relative to the free stream*; otherwise the free stream's own cross-component sweeps every line across the plane and hides the vortices.
 
 ### 5. Streamlines
 
 Streamlines show topology (separation, recirculation, vortices, jets); they are only as good as their seeding.
-- **2D / planes through the main flow**: seed a rake just inside the upstream edge so each line runs continuously through the field, plus extra seeds wherever the flow reverses so recirculation bubbles are drawn. Automatic density seeding (matplotlib's default) chops lines into fragments that form false seams, and its one-arrow-per-line puts arrows in a column that looks like a flow feature; leave arrows off and show the flow direction in the domain figure instead.
+- **2D / planes through the main flow**: seed along every edge where flow enters (with incidence that includes the lower edge) so each line runs continuously through the field, plus extra seeds wherever the flow reverses so recirculation bubbles are drawn; let lines stop where they would merge into another, instead of piling up into bands. Automatic density seeding (matplotlib's default) chops lines into fragments that form false seams, and its one-arrow-per-line puts arrows in a column that looks like a flow feature; leave arrows off and show the flow direction in the domain figure instead.
 - **Cross-flow planes**: plot secondary-flow streamlines (in-plane components) only if they are a meaningful fraction of |U|; here automatic seeding is right, because vortices have no inlet.
 - **3D**: seed deliberately — a line or rake upstream across the inlet for through-flow, a small sphere or disk inside recirculation zones, a plane just downstream of a body for wake vortices. Integrate both directions, enough length to cross the region of interest, render as tubes coloured by |U| with the body shown.
 - Check the result: lines should not stop in mid-flow (raise max length / step count), should not leave the domain through walls, and should show the separation/reattachment you expect from the contours. If streamlines contradict the contours, investigate before publishing.
 - For unsteady flow say whether these are instantaneous streamlines or of the mean field.
 
-### 5b. Combined 3D streamlines and cross-sections (vehicles, wheels, wings, bluff bodies)
+### 5b. 3D views of external flows (aircraft, cars, wheels, wings, buildings)
 
-For external aerodynamics (a full car, an F1 tyre or front wing, a building, a wing tip) the paper figure is a single 3D view combining three things, because each alone hides something: streamtubes show where the flow goes, wake cross-sections show what it lost, and the body surface shows where the loads come from. Make that view, *and* the same cross-sections as flat 2D figures, which carry the quantitative detail.
-- **Seed at the feature, not the inlet**: a rake or box just ahead of the component (tyre, front-wing endplate, mirror, wing tip), or a small box at a separation line or contact patch. Seeds across the whole inlet of a full-car domain fill the picture with straight lines that never touch the car. For a full vehicle use several seed regions (front wing, front tyres, floor edge, rear wing tips) rather than one big rake.
-- **Wake planes, normal to the flow**, just behind the component and further downstream (for example 0.25 and 1.5 component lengths behind; for a car, at the front axle, mid-floor, rear axle and one car length behind).
-- **Colour by total-pressure coefficient Cp0** (1 in undisturbed flow, lower where energy was lost: wakes, separated flow, vortex cores). This is the standard vehicle-wake quantity. Use **streamwise vorticity ω·L/U** (diverging map) to find vortex cores and their sense of rotation. Show Cp0 and vorticity side by side on the 2D versions of the planes.
-- **Draw only the part of each plane that differs from the free stream** (Cp0 a few percent below its free-stream value, or |ω| above a small fraction of its maximum), inside a faint frame marking the plane's extent. Full opaque planes hide the body and every plane behind them.
-- **One colour scale for streamtubes and planes** when they show the same quantity, so a streamline turning dark as it passes through a vortex core reads directly. Colour the body by Cp with its own diverging scale.
-- **Render planes unlit**: shading changes their colours, so they no longer match the colour bar.
-- **Two views**: from upstream (body and seeds visible) and from downstream (the wake and its vortices). Add a side view when vertical motion matters (ride height, diffuser).
+The 3D figure is the one readers remember, and the one most often done badly: a grey half-body with a dozen lines and two opaque rectangles. Good aerodynamics papers and workshop reports (high-lift, vehicle and wind-energy CFD) build it from the same elements:
+- **The whole body, coloured by surface Cp.** Mirror a half model about its symmetry plane (a patch named `sym*`); a half aircraft looks broken. Use a diverging map centred on 0 so suction (blue) and stagnation (red) read at once, with smooth shading and some specular light so the shape reads.
+- **Many streamlines, draped over the body**, not a few rakes. Seed just upstream of area-weighted points on every component (share seeds equally between patches, so slats, flaps and nacelles get lines too, not just the fuselage), and integrate forward. The lines then hug each surface, show suction peaks as fast colours and roll into the tip vortices. Seeds across the inlet of a large domain mostly miss the body.
+- **Vortex cores**: seed small discs at the vortex cores found on the first wake plane (local maxima of streamwise vorticity) and integrate both ways, so the tip and flap-edge vortices appear as twisted ropes. Add a Q-criterion iso-surface, translucent, as the vortex skeleton (level about 10% of the strong-vortex Q; ignore slow near-wall flow when picking it).
+- **Wake planes normal to the flow**, starting just behind the trailing edge of the outer (widest) part of the body, not behind the fuselage tail. Colour by Cp0 (paper style) or streamwise vorticity (showcase style), with opacity fading to zero where the flow equals the free stream: no stair-step cut-outs, no opaque rectangles hiding the body.
+- **Frame the body, not the domain.** Clip streamlines to a box from just ahead of the body to the last wake plane; aim the camera at the body and the planes; 3/4 views from above-behind (the wake) and above-front (the suction side).
+- **Two styles**: a white "paper" figure for the article, and a dark-gradient "showcase" figure (posters, talks, the cover image) with the vortex surfaces. Both carry the same colour bars with symbols. VTK fonts lack Greek letters and `|`, so write titles in ASCII (speed / U, vorticity_x L/U).
+- Show the same wake planes as 2D figures (Cp0 and vorticity side by side, with secondary-flow streamlines) for the quantitative detail.
 
 ### 6. Quantitative figures
 
@@ -89,20 +90,18 @@ python scripts/cfd_figures.py RESULT --out figures \
   --seed-line "x=-0.15,y=-0.1:0.1,z=mid,n=40"
 ```
 
-What it draws: the domain (3D view from upstream with boundary groups, or an in-plane sketch for 2D cases), the mesh on the first plane as real cell edges with an overview and a close-up around the body, |U|/U and Cp (or p − p_ref) on each plane with shared full-range limits and the solid regions in grey, rake-seeded in-plane streamlines, and 3D streamtubes from the seed line. Boundary groups come from the solver's patches when the format has them (OpenFOAM), otherwise they are guessed from the bounding box (upstream/downstream face, lateral boundaries, body) — rename them from the case files in your captions.
+What it draws: the domain with boundary groups and the free-stream direction beside the body coloured by patch (or an in-plane sketch for 2D cases); the mesh on the first plane with an overview, the body section and a near-wall close-up at the leading edge; |U|/U and Cp on planes along the flow and Cp0 and streamwise vorticity on cross-flow planes, resampled on a regular grid (robust for polyhedral meshes), cropped to the body or wake, with streamlines; and the 3D views of section 5b. Boundary groups come from the solver's patches when the format has them (OpenFOAM), otherwise they are guessed from the bounding box (upstream/downstream face, lateral boundaries, body) — rename them from the case files in your captions.
 
 Use it as the starting point, then adjust planes, seeds and crops for the physics — the defaults are generic, the paper figure is not. `--crop` (in units of L) matters most: a full domain makes the body tiny. Run `python scripts/cfd_figures.py --help` for all options. Dependencies: `pip install "navifield[plots]"` (or `pip install pyvista vtk matplotlib numpy`).
 
-For the combined 3D view (section 5b), for example an isolated tyre with D = 0.66 m at 50 m/s:
+For an aircraft half model at incidence (the free-stream direction is measured on the inlet, so `--flow-axis` is just the main axis):
 
 ```bash
-python scripts/cfd_figures.py case/ --out figs --length 0.66 --velocity 50 --density 1.2 \
-  --flow-axis x --plane y:0 --plane x:0.5 --plane-fields speed,cp0,vortx \
-  --seed-box "x=-0.6:-0.55,y=-0.35:0.35,z=0.03:0.75,n=150" \
-  --composite-plane x:0.5 --composite-plane x:1.4 --composite-view upstream,downstream
+python scripts/cfd_figures.py case.vtm --out figs --length 0.53 --velocity 60.4 --density 1.13 \
+  --p-ref 99685 --flow-axis x --plane y:-1.77 --plane x:3.9 --plane x:4.4
 ```
 
-`--seed-box` and `--seed-line` repeat, one per feature. `--composite-field` picks cp0 (default), vortx, speed or cp. `--composite-crop "y=a:b,z=c:d"` sets the wake-plane region (default: one body size around the body). `--plane-threshold` changes what counts as "differs from the free stream". `--stream-color grey|speed` decouples the streamtube colour from the planes. Without `--composite-plane` and with a body, two wake planes are chosen automatically.
+Everything else is chosen from the geometry: span stations through the body and wake planes behind it when no `--plane` is given, crops around the body section or the wake, draped seeds (`--seeds`, default 180) plus vortex-core seeds, mirroring when a `sym*` patch exists (`--mirror off|y`), and four 3D images (`--styles paper,showcase` × `--views rear,front`; also `side`, `top`). Override with `--wake-plane x:4.2` (repeatable), `--wake-crop "y=a:b,z=c:d"` (m), `--wake-field cp0|vortx|speed`, `--seed-line`/`--seed-box` (one per feature, replacing the draped seeds), `--q-level`, `--crop` (units of L, applies to every 2D plane) and `--plane-fields`. Surface Cp comes from the wall patches' pressure, so load data that keeps them (OpenFOAM case, or a `.vtm` with the volume and named patch blocks).
 
 A one-cell-thick 2D case (e.g. OpenFOAM `empty` front/back) is detected automatically (or pass `--two-d`): the mid-plane only, no 3D streamtubes. Pass `--kinematic-pressure` for OpenFOAM incompressible solvers so Cp uses p/ρ correctly. The script's `p_ref` default is the mean on the upstream face, which is not the free-stream value when the inlet is close to a body; pass `--p-ref` when you know it.
 

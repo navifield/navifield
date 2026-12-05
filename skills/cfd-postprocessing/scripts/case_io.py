@@ -22,6 +22,15 @@ def _foam_reader(path: Path):
     return reader
 
 
+def _named_blocks(multi, prefix=""):
+    for i, block in enumerate(multi):
+        name = multi.get_block_name(i) or f"{prefix}block{i}"
+        if isinstance(block, pv.MultiBlock):
+            yield from _named_blocks(block, name + "/")
+        elif block is not None and block.n_cells:
+            yield name, block
+
+
 def load(path, time=None):
     """Return (volume, patches, info). patches maps patch name -> PolyData (may be empty)."""
     path = Path(path)
@@ -51,8 +60,15 @@ def load(path, time=None):
     else:
         data = pv.read(str(path))
         if isinstance(data, pv.MultiBlock):
-            blocks = [b for b in data.recursive_iterator() if b is not None and b.n_cells]
-            volume = max(blocks, key=lambda b: b.n_cells).cast_to_unstructured_grid()
+            # The volume is the largest non-surface block; named surface blocks are boundary
+            # patches (ParaView / foamToVTK exports keep patch names as block names).
+            named = list(_named_blocks(data))
+            solids = [(n, b) for n, b in named if not isinstance(b, pv.PolyData)] or named
+            vol_name, volume = max(solids, key=lambda nb: nb[1].n_cells)
+            volume = volume.cast_to_unstructured_grid()
+            for name, block in named:
+                if block is not volume and isinstance(block, pv.PolyData) and name != vol_name:
+                    patches[name] = block
         else:
             volume = data
     if not isinstance(volume, pv.UnstructuredGrid):

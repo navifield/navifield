@@ -9,7 +9,8 @@ Go through this after looking at every image.
 ## Field figures
 - [ ] Each plane has a stated physical reason (symmetry plane, station x/D = …, location of maximum …).
 - [ ] Perceptually uniform sequential map for magnitudes, diverging map centred on zero for signed quantities, no jet/rainbow.
-- [ ] Comparable panels share colour limits; limits printed in the manifest/caption; robust clipping disclosed.
+- [ ] Planes of the same orientation share colour limits (a wing section and a wake plane do not); limits in the manifest/caption; clipping disclosed with extend arrows.
+- [ ] Each plane is cropped to the body section or the wake, so the feature fills the panel.
 - [ ] Colour bars carry symbol and unit (or "–" for non-dimensional).
 - [ ] Axes non-dimensional where a reference scale exists; equal aspect; cropped to the region of interest; solid bodies shown.
 - [ ] No empty/flat slices; pressure reference stated (gauge vs absolute, kinematic vs Pa).
@@ -20,11 +21,12 @@ Go through this after looking at every image.
 - [ ] Topology agrees with the contours (separation/reattachment where |U| shows it).
 - [ ] Instantaneous vs mean field stated for unsteady runs.
 
-## Combined 3D views (external aerodynamics)
-- [ ] Seeds placed at the components of interest (named in the caption), not only across the inlet.
-- [ ] Wake planes show only the region that differs from the free stream, inside a frame; the body is not hidden.
-- [ ] Streamtubes and planes share one colour scale when they show the same quantity; body Cp has its own.
-- [ ] Planes rendered unlit; both an upstream and a downstream view; the same planes also shown as 2D figures with Cp0 and vorticity.
+## 3D views (external aerodynamics)
+- [ ] Whole body visible and coloured by surface Cp; a half model mirrored about its symmetry plane.
+- [ ] Streamlines cover every component (draped seeds shared between patches) and the vortex cores; they start just ahead of the body and end at the last wake plane, not at the domain edge.
+- [ ] Wake planes start behind the outer trailing edge and fade to transparent in the free stream; nothing opaque hides the body.
+- [ ] Camera frames the body and wake, not the domain; both a rear and a front view; colour-bar titles legible (ASCII).
+- [ ] The same wake planes shown as 2D figures with Cp0 and vorticity.
 
 ## Numbers
 - [ ] Profiles at the same stations as planes, compared with cited reference data.

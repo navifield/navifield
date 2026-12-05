@@ -30,6 +30,10 @@ All scripts in this skill accept anything `pyvista.read` can open, plus the spec
 - `navifield show --project P --rid r001 --full` prints the run record: program, arguments, exit code, input snapshot. Use it to state the solver, version and run ID in captions. The record itself is `.navifield/runs/<rid>/manifest.json`; the native log is `result/<rid>/native.log`.
 - `navifield report --project P --rid r001 --plots` draws the residual and monitor history into `report/<rid>/`: use it for the convergence check in step 1 and keep field figures beside it, e.g. in `report/<rid>/figures/`.
 
+## Exported VTK (.vtm, .vtu)
+- Keep the wall patches when exporting: a `.vtm` whose largest block is the volume and whose surface blocks carry patch names (`foamToVTK`, ParaView "Save Data" of a multiblock) gives surface Cp, patch-coloured geometry and symmetry detection. A lone `.vtu` volume only allows a guessed, stair-stepped body.
+- Name the symmetry patch `sym…` (OpenFOAM `symmetryPlane` does) so half models are mirrored in 3D views.
+
 ## Field-location and naming pitfalls
 - Point vs cell data: slices and streamlines need point data; integrals and min/max should use cell data.
 - Vector fields may be split (`Ux`, `Uy`, `Uz`) — assemble them before computing magnitudes.
