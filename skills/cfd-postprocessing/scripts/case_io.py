@@ -104,19 +104,22 @@ def ensure_vector(mesh, base):
 def classify_boundary(volume, flow_axis: int, tol=1e-6):
     """Split the outer surface into named groups when the format has no patches.
 
-    Faces on the min/max planes of the flow axis are inlet/outlet candidates,
+    Flat faces on the min/max planes of the flow axis are inlet/outlet candidates,
     other bounding-box faces are lateral boundaries, everything else is a body
-    (an internal wall such as an obstacle)."""
+    (an internal wall such as an obstacle). The normal is checked as well as the
+    position: where a half model meets its symmetry plane, the body's own faces lie
+    within the tolerance of that plane too and must stay part of the body."""
     surface = volume.extract_surface(algorithm='dataset_surface').compute_normals(cell_normals=True, point_normals=False)
     centers = surface.cell_centers().points
+    normals = np.abs(surface.cell_data["Normals"])
     bounds = np.array(volume.bounds).reshape(3, 2)
     span = bounds[:, 1] - bounds[:, 0]
     eps = tol * max(span.max(), 1e-30) * 1e3
     labels = np.full(surface.n_cells, "body", dtype=object)
     names = "xyz"
     for axis in range(3):
-        lo = np.abs(centers[:, axis] - bounds[axis, 0]) < eps
-        hi = np.abs(centers[:, axis] - bounds[axis, 1]) < eps
+        lo = (np.abs(centers[:, axis] - bounds[axis, 0]) < eps) & (normals[:, axis] > 0.99)
+        hi = (np.abs(centers[:, axis] - bounds[axis, 1]) < eps) & (normals[:, axis] > 0.99)
         if axis == flow_axis:
             labels[lo] = f"upstream face ({names[axis]} min)"
             labels[hi] = f"downstream face ({names[axis]} max)"

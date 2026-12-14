@@ -128,10 +128,11 @@ def body_surface(groups):
     return pv.merge(bodies).extract_surface(algorithm="dataset_surface") if bodies else None
 
 
-def robust_limits(values, clip, diverging):
+def robust_limits(values, clip, diverging, floor=0.0):
     """Full range unless a few points would wash out the rest of the field.
 
-    Returns (lo, hi, clipped). With clip=(a, b) those percentiles are used as given."""
+    Returns (lo, hi, clipped). With clip=(a, b) those percentiles are used as given. The range is
+    never narrower than floor, so numerical noise in a uniform field is not drawn as a pattern."""
     v = np.asarray(values, float)
     v = v[np.isfinite(v)]
     if not v.size:
@@ -148,6 +149,8 @@ def robust_limits(values, clip, diverging):
     if diverging:
         m = max(abs(lo), abs(hi), 1e-12)
         lo, hi = (-m, m) if lo < 0 < hi else (lo, hi)
+    if hi - lo < floor:
+        lo, hi = (-floor, floor) if diverging else (hi - floor, hi)
     if hi <= lo:
         hi = lo + 1e-12
     return lo, hi, clipped
@@ -165,23 +168,47 @@ def freestream_direction(volume, vel, flow, bounds):
     return d
 
 
-def find_symmetry(groups, mode, flow, bounds):
-    """Symmetry plane (axis, position) of a half model, from a patch named sym* or --mirror axis."""
+def touched_faces(body, flow, bounds):
+    """Lateral domain faces the body runs into: the candidates for a half model's symmetry plane."""
+    if body is None:
+        return []
+    bb, tol = box_of(body), 1e-3 * np.ptp(box_of(body), axis=1).max()
+    return [(axis, float(bounds[axis, side])) for axis in inplane_axes(flow) for side in (0, 1)
+            if abs(bb[axis, side] - bounds[axis, side]) < tol]
+
+
+def find_symmetry(groups, mode, flow, bounds, body=None):
+    """Symmetry plane (axis, position) of a half model.
+
+    auto: a flat patch named sym*. y (or x, z): that patch if it exists, else the domain face the
+    body runs into, so it also works for files without patch names. y:0.0 gives the position."""
     if mode == "off":
         return None
-    if mode in ("x", "y", "z"):
-        axis = axis_index(mode)
-        for name, g in groups.items():
-            if "sym" in name.lower() and g.n_points and np.ptp(g.points[:, axis]) < 1e-6 * np.ptp(bounds):
-                return axis, float(g.points[:, axis].mean())
-        return None
+    flat = 1e-6 * np.ptp(bounds, axis=1).max()
+    named = []
     for name, g in groups.items():
         if "sym" in name.lower() and g.n_points:
             ext = np.ptp(g.points, axis=0)
             axis = int(np.argmin(ext))
-            if axis != flow and ext[axis] < 1e-6 * max(ext.max(), 1e-30):
-                return axis, float(g.points[:, axis].mean())
-    return None
+            if axis != flow and ext[axis] < flat:
+                named.append((axis, float(g.points[:, axis].mean())))
+    if mode == "auto":
+        return named[0] if named else None
+    axis_name, _, pos = mode.partition(":")
+    axis = axis_index(axis_name)
+    if axis == flow:
+        raise SystemExit(f"--mirror {mode}: a symmetry plane cannot be normal to the flow axis")
+    if pos:
+        found = [(axis, float(pos))]
+    else:
+        found = [f for f in named if f[0] == axis] or [f for f in touched_faces(body, flow, bounds) if f[0] == axis]
+    if len(found) != 1:
+        raise SystemExit(f"--mirror {mode}: the body touches {len(found)} of the two {axis_name} faces of the domain, "
+                         f"so the symmetry plane is not clear; give its position, e.g. --mirror {axis_name}:0")
+    if min(found[0][1] - bounds[axis, 0], bounds[axis, 1] - found[0][1]) > 1e-3 * np.ptp(bounds[axis]):
+        raise SystemExit(f"--mirror {mode}: {axis_name} = {found[0][1]:g} is inside the domain "
+                         f"({bounds[axis, 0]:g} to {bounds[axis, 1]:g}), so both halves are already there")
+    return found[0]
 
 
 def mirrored(mesh, sym):
@@ -205,18 +232,28 @@ def outer_trailing_edge(body, flow, span_ax):
 
 
 def frame_axes(flow, sym, body, bounds):
-    """(span, up) lateral axes. Span is the symmetry normal of a half model, else the lateral
-    axis along which the body fills most of the domain (the axis of an extruded cylinder)."""
+    """(span, up) lateral axes, so cars and wheels stand upright and wings lie flat.
+
+    Span is the symmetry normal of a half model, or the axis a body crosses from wall to wall
+    (an extruded cylinder). A body standing on one domain face has its up axis normal to that
+    face (the ground). A free body is taken to be wider than it is tall."""
     lat = inplane_axes(flow)
-    if sym is not None and sym[0] in lat:
+    other = {lat[0]: lat[1], lat[1]: lat[0]}
+    touched = [axis for axis, _ in touched_faces(body, flow, bounds)]
+    across = [axis for axis in lat if touched.count(axis) == 2]
+    ground = [axis for axis in lat if touched.count(axis) == 1]
+    if sym is not None:
         span = sym[0]
+    elif len(across) == 1:
+        span = across[0]
+    elif len(ground) == 1:
+        span = other[ground[0]]
     elif body is not None:
-        fill = np.ptp(body.points, axis=0) / np.maximum(bounds[:, 1] - bounds[:, 0], 1e-30)
-        span = lat[0] if fill[lat[0]] >= fill[lat[1]] else lat[1]
+        ext = np.ptp(body.points, axis=0)
+        span = lat[0] if ext[lat[0]] >= ext[lat[1]] else lat[1]
     else:
         span = lat[0]
-    up = [i for i in lat if i != span][0]
-    return span, up
+    return span, other[span]
 
 
 # ---------------------------------------------------------------- plane sampling
@@ -280,28 +317,50 @@ def auto_crop(volume, body, axis, pos, opts, bounds):
         if body is not None:
             bb = box_of(body)
             size = bb[i, 1] - bb[i, 0]
-            region[i] = (max(bounds[i, 0], bb[i, 0] - 1.5 * size), min(bounds[i, 1], bb[i, 1] + 1.5 * size))
+            # An inclined free stream carries the wake sideways: centre the search on it.
+            drift = max(pos - bb[axis, 1], 0.0) * opts.u_dir[i] / opts.u_dir[axis] if axis == opts.flow else 0.0
+            region[i] = (max(bounds[i, 0], bb[i, 0] + min(drift, 0) - 1.5 * size),
+                         min(bounds[i, 1], bb[i, 1] + max(drift, 0) + 1.5 * size))
         else:
             region[i] = tuple(bounds[i])
-    coarse = sample_plane(volume, axis, pos, region, 220)
     key = opts.derived.get("cp0") or opts.derived.get("speed")
-    if key and key in coarse:
-        v = coarse[key]
-        free = np.nanpercentile(v, 99)
-        active = np.isfinite(v) & (v < free - 0.02 * max(abs(free), 1e-12))
-        if active.sum() > 20:
-            X, Y = np.meshgrid(coarse["x"], coarse["y"])
-            xs, ys = X[active], Y[active]
-            for i, vals in ((a, xs), (b, ys)):
-                lo, hi = vals.min(), vals.max()
-                pad = 0.25 * max(hi - lo, 0.2 * (region[i][1] - region[i][0]) / 3)
-                crop[i] = (max(region[i][0], lo - pad), min(region[i][1], hi + pad))
-            if sec is not None:  # keep the body section in view too
-                sb = box_of(sec)
-                for i in (a, b):
-                    crop[i] = (min(crop[i][0], sb[i, 0]), max(crop[i][1], sb[i, 1]))
-            return crop, "wake region (Cp0 or |U| 2% below free stream)"
-    return region, "around the body's lateral extent"
+    start, found, touching = dict(region), False, {}
+    for step in range(7):
+        coarse = sample_plane(volume, axis, pos, region, 220)
+        if not key or key not in coarse:
+            break
+        deficit = np.nanpercentile(coarse[key], 99) - coarse[key]
+        free = abs(np.nanpercentile(coarse[key], 99))
+        active = np.nan_to_num(deficit) > 0.02 * max(free, 1e-12)
+        # Widen the search while a clear part of the wake still reaches its edge, or none is in it.
+        found = active.sum() > 20
+        strong = active & (np.nan_to_num(deficit) > 0.1 * np.nanmax(deficit)) if found else np.ones_like(active)
+        touching = {a: (strong[:, :2].any(), strong[:, -2:].any()), b: (strong[:2].any(), strong[-2:].any())}
+        wider = {}
+        for i, (lo, hi) in region.items():
+            grow = 0.5 * (hi - lo)
+            wider[i] = (max(bounds[i, 0], lo - grow) if touching[i][0] else lo,
+                        min(bounds[i, 1], hi + grow) if touching[i][1] else hi)
+        if wider == region or step == 6:
+            break
+        region = wider
+    if found:
+        X, Y = np.meshgrid(coarse["x"], coarse["y"])
+        for i, vals in ((a, X[active]), (b, Y[active])):
+            lo, hi = vals.min(), vals.max()
+            pad = 0.25 * max(hi - lo, 0.2 * (region[i][1] - region[i][0]) / 3)
+            # Losses that reach the domain's own wall are a ground or tunnel boundary layer, not
+            # the wake: frame that side around the body instead of showing the whole domain.
+            near = tuple(start[i][k] if touching[i][k] else bounds[i, k] for k in (0, 1))
+            crop[i] = (max(near[0], lo - pad), min(near[1], hi + pad))
+            if crop[i][0] >= crop[i][1]:
+                crop[i] = (max(bounds[i, 0], lo - pad), min(bounds[i, 1], hi + pad))
+        if sec is not None:  # keep the body section in view too
+            sb = box_of(sec)
+            for i in (a, b):
+                crop[i] = (min(crop[i][0], sb[i, 0]), max(crop[i][1], sb[i, 1]))
+        return crop, "wake region (Cp0 or |U| 2% below free stream)"
+    return start, "around the body's lateral extent"
 
 
 # ---------------------------------------------------------------- figures: setup
@@ -333,7 +392,7 @@ def figure_domain(volume, groups, flow, u_dir, body, out, two_d_axis=None):
         for i, (name, surf) in enumerate(walls):
             p.add_mesh(surf, color=wall_pal(i % 8)[:3], smooth_shading=True, label=name, specular=0.3)
         p.add_legend(bcolor="white", face="rectangle", size=(0.3, 0.06 * len(walls) + 0.04), loc="upper left")
-        _oblique(p, box_of(pv.merge([s for _, s in walls])), flow, -1, zoom=1.15)
+        _oblique(p, box_of(pv.merge([s for _, s in walls])), flow, -1)
     p.enable_anti_aliasing("ssaa")
     path = out / "fig01_domain.png"
     p.screenshot(str(path))
@@ -465,6 +524,7 @@ def figure_mesh(volume, body, plane_axis, plane_pos, opts, out):
         ax.set_xlim(*xl)
         ax.set_ylim(*yl)
         ax.set_aspect("equal")
+        ax.locator_params(axis="x", nbins=5)
         ax.set_xlabel(f"{AXES[inplane[0]]}{opts.len_suffix}")
         ax.set_ylabel(f"{AXES[inplane[1]]}{opts.len_suffix}")
         ax.set_title(title)
@@ -635,6 +695,9 @@ def vortex_seeds(volume, body, plane_axis, pos, opts, bounds, rng, per_core=28, 
     XX, YY = np.meshgrid(g["x"], g["y"])
     order = np.argsort(np.nan_to_num(w, nan=-1).ravel())[::-1]
     wmax = np.nanmax(w)
+    size = np.ptp(box_of(body) if body is not None else bounds, axis=1).max()
+    if wmax * size / opts.scale < 0.05:  # no vortices here, only numerical noise
+        return np.empty((0, 3)), []
     sep = 0.08 * max(np.ptp(g["x"]), np.ptp(g["y"]))
     cores = []
     for k in order[:5000]:
@@ -688,6 +751,32 @@ def wake_slice_3d(volume, axis, pos, crop, key, field_kind):
     return (slc if slc.n_points else None), box
 
 
+def fit_camera(p, points, toward_eye, up, left=0.03, right=0.03, bottom=0.17, top=0.04):
+    """Aim the camera so every point is inside the window minus the given margins (fractions of
+    the window). The bottom margin is the strip that holds the colour bars."""
+    d = np.asarray(toward_eye, float) / np.linalg.norm(toward_eye)
+    r = np.cross(up, d)
+    r /= np.linalg.norm(r)
+    u = np.cross(d, r)
+    tan_v = np.tan(np.radians(p.camera.view_angle) / 2)
+    tan_h = tan_v * p.window_size[0] / p.window_size[1]
+    target_c = np.array([left - right, bottom - top])  # centre and size of the free area, window = [-1, 1]
+    target_s = 2 * np.array([1 - left - right, 1 - bottom - top])
+    centre = 0.5 * (points.min(axis=0) + points.max(axis=0))
+    dist = 4 * np.ptp(points, axis=0).max()
+    for _ in range(60):
+        rel = points - centre
+        depth = dist - rel @ d
+        xy = np.column_stack([rel @ r / (depth * tan_h), rel @ u / (depth * tan_v)])
+        lo, hi = xy.min(axis=0), xy.max(axis=0)
+        off = 0.5 * (lo + hi) - target_c
+        centre = centre + dist * (off[0] * tan_h * r + off[1] * tan_v * u)
+        nearest = ((points - centre) @ d).max()
+        dist = max(dist * float(((hi - lo) / target_s).max()), nearest + 0.05 * dist)
+    p.camera_position = [centre + d * dist, centre, u]
+    p.reset_camera_clipping_range()
+
+
 def figure_3d(ctx, view, style):
     """Body coloured by Cp (mirrored for half models), streamtubes, faded wake planes, vortex surfaces."""
     opts = ctx["opts"]
@@ -701,10 +790,11 @@ def figure_3d(ctx, view, style):
     bar = dict(color=fg, vertical=False, fmt="%.2g", title_font_size=22, label_font_size=18, width=0.22,
                height=0.035, position_y=0.04, n_labels=5, font_family="arial")
     sym = ctx["sym"]
-    focus = []
+    focus, content = [], []  # boxes for sizes; points the camera must keep in view
     if ctx["body"] is not None:
         surf = mirrored(ctx["body"], sym)
         focus.append(box_of(surf))
+        content.append(surf.points)
         if ctx["body_cp"] and "nf_cp" in surf.point_data:
             lo, hi, _ = ctx["body_cp_limits"]
             p.add_mesh(surf, scalars="nf_cp", cmap="RdBu_r", clim=(lo, hi), smooth_shading=True, specular=0.35,
@@ -733,7 +823,7 @@ def figure_3d(ctx, view, style):
             p.add_mesh(frame, color="#9a9a9a", line_width=1.0)
         p.add_mesh(slc, scalars=arr, cmap=cmap, clim=clim, opacity=opacity, lighting=False,
                    show_scalar_bar=False)
-        focus.append(box_of(slc))
+        content.append(frame.points)
         shown.append(f"{AXES[axis]} = {pos / opts.scale:.3g}{opts.len_value_suffix}")
     dummy = pv.PolyData(np.array([box_of(opts.volume)[:, 0]]))
     dummy[arr] = [clim[0]]
@@ -751,14 +841,10 @@ def figure_3d(ctx, view, style):
             continue
         size = np.ptp(focus[0], axis=1).max() if focus else np.ptp(box_of(opts.volume))
         tubes = mirrored(lines.tube(radius=radius_f * size, n_sides=8), sym)
+        content.append(tubes.points)
         p.add_mesh(tubes, scalars="nf_speed", cmap="plasma" if dark else "viridis", clim=ctx["speed_clim"],
                    smooth_shading=True, specular=0.3, ambient=0.35, diffuse=0.75,
                    scalar_bar_args={**bar, "title": "streamlines: speed / U\n", "position_x": 0.73})
-    if focus:
-        fb = np.stack(focus)
-        fbounds = np.column_stack([fb[:, :, 0].min(axis=0), fb[:, :, 1].max(axis=0)])
-    else:
-        fbounds = box_of(opts.volume)
     span, up = ctx["span_up"]
     eye = np.zeros(3)
     side = ctx["side_sign"]
@@ -766,11 +852,8 @@ def figure_3d(ctx, view, style):
                "upstream": (-1.0, 0.8, 0.6), "side": (0.0, 1.0, 0.05), "top": (0.05, 0.0, 1.0)}
     f, s, u = presets.get(view, presets["rear"])
     eye[opts.flow], eye[span], eye[up] = f, side * s, u
-    centre = fbounds.mean(axis=1)
-    p.camera_position = [centre + eye * np.ptp(fbounds, axis=1).max() * 3, centre,
-                         np.eye(3)[up] if view != "top" else np.eye(3)[opts.flow]]
-    p.reset_camera(bounds=fbounds.ravel())
-    p.camera.zoom(1.5)
+    points = np.concatenate(content) if content else box_of(opts.volume).T
+    fit_camera(p, np.asarray(points, float), eye, np.eye(3)[up] if view != "top" else np.eye(3)[opts.flow])
     p.enable_depth_peeling(number_of_peels=6)
     p.enable_anti_aliasing("ssaa")
     path = ctx["out"] / f"fig_3d_{style}_{view}.png"
@@ -886,8 +969,9 @@ def main(argv=None):
     ap.add_argument("--views", "--composite-view", dest="views", default="rear,front",
                     help="comma list of rear, front, side, top (upstream/downstream also accepted)")
     ap.add_argument("--styles", default="paper,showcase", help="paper (white), showcase (dark, vortex surfaces)")
-    ap.add_argument("--mirror", default="auto", help="auto (patch named sym*), off, or the symmetry-normal axis")
-    ap.add_argument("--q-level", type=float, help="Q·(L/U)² of the vortex surfaces (default: 99th percentile)")
+    ap.add_argument("--mirror", default="auto", help="auto (patch named sym*), off, or the axis normal "
+                    "to the symmetry plane: y finds the plane where the body meets the domain, y:0 gives it")
+    ap.add_argument("--q-level", type=float, help="Q·(L/U)² of the vortex surfaces (default: 10%% of the strong-vortex level)")
     ap.add_argument("--body-field", choices=("cp", "grey"), default="cp")
     ap.add_argument("--clip", help="percentiles for colour limits, e.g. 1,99 (default: full range unless a "
                     "few points would wash out the field, then 0.5,99.5 and the colour bars get arrows)")
@@ -926,6 +1010,10 @@ def main(argv=None):
     speed_all = np.linalg.norm(volume.point_data[vel], axis=1) if vel else None
     opts.uref = args.velocity or (float(np.percentile(speed_all, 99)) if vel else 1.0)
     opts.u_dir = freestream_direction(volume, vel, flow, bounds)
+    # Smallest colour range worth drawing, for quantities that are truly non-dimensional.
+    opts.floor = {"speed": 0.05, "cp": 0.05, "cp0": 0.05} if args.velocity else {}
+    if args.velocity and args.length:
+        opts.floor["vortx"] = 0.1
     speed_label = "|U|/U_ref (–)" if args.velocity else "|U|/U_99 (–)"
     clip = tuple(float(v) for v in args.clip.split(",")) if args.clip else None
 
@@ -962,7 +1050,13 @@ def main(argv=None):
     groups = patches or case_io.classify_boundary(volume, flow)
     body = body_surface(groups)
     body = surface_cp(body, volume, prs, p_ref, q) or body
-    sym = None if two_d else find_symmetry(groups, args.mirror, flow, bounds)
+    sym = None if two_d else find_symmetry(groups, args.mirror, flow, bounds, body)
+    if sym is None and not two_d and args.mirror == "auto":
+        faces = touched_faces(body, flow, bounds)
+        if len(faces) == 1:
+            name = AXES[faces[0][0]]
+            print(f"note: the body runs into the domain face {name} = {faces[0][1]:g}; if that is the symmetry plane of a "
+                  f"half model (not the ground), add --mirror {name} to show the whole body", file=sys.stderr)
 
     # ---- planes: defaults from the geometry
     planes = [parse_plane(s, bounds) for s in args.plane]
@@ -1016,7 +1110,8 @@ def main(argv=None):
             name = opts.derived.get(key)
             chunks = [pl["grid"][name].ravel() for pl in prepared if pl["axis"] == axis and name in pl["grid"]]
             if chunks:
-                limits[(axis, key)] = robust_limits(np.concatenate(chunks), clip, FIELD_STYLE[key][3])
+                limits[(axis, key)] = robust_limits(np.concatenate(chunks), clip, FIELD_STYLE[key][3],
+                                                      opts.floor.get(key, 0.0))
                 if key == "speed":
                     limits[(axis, key)] = (0.0,) + limits[(axis, key)][1:]
     for i, pl in enumerate(prepared, start=3):
@@ -1076,6 +1171,11 @@ def main(argv=None):
                 vnote = f"; {nv} seeds in {len(cores)} vortex cores found on the first wake plane"
         speed_vals = np.concatenate([ln["nf_speed"] for ln in (lines, vlines) if ln is not None]) if (lines is not None or vlines is not None) else np.array([0.0, 1.0])
         focus = np.column_stack([bb[:, 0] - 0.15 * np.ptp(bb, axis=1), bb[:, 1] + 0.15 * np.ptp(bb, axis=1)])
+        # An inclined wake leaves the body's own box: keep lines and vortices up to the wake planes.
+        for axis, _, crop in wake_planes:
+            for i, (lo, hi) in crop.items():
+                if axis == flow and i != flow:
+                    focus[i] = min(focus[i, 0], lo), max(focus[i, 1], hi)
         last = max([pos for _, pos, _ in wake_planes], default=bb[flow, 1])
         focus[flow, 1] = min(bounds[flow, 1], max(bb[flow, 1], last) + 0.1 * (bb[flow, 1] - bb[flow, 0]))
         focus = np.column_stack([np.maximum(focus[:, 0], bounds[:, 0]), np.minimum(focus[:, 1], bounds[:, 1])])
@@ -1095,7 +1195,7 @@ def main(argv=None):
                 if name in g:
                     vals.append(g[name].ravel())
             if vals:
-                lo, hi, _ = robust_limits(np.concatenate(vals), clip, FIELD_STYLE[key][3])
+                lo, hi, _ = robust_limits(np.concatenate(vals), clip, FIELD_STYLE[key][3], opts.floor.get(key, 0.0))
                 limits3d[key] = max(abs(lo), abs(hi)) if FIELD_STYLE[key][3] else (lo, min(hi, 1.0) if key == "cp0" else hi)
         body_cp_limits = robust_limits(body.point_data["nf_cp"], clip, True) if (
             body is not None and "nf_cp" in body.point_data) else None
