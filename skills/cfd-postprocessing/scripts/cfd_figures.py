@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -937,20 +938,20 @@ def check_3d_drawing():
     """Stop with a message where VTK would crash the interpreter.
 
     Without a usable OpenGL driver on Windows, VTK falls back to Mesa's osmesa.dll,
-    and the first 3D image is an access violation if that library is missing too.
+    and drawing is an access violation if that library is missing too. Creating a
+    window can be enough to crash, so try it in a separate process.
     """
     if sys.platform != "win32":
         return
-    from vtkmodules.vtkRenderingCore import vtkRenderWindow
-    if vtkRenderWindow().GetClassName() != "vtkOSOpenGLRenderWindow":
-        return
-    import ctypes
-    try:
-        ctypes.WinDLL("osmesa.dll", winmode=0)  # 0: the search path VTK uses, PATH included
-    except OSError:
-        raise SystemExit("cannot draw the 3D figures: this Windows session has no usable OpenGL driver and no "
-                         "osmesa.dll. Update the graphics driver, run from a normal desktop session, or install "
-                         "Mesa (https://github.com/pal1000/mesa-dist-win).") from None
+    code = ("import os, pyvista as pv; p = pv.Plotter(off_screen=True, window_size=(64, 64)); "
+            "p.add_mesh(pv.Sphere()); p.screenshot(None); os._exit(0)")
+    trial = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, errors="replace")
+    if trial.returncode:
+        reason = (trial.stderr.strip().splitlines() or ["no error text"])[-1]
+        raise SystemExit("cannot draw the 3D figures: a small test image failed, usually because this Windows session "
+                         "has no usable OpenGL driver. Update the graphics driver, run from a normal desktop session, "
+                         "or install Mesa (https://github.com/pal1000/mesa-dist-win).\n"
+                         f"Exit code {trial.returncode}: {reason}")
 
 
 def main(argv=None):

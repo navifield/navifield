@@ -104,20 +104,12 @@ def figures():
 
 def test_missing_opengl_is_reported(figures, monkeypatch):
     """VTK would crash the interpreter here, so the script has to stop before it draws."""
-    import ctypes
-    from types import SimpleNamespace
-    from vtkmodules import vtkRenderingCore
-
-    def missing(name, **kwargs):
-        raise OSError(name)
-
-    window = SimpleNamespace(GetClassName=lambda: "vtkOSOpenGLRenderWindow")
-    monkeypatch.setattr(figures, "sys", SimpleNamespace(platform="win32"))
-    monkeypatch.setattr(vtkRenderingCore, "vtkRenderWindow", lambda: window)
-    monkeypatch.setattr(ctypes, "WinDLL", missing, raising=False)
-    with pytest.raises(SystemExit, match="no usable OpenGL driver"):
+    trial = subprocess.CompletedProcess([], 3221225477, "", "osmesa.dll not found\n")
+    monkeypatch.setattr(figures.sys, "platform", "win32")
+    monkeypatch.setattr(figures.subprocess, "run", lambda *args, **kwargs: trial)
+    with pytest.raises(SystemExit, match="(?s)no usable OpenGL driver.*osmesa.dll not found"):
         figures.check_3d_drawing()
-    monkeypatch.setattr(ctypes, "WinDLL", lambda name, **kwargs: None, raising=False)
+    trial.returncode = 0
     figures.check_3d_drawing()
 
 
