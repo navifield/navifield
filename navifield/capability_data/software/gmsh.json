@@ -1,0 +1,46 @@
+{
+  "id": "gmsh",
+  "name": "Gmsh",
+  "kind": "mesher",
+  "domains": [
+    "meshing"
+  ],
+  "summary": {
+    "en": "Finite element mesh generator with built-in CAD, parametric input and a Python/C++ API.",
+    "zh": "自带 CAD、参数化输入与 Python/C++ 接口的有限元网格生成器。"
+  },
+  "check_first": {
+    "en": "Physical groups decide which boundaries reach the solver. Check element quality and the exported group names.",
+    "zh": "物理组决定哪些边界能传到求解器；导出前检查单元质量与组名。"
+  },
+  "keywords": [
+    "mesh",
+    "CAD",
+    "geometry",
+    "STEP",
+    "网格",
+    "几何"
+  ],
+  "license": {
+    "id": "GPL-2.0",
+    "source": "https://gmsh.info/"
+  },
+  "links": {
+    "home": "https://gmsh.info/",
+    "repository": "https://gitlab.onelab.info/gmsh/gmsh",
+    "documentation": "https://gmsh.info/doc/texinfo/gmsh.html"
+  },
+  "release": {
+    "version": "4.15.2",
+    "date": "2026-03-24",
+    "source": "https://gmsh.info/"
+  },
+  "evidence": [
+    {
+      "source": "https://gmsh.info/",
+      "scope": "Project page: current stable release 4.15.2, distributed under the GPL."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "indexed_solver": "gmsh"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "opengeosys",
+  "name": "OpenGeoSys",
+  "kind": "solver",
+  "domains": [
+    "porous_media",
+    "geomechanics",
+    "groundwater",
+    "heat_transfer"
+  ],
+  "summary": {
+    "en": "Finite element solver for coupled thermo-hydro-mechanical-chemical processes in porous and fractured media.",
+    "zh": "多孔与裂隙介质热–水–力–化耦合过程的有限元求解器。"
+  },
+  "check_first": {
+    "en": "Choose the process (for example HT, HM or THM) first; each one has its own primary variables and material properties.",
+    "zh": "先选定过程（如 HT、HM、THM）；各过程的主变量和材料参数不同。"
+  },
+  "keywords": [
+    "geothermal",
+    "nuclear waste disposal",
+    "THM",
+    "地热",
+    "核废料处置"
+  ],
+  "license": {
+    "id": "BSD-3-Clause",
+    "source": "https://github.com/ufz/ogs"
+  },
+  "links": {
+    "home": "https://www.opengeosys.org",
+    "repository": "https://gitlab.opengeosys.org/ogs/ogs",
+    "documentation": "https://www.opengeosys.org/docs/"
+  },
+  "release": {
+    "version": "6.5.9",
+    "date": "2026-09-17",
+    "source": "https://gitlab.opengeosys.org/ogs/ogs/-/releases/6.5.9"
+  },
+  "evidence": [
+    {
+      "source": "https://www.opengeosys.org",
+      "scope": "Project page of the indexed solver."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "indexed_solver": "opengeosys"
+}

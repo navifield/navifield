@@ -1,0 +1,48 @@
+{
+  "id": "meep",
+  "name": "Meep",
+  "kind": "solver",
+  "domains": [
+    "electromagnetics_high_frequency"
+  ],
+  "summary": {
+    "en": "FDTD electromagnetics in 1D, 2D, 3D and cylindrical coordinates with dispersive, nonlinear and anisotropic materials.",
+    "zh": "一维、二维、三维和柱坐标 FDTD 电磁仿真，支持色散、非线性和各向异性材料。"
+  },
+  "check_first": {
+    "en": "Uses scale-free units, so convert lengths and frequencies first. Runs on Unix-like systems such as Linux and macOS.",
+    "zh": "采用无标度单位，需先换算长度和频率；运行于 Linux、macOS 等类 Unix 系统。"
+  },
+  "keywords": [
+    "photonics",
+    "nanophotonics",
+    "optical waveguide",
+    "grating",
+    "metasurface",
+    "光子学",
+    "光波导",
+    "光栅",
+    "超表面"
+  ],
+  "license": {
+    "id": "GPL-2.0",
+    "source": "https://github.com/NanoComp/meep/blob/master/LICENSE"
+  },
+  "links": {
+    "home": "https://meep.readthedocs.io",
+    "repository": "https://github.com/NanoComp/meep",
+    "documentation": "https://meep.readthedocs.io/en/latest/"
+  },
+  "release": {
+    "version": "v1.36.0",
+    "date": "2026-11-19",
+    "source": "https://github.com/NanoComp/meep/releases/tag/v1.36.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/NanoComp/meep",
+      "scope": "README key features, including supported platforms."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

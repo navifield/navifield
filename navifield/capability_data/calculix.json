@@ -64,19 +64,19 @@
         ],
         "integration": [
           {
-            "source": "packaging/cli-v01/README.md",
+            "source": "examples/cli-v01/beam/README.md",
             "scope": "Public cantilever workflow through CLI"
           }
         ],
         "workstation": [
           {
-            "source": "START_HERE.md",
+            "source": "examples/cli-v01/beam/README.md",
             "scope": "Released Windows cantilever run"
           }
         ],
         "reference": [
           {
-            "source": "packaging/cli-v01/README.md",
+            "source": "examples/cli-v01/beam/README.md",
             "scope": "Public cantilever comparison applies to its defined target and setup"
           }
         ]
@@ -160,19 +160,19 @@
         ],
         "integration": [
           {
-            "source": "examples/cli-v01/busbar/structure.py",
+            "source": "[internal evidence path withheld]",
             "scope": "Example-only MSH 2.2 conversion with expected physical IDs, C3D4 ordering, support and material assignments; verifies complete node identity and deck temperature readback."
           }
         ],
         "workstation": [
           {
-            "source": "examples/cli-v01/busbar/README.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Coarse and fine example node coverage/readback and native CalculiX results"
           }
         ],
         "reference": [
           {
-            "source": "examples/cli-v01/busbar/README.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Straight-bar displacement and mean stress match analytical values to printed precision; example peak stress changes 30.73% on refinement"
           }
         ]
@@ -247,19 +247,19 @@
         ],
         "integration": [
           {
-            "source": "backend/modex/modal_case_builder.py",
+            "source": "[internal evidence path withheld]",
             "scope": "Repository modal adapter for bounded Gmsh Tet10 or Hex20 inputs with audited C3D10/C3D20R ordering and modal constraints; separate from the public CLI example."
           }
         ],
         "workstation": [
           {
-            "source": "docs/development/physics-audit.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Historical Windows CalculiX 2.22 modal benchmark, separate from the public CLI"
           }
         ],
         "reference": [
           {
-            "source": "docs/development/physics-audit.md",
+            "source": "[internal evidence path withheld]",
             "scope": "First four analytical frequency deviations ≤0.14742% for the benchmark, limited to its cantilever setup"
           }
         ]

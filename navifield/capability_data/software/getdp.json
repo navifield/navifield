@@ -1,0 +1,49 @@
+{
+  "id": "getdp",
+  "name": "GetDP",
+  "kind": "solver",
+  "domains": [
+    "pde_framework",
+    "electromagnetics_low_frequency",
+    "heat_transfer",
+    "acoustics"
+  ],
+  "summary": {
+    "en": "Finite element solver driven by a text description of the discrete formulation, widely used for electromagnetics.",
+    "zh": "以文本描述离散弱形式的有限元求解器，常用于电磁问题。"
+  },
+  "check_first": {
+    "en": "The formulation, gauge and circuit relations are written in the .pro file. Check total current, power or capacitance against a known case.",
+    "zh": "弱形式、规范条件和电路关系写在 .pro 文件中；请用已知算例核对总电流、功率或电容。"
+  },
+  "keywords": [
+    "capacitance",
+    "busbar",
+    "inductor",
+    "电容",
+    "母排",
+    "电感"
+  ],
+  "license": {
+    "id": "GPL-2.0",
+    "source": "https://getdp.info/"
+  },
+  "links": {
+    "home": "https://getdp.info/",
+    "repository": "https://gitlab.onelab.info/getdp/getdp",
+    "documentation": "https://getdp.info/doc/texinfo/getdp.html"
+  },
+  "release": {
+    "version": "3.5.0",
+    "date": "2022-05-13",
+    "source": "https://getdp.info/"
+  },
+  "evidence": [
+    {
+      "source": "https://getdp.info/",
+      "scope": "Project page: current stable release 3.5.0, distributed under the GPL."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "indexed_solver": "getdp"
+}

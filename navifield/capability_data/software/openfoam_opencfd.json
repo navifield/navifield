@@ -1,0 +1,63 @@
+{
+  "id": "openfoam_opencfd",
+  "name": "OpenFOAM (OpenCFD, openfoam.com)",
+  "kind": "solver",
+  "domains": [
+    "cfd_incompressible",
+    "cfd_compressible",
+    "turbulence",
+    "multiphase_flow",
+    "free_surface_flow",
+    "heat_transfer",
+    "conjugate_heat_transfer",
+    "combustion",
+    "shape_optimization"
+  ],
+  "summary": {
+    "en": "Finite volume CFD toolbox with separate solvers for incompressible, compressible, multiphase, heat transfer and reacting flow.",
+    "zh": "有限体积 CFD 工具箱，不可压、可压、多相、传热和反应流由不同求解器提供。"
+  },
+  "check_first": {
+    "en": "This line uses version names like v2606. Cases do not always transfer to the OpenFOAM Foundation line (version 14).",
+    "zh": "本分支版本号形如 v2606，算例不一定能直接用于 OpenFOAM Foundation 分支（如第 14 版）。"
+  },
+  "keywords": [
+    "wind tunnel",
+    "car aerodynamics",
+    "pipe flow",
+    "cylinder flow",
+    "heat sink",
+    "aerodynamics",
+    "风洞",
+    "汽车气动",
+    "管流",
+    "圆柱绕流",
+    "散热器"
+  ],
+  "license": {
+    "id": "GPL-3.0",
+    "source": "https://www.openfoam.com/documentation/licencing"
+  },
+  "links": {
+    "home": "https://www.openfoam.com",
+    "repository": "https://gitlab.com/openfoam/core/openfoam",
+    "documentation": "https://doc.openfoam.com"
+  },
+  "release": {
+    "version": "v2606",
+    "date": null,
+    "source": "https://www.openfoam.com/news/main-news/openfoam-v2606"
+  },
+  "evidence": [
+    {
+      "source": "https://www.openfoam.com/news/main-news/openfoam-v2606",
+      "scope": "Release notes of the indexed version."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "windows": {
+    "support": "native",
+    "source": "https://dl.openfoam.com/source/v2606/"
+  },
+  "indexed_solver": "openfoam_opencfd"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "paraview",
+  "name": "ParaView",
+  "kind": "visualizer",
+  "domains": [
+    "postprocessing"
+  ],
+  "summary": {
+    "en": "Multi-platform data analysis and visualisation application based on VTK, for exploring large field results.",
+    "zh": "基于 VTK 的跨平台数据分析与可视化软件，用于查看大规模场结果。"
+  },
+  "check_first": {
+    "en": "Shows results but does not check them. For paper-ready CFD figures, see the repository's cfd-postprocessing skill.",
+    "zh": "只展示结果，不验证结果；需要论文级 CFD 图可用仓库中的 cfd-postprocessing 技能。"
+  },
+  "keywords": [
+    "visualization",
+    "streamlines",
+    "contour",
+    "slice",
+    "post-processing",
+    "可视化",
+    "流线",
+    "云图",
+    "切片",
+    "后处理"
+  ],
+  "license": {
+    "id": "BSD-3-Clause",
+    "source": "https://github.com/Kitware/ParaView/blob/master/Copyright.txt"
+  },
+  "links": {
+    "home": "https://www.paraview.org",
+    "repository": "https://github.com/Kitware/ParaView",
+    "documentation": "https://docs.paraview.org"
+  },
+  "release": {
+    "version": "v6.2.1",
+    "date": "2026-11-09",
+    "source": "https://github.com/Kitware/ParaView/tree/v6.2.1"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/Kitware/ParaView",
+      "scope": "README: open-source, multi-platform data analysis and visualization application based on VTK."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

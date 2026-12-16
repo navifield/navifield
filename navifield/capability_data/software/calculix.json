@@ -1,0 +1,51 @@
+{
+  "id": "calculix",
+  "name": "CalculiX",
+  "kind": "solver",
+  "domains": [
+    "structural_mechanics",
+    "structural_dynamics",
+    "contact_mechanics",
+    "heat_transfer"
+  ],
+  "summary": {
+    "en": "Finite element solver for static, dynamic and thermal analysis of solids, with Abaqus-like input decks.",
+    "zh": "固体静力、动力与热分析有限元求解器，输入卡片与 Abaqus 相近。"
+  },
+  "check_first": {
+    "en": "Units are whatever the deck uses consistently. Check mesh convergence near clamps, contacts and notches.",
+    "zh": "单位制由输入卡自行保持一致；约束、接触和缺口附近需做网格收敛检查。"
+  },
+  "keywords": [
+    "FEA",
+    "stress analysis",
+    "vibration",
+    "bracket",
+    "beam",
+    "支架",
+    "应力分析",
+    "振动"
+  ],
+  "license": {
+    "id": "GPL-2.0",
+    "source": "https://www.dhondt.de/"
+  },
+  "links": {
+    "home": "https://www.dhondt.de/",
+    "repository": null,
+    "documentation": "https://www.dhondt.de/ccx_2.22.pdf"
+  },
+  "release": {
+    "version": "2.24",
+    "date": null,
+    "source": "https://www.dhondt.de/"
+  },
+  "evidence": [
+    {
+      "source": "https://www.dhondt.de/ccx_2.22.pdf",
+      "scope": "Theory and keyword manual of the indexed version 2.22."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "indexed_solver": "calculix"
+}

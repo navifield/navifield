@@ -30,7 +30,7 @@ navifield = "navifield.local_cli:main"
 include = ["navifield*"]
 
 [tool.setuptools.package-data]
-navifield = ["live_monitor.html", "templates/**/*", "capability_data/*.json", "capability_data/*.txt", "capability_data/features/*.json", "capability_data/suitability/*.json", "capability_data/models/*.json", "capability_data/chains/*.json", "capability_data/targets/*.json", "capability_data/readouts/*.json", "capability_data/papers/*.json", "capability_data/*.sqlite3"]
+navifield = ["live_monitor.html", "templates/**/*", "capability_data/*.json", "capability_data/*.txt", "capability_data/features/*.json", "capability_data/suitability/*.json", "capability_data/models/*.json", "capability_data/chains/*.json", "capability_data/targets/*.json", "capability_data/readouts/*.json", "capability_data/papers/*.json", "capability_data/software/*.json", "capability_data/search/*.json", "capability_data/*.sqlite3"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

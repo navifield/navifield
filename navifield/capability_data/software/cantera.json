@@ -1,0 +1,48 @@
+{
+  "id": "cantera",
+  "name": "Cantera",
+  "kind": "solver",
+  "domains": [
+    "chemical_kinetics",
+    "combustion"
+  ],
+  "summary": {
+    "en": "Tools for chemical kinetics, thermodynamics and transport: equilibrium, reaction rates, reactor networks and one-dimensional flames.",
+    "zh": "化学动力学、热力学与输运工具：平衡、反应速率、反应器网络和一维火焰。"
+  },
+  "check_first": {
+    "en": "Zero- and one-dimensional models. Check that the reaction mechanism covers your fuel, pressure and temperature.",
+    "zh": "限零维和一维模型；确认反应机理覆盖所用燃料、压力和温度。"
+  },
+  "keywords": [
+    "flame speed",
+    "ignition delay",
+    "reaction mechanism",
+    "equilibrium",
+    "火焰速度",
+    "着火延迟",
+    "反应机理",
+    "化学平衡"
+  ],
+  "license": {
+    "id": "BSD-3-Clause",
+    "source": "https://github.com/Cantera/cantera/blob/main/License.txt"
+  },
+  "links": {
+    "home": "https://cantera.org",
+    "repository": "https://github.com/Cantera/cantera",
+    "documentation": "https://cantera.org"
+  },
+  "release": {
+    "version": "v3.2.0",
+    "date": "2025-11-18",
+    "source": "https://github.com/Cantera/cantera/releases/tag/v3.2.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/Cantera/cantera",
+      "scope": "README: list of uses, including equilibrium, kinetics, one-dimensional flames and reactor networks."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

@@ -45,13 +45,13 @@
         ],
         "integration": [
           {
-            "source": "examples/cli-v01/busbar/prepare.py",
+            "source": "[internal evidence path withheld]",
             "scope": "Generated .geo and named physical groups; no generic STEP-to-boundary inference"
           }
         ],
         "workstation": [
           {
-            "source": "examples/cli-v01/busbar/README.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Windows Gmsh 4.15.2 recorded for fine electrothermal mesh r005; coarse example reports one distorted tetrahedron"
           }
         ],

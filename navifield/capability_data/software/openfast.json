@@ -1,0 +1,53 @@
+{
+  "id": "openfast",
+  "name": "OpenFAST",
+  "kind": "solver",
+  "domains": [
+    "wind_turbine",
+    "offshore_hydrodynamics",
+    "structural_dynamics"
+  ],
+  "summary": {
+    "en": "Coupled aero-hydro-servo-elastic simulation of land-based and offshore wind turbines in the time domain; FAST.Farm adds wind farms.",
+    "zh": "陆上与海上风力机气动–水动–控制–弹性时域耦合仿真；FAST.Farm 扩展到风电场。"
+  },
+  "check_first": {
+    "en": "An engineering model, not a CFD solver. Use the input files of a reference turbine close to yours to check the setup.",
+    "zh": "属工程模型而非 CFD；宜用相近参考风机的输入文件核对设置。"
+  },
+  "keywords": [
+    "wind turbine",
+    "monopile",
+    "floating wind",
+    "blade load",
+    "wave load",
+    "wind farm",
+    "风力机",
+    "单桩",
+    "漂浮式风机",
+    "叶片载荷",
+    "波浪载荷",
+    "风电场"
+  ],
+  "license": {
+    "id": "Apache-2.0",
+    "source": "https://github.com/OpenFAST/openfast/blob/main/LICENSE"
+  },
+  "links": {
+    "home": "https://openfast.readthedocs.io",
+    "repository": "https://github.com/OpenFAST/openfast",
+    "documentation": "https://openfast.readthedocs.io"
+  },
+  "release": {
+    "version": "v5.0.0",
+    "date": "2026-03-12",
+    "source": "https://github.com/OpenFAST/openfast/releases/tag/v5.0.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/OpenFAST/openfast",
+      "scope": "README: joins aerodynamics, hydrodynamics for offshore structures, control and structural dynamics in the time domain."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

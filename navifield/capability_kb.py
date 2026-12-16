@@ -238,6 +238,10 @@ def build(source=DATA, destination=DATABASE):
             load_targets(db, source)
             from .paper_cases import load_papers
             load_papers(db, source)
+            from .software_catalog import load_software
+            load_software(db, source)
+            from .capability_search import load_terms
+            load_terms(db, source)
         db.close()
     except Exception:
         if 'db' in locals(): db.close()
@@ -354,8 +358,10 @@ def show(identifier, database=DATABASE):
 
 
 def query(output, conditions=(), solver=None, version=None, database=DATABASE):
+    name = output.strip().casefold()
     with closing(connect(database)) as db:
-        rows = db.execute('SELECT DISTINCT c.body FROM capabilities c JOIN quantities q ON q.capability_id=c.id WHERE q.direction=? AND q.alias=? AND (? IS NULL OR c.solver=?) AND (? IS NULL OR c.version=?) ORDER BY c.id', ('outputs', output.casefold(), solver, solver, version, version)).fetchall()
+        # Identifiers use underscores; accept "von mises stress" for von_mises_stress.
+        rows = db.execute('SELECT DISTINCT c.body FROM capabilities c JOIN quantities q ON q.capability_id=c.id WHERE q.direction=? AND q.alias IN (?,?) AND (? IS NULL OR c.solver=?) AND (? IS NULL OR c.version=?) ORDER BY c.id', ('outputs', name, re.sub(r'[\s-]+', '_', name), solver, solver, version, version)).fetchall()
     values = [json.loads(row[0]) for row in rows]
     # Conditions are requirements of a capability, not a reason to claim suitability.
     return [v for v in values if not conditions or set(conditions).issubset(set(v['conditions']))]

@@ -16,7 +16,7 @@ python -m pip show navifield
 navifield capabilities paper-cases --doi 10.17482/uumfd.446304
 ```
 
-For a question in plain language, have the agent write UTF-8 `request.json` with a single `original_request` field containing your words. Run `navifield route request.json --brief`. On a partial or empty match, try the DOI, target or specific operating conditions. For pressure drop, try `navifield capabilities target-inventory --target pressure_drop`. Read back which quantity was studied, the model version, its applicability and the source. Identify which conclusions are supported by records, which are inferences and which inputs remain open. Reuse the interpreter and project for your next question.
+For a question in plain language, have the agent write UTF-8 `request.json` with a single `original_request` field containing your words. Run `navifield route request.json --brief`. On a partial or empty match, try the DOI, target or specific operating conditions. For pressure drop, try `navifield capabilities target-inventory --target pressure_drop`. Versions newer than 0.2.0 also accept plain words with `navifield capabilities search "pressure drop in a duct"`, and `navifield capabilities software --domains` lists open-source packages by field. Read back which quantity was studied, the model version, its applicability and the source. Identify which conclusions are supported by records, which are inferences and which inputs remain open. Reuse the interpreter and project for your next question.
 
 ## Prepare the query tools
 

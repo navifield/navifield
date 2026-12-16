@@ -1,0 +1,47 @@
+{
+  "id": "precice",
+  "name": "preCICE",
+  "kind": "coupler",
+  "domains": [
+    "coupling",
+    "fluid_structure_interaction",
+    "conjugate_heat_transfer"
+  ],
+  "summary": {
+    "en": "Coupling library that connects separate solvers for partitioned multiphysics, such as fluid-structure interaction.",
+    "zh": "把独立求解器连接起来做分区多物理场计算（如流固耦合）的耦合库。"
+  },
+  "check_first": {
+    "en": "Each solver needs an adapter. Check mapping direction, force or energy balance at the interface, and coupling convergence.",
+    "zh": "每个求解器都需要适配器；检查映射方向、界面力或能量守恒以及耦合收敛。"
+  },
+  "keywords": [
+    "FSI",
+    "co-simulation",
+    "partitioned coupling",
+    "流固耦合",
+    "联合仿真"
+  ],
+  "license": {
+    "id": "LGPL-3.0",
+    "source": "https://github.com/precice/precice"
+  },
+  "links": {
+    "home": "https://precice.org/",
+    "repository": "https://github.com/precice/precice",
+    "documentation": "https://precice.org/docs.html"
+  },
+  "release": {
+    "version": "v3.5.0",
+    "date": "2026-11-11",
+    "source": "https://github.com/precice/precice/releases/tag/v3.5.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/precice/precice",
+      "scope": "Repository description: coupling library for partitioned multi-physics and multi-scale simulations."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "indexed_solver": "precice"
+}

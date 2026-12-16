@@ -1,0 +1,47 @@
+{
+  "id": "moose",
+  "name": "MOOSE",
+  "kind": "framework",
+  "domains": [
+    "pde_framework",
+    "structural_mechanics",
+    "heat_transfer",
+    "porous_media",
+    "contact_mechanics"
+  ],
+  "summary": {
+    "en": "Finite element and finite volume framework with physics modules such as solid mechanics, heat transfer, contact, phase field and porous flow.",
+    "zh": "有限元/有限体积框架，含固体力学、传热、接触、相场与多孔流动等物理模块。"
+  },
+  "check_first": {
+    "en": "Results depend on the chosen module, its displacement formulation and the preconditioner. Start from the module's own test inputs.",
+    "zh": "结果取决于所选模块、位移格式和预条件；宜从模块自带测试输入开始。"
+  },
+  "keywords": [
+    "phase field",
+    "multiphysics framework",
+    "相场"
+  ],
+  "license": {
+    "id": "LGPL-2.1",
+    "source": "https://github.com/idaholab/moose/blob/next/LICENSE"
+  },
+  "links": {
+    "home": "https://mooseframework.inl.gov",
+    "repository": "https://github.com/idaholab/moose",
+    "documentation": "https://mooseframework.inl.gov"
+  },
+  "release": {
+    "version": "2026-09-25-release",
+    "date": "2026-09-25",
+    "source": "https://github.com/idaholab/moose/tree/2026-09-25-release"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/idaholab/moose",
+      "scope": "Repository description: parallel finite element/finite volume multiphysics environment."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "indexed_solver": "moose"
+}

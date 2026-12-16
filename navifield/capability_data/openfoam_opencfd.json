@@ -90,11 +90,11 @@
         ],
         "integration": [
           {
-            "source": "backend/agent_engine/templates/t3-incompressible-steady/template.json",
+            "source": "navifield/templates/t3-incompressible-steady/template.json",
             "scope": "Steady incompressible CFD template"
           },
           {
-            "source": "examples/cli-v01/valve/run_case.py",
+            "source": "[internal evidence path withheld]",
             "scope": "Fixed-pose flow and fluid force orchestration"
           },
           {
@@ -104,13 +104,13 @@
         ],
         "workstation": [
           {
-            "source": "START_HERE.md",
+            "source": "examples/cli-v01/pipe/README.md",
             "scope": "Windows native flow examples include eight-process turbulent pipe and public cavity; velocity readback separately covered by ASCII static-mesh path"
           }
         ],
         "reference": [
           {
-            "source": "backend/agent_engine/templates/t3-incompressible-steady/benchmark-reference.json",
+            "source": "examples/cli-v01/pipe/README.md",
             "scope": "Re 10000 turbulent pipe x=7 to 9 m pressure drop: 3.08960445 Pa vs 3.16 Pa Blasius estimate (−2.23%); applies to that setup only."
           }
         ]
@@ -4732,6 +4732,399 @@
         "reference": []
       },
       "validation": "Check conversion against material balance and compare integrated Qdot to reacted molar extent times molar heat release."
+    },
+    {
+      "id": "openfoam_opencfd.force_coefficients",
+      "module": "forceCoeffs function object",
+      "scope": "Compute drag (Cd), lift (Cl), side-force (Cs) and roll, pitch and yaw moment coefficients on named patches, split into pressure and viscous parts, with optional porous and front/rear axle contributions. The result depends on the reference velocity magUInf, area Aref, length lRef and the axes or centre of rotation you supply. coefficient.dat is a time history; a shedding frequency or Strouhal number needs a separate spectral analysis of it.",
+      "inputs": [
+        {
+          "id": "velocity",
+          "unit": "m/s",
+          "aliases": [
+            "速度",
+            "velocity field"
+          ]
+        },
+        {
+          "id": "pressure",
+          "unit": "Pa or m^2/s^2 (kinematic)",
+          "aliases": [
+            "压力"
+          ]
+        },
+        {
+          "id": "patch_selection",
+          "unit": "polyMesh patch name"
+        },
+        {
+          "id": "reference_velocity",
+          "unit": "m/s",
+          "aliases": [
+            "参考速度"
+          ]
+        },
+        {
+          "id": "reference_area",
+          "unit": "m^2",
+          "aliases": [
+            "参考面积"
+          ]
+        },
+        {
+          "id": "reference_length",
+          "unit": "m",
+          "aliases": [
+            "参考长度"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "drag_coefficient",
+          "unit": "1",
+          "aliases": [
+            "drag coefficient",
+            "cd",
+            "阻力系数"
+          ]
+        },
+        {
+          "id": "lift_coefficient",
+          "unit": "1",
+          "aliases": [
+            "lift coefficient",
+            "cl",
+            "升力系数"
+          ]
+        },
+        {
+          "id": "side_force_coefficient",
+          "unit": "1",
+          "aliases": [
+            "side force coefficient",
+            "侧力系数"
+          ]
+        },
+        {
+          "id": "moment_coefficient",
+          "unit": "1",
+          "aliases": [
+            "moment coefficient",
+            "力矩系数"
+          ]
+        }
+      ],
+      "conditions": [
+        "named_patch",
+        "reference_values_defined"
+      ],
+      "evidence": {
+        "documentation": [
+          {
+            "source": "https://api.openfoam.com/2606/classFoam_1_1functionObjects_1_1forceCoeffs.html",
+            "scope": "v2606 forceCoeffs: coefficient list, components, output files and mandatory magUInf, lRef and Aref entries."
+          }
+        ],
+        "integration": [],
+        "workstation": [],
+        "reference": []
+      },
+      "validation": "Reproduce a published cylinder or bluff-body coefficient with the same Aref and lRef. Check that the pressure and viscous parts add up to the total and that the mean no longer drifts."
+    },
+    {
+      "id": "openfoam_opencfd.wall_shear_stress",
+      "module": "wallShearStress function object",
+      "scope": "Compute the wall shear stress vector on wall patches from the shear-stress tensor of the turbulence model and the patch normal. The v2606 page gives the unit m^2/s^2, that is stress divided by density; confirm the dimensions of the written field before comparing with Pa. The sign follows the stated normal direction, so check it against a known flow before plotting skin friction or locating separation.",
+      "inputs": [
+        {
+          "id": "velocity",
+          "unit": "m/s",
+          "aliases": [
+            "速度",
+            "velocity field"
+          ]
+        },
+        {
+          "id": "patch_selection",
+          "unit": "polyMesh patch name"
+        },
+        {
+          "id": "turbulence_model_state",
+          "unit": "OpenFOAM turbulence fields"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "wall_shear_stress",
+          "unit": "m^2/s^2 (kinematic)",
+          "aliases": [
+            "wall shear stress",
+            "skin friction",
+            "壁面剪切应力",
+            "壁面切应力"
+          ]
+        }
+      ],
+      "conditions": [
+        "wall_patch"
+      ],
+      "evidence": {
+        "documentation": [
+          {
+            "source": "https://api.openfoam.com/2606/classFoam_1_1functionObjects_1_1wallShearStress.html",
+            "scope": "v2606 wallShearStress: definition, unit, default patches and output field."
+          }
+        ],
+        "integration": [],
+        "workstation": [],
+        "reference": []
+      },
+      "validation": "In fully developed laminar channel or pipe flow compare with the value from the pressure gradient, and integrate it over the wall to recover the viscous force."
+    },
+    {
+      "id": "openfoam_opencfd.wall_y_plus",
+      "module": "yPlus function object",
+      "scope": "Compute the near-wall y+ of the first cell for turbulence models, using either the expressions of the selected nut wall function or the flow field directly (useWallFunction). It shows whether the mesh suits the chosen wall treatment; it does not validate the turbulence model.",
+      "inputs": [
+        {
+          "id": "velocity",
+          "unit": "m/s",
+          "aliases": [
+            "速度",
+            "velocity field"
+          ]
+        },
+        {
+          "id": "turbulence_model_state",
+          "unit": "OpenFOAM turbulence fields"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "y_plus",
+          "unit": "1",
+          "aliases": [
+            "y+",
+            "yplus",
+            "first cell height",
+            "第一层网格高度",
+            "无量纲壁面距离"
+          ]
+        }
+      ],
+      "conditions": [
+        "turbulent",
+        "wall_patch"
+      ],
+      "evidence": {
+        "documentation": [
+          {
+            "source": "https://api.openfoam.com/2606/classFoam_1_1functionObjects_1_1yPlus.html",
+            "scope": "v2606 yPlus: near-wall y+ for turbulence models and the useWallFunction option."
+          }
+        ],
+        "integration": [],
+        "workstation": [],
+        "reference": []
+      },
+      "validation": "Compare with y+ from the wall shear stress, viscosity and first cell-centre distance in a channel flow, and report the range over the wall as well as the mean."
+    },
+    {
+      "id": "openfoam_opencfd.heat_transfer_coefficient",
+      "module": "heatTransferCoeff function object",
+      "scope": "Compute the heat transfer coefficient on patches as a field, with an optional Nusselt number from a length L and conductivity kappa. The value depends on the definition chosen in htcModel: ReynoldsAnalogy, localReferenceTemperature, fixedReferenceTemperature or faceZoneReferenceTemperature. L and kappa default to 1, so set both before using the Nusselt number.",
+      "inputs": [
+        {
+          "id": "temperature",
+          "unit": "K",
+          "aliases": [
+            "温度"
+          ]
+        },
+        {
+          "id": "patch_selection",
+          "unit": "polyMesh patch name"
+        },
+        {
+          "id": "reference_temperature",
+          "unit": "K",
+          "aliases": [
+            "参考温度"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "heat_transfer_coefficient",
+          "unit": "W/(m^2 K)",
+          "aliases": [
+            "heat transfer coefficient",
+            "htc",
+            "传热系数",
+            "换热系数"
+          ]
+        },
+        {
+          "id": "nusselt_number",
+          "unit": "1",
+          "aliases": [
+            "nusselt number",
+            "努塞尔数",
+            "努塞尔特数"
+          ]
+        }
+      ],
+      "conditions": [
+        "named_patch",
+        "reference_temperature_defined"
+      ],
+      "evidence": {
+        "documentation": [
+          {
+            "source": "https://api.openfoam.com/2606/classFoam_1_1functionObjects_1_1heatTransferCoeff.html",
+            "scope": "v2606 heatTransferCoeff: definition-dependent models, Nusselt number formula and defaults."
+          }
+        ],
+        "integration": [],
+        "workstation": [],
+        "reference": []
+      },
+      "validation": "Check against q/(T_wall - T_ref) from the wall heat flux with the same reference temperature, then against a laminar duct Nusselt number."
+    },
+    {
+      "id": "openfoam_opencfd.pressure_coefficient",
+      "module": "pressure function object (static, total, staticCoeff, totalCoeff)",
+      "scope": "Convert a pressure field to static or total pressure, or to the static or total pressure coefficient, from freestream density, pressure and velocity. Works on kinematic and static pressure. The isentropic mode and the hydrostatic options are not covered here.",
+      "inputs": [
+        {
+          "id": "pressure",
+          "unit": "Pa or m^2/s^2 (kinematic)",
+          "aliases": [
+            "压力"
+          ]
+        },
+        {
+          "id": "velocity",
+          "unit": "m/s",
+          "aliases": [
+            "速度",
+            "velocity field"
+          ]
+        },
+        {
+          "id": "freestream_conditions",
+          "unit": "Pa; kg/m^3; m/s",
+          "aliases": [
+            "来流条件"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "pressure_coefficient",
+          "unit": "1",
+          "aliases": [
+            "pressure coefficient",
+            "压力系数"
+          ]
+        },
+        {
+          "id": "total_pressure",
+          "unit": "Pa",
+          "aliases": [
+            "total pressure",
+            "总压"
+          ]
+        },
+        {
+          "id": "total_pressure_coefficient",
+          "unit": "1",
+          "aliases": [
+            "total pressure coefficient",
+            "总压系数"
+          ]
+        }
+      ],
+      "conditions": [
+        "freestream_conditions_defined"
+      ],
+      "evidence": {
+        "documentation": [
+          {
+            "source": "https://api.openfoam.com/2606/classFoam_1_1functionObjects_1_1pressure.html",
+            "scope": "v2606 pressure: formulas and the mode entry."
+          }
+        ],
+        "integration": [],
+        "workstation": [],
+        "reference": []
+      },
+      "validation": "At a stagnation point in low-speed flow the static pressure coefficient should be close to 1, and the total pressure coefficient close to 1 outside wakes and boundary layers."
+    },
+    {
+      "id": "openfoam_opencfd.vortex_identification",
+      "module": "vorticity / Q / Lambda2 function objects",
+      "scope": "Compute vorticity (the curl of velocity), the second invariant Q of the velocity gradient, or Lambda2, to show vortices and wakes as fields or isosurfaces. They describe the computed velocity field and need a chosen threshold; the picture changes with mesh resolution and averaging.",
+      "inputs": [
+        {
+          "id": "velocity",
+          "unit": "m/s",
+          "aliases": [
+            "速度",
+            "velocity field"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "vorticity",
+          "unit": "1/s",
+          "aliases": [
+            "涡量"
+          ]
+        },
+        {
+          "id": "q_criterion",
+          "unit": "1/s^2",
+          "aliases": [
+            "q criterion",
+            "q准则"
+          ]
+        },
+        {
+          "id": "lambda2_criterion",
+          "unit": "1/s^2",
+          "aliases": [
+            "lambda2",
+            "lambda 2 criterion",
+            "λ2准则"
+          ]
+        }
+      ],
+      "conditions": [
+        "velocity_field"
+      ],
+      "evidence": {
+        "documentation": [
+          {
+            "source": "https://api.openfoam.com/2606/classFoam_1_1functionObjects_1_1vorticity.html",
+            "scope": "v2606 vorticity: curl of the velocity."
+          },
+          {
+            "source": "https://api.openfoam.com/2606/classFoam_1_1functionObjects_1_1Q.html",
+            "scope": "v2606 Q: second invariant of the velocity gradient tensor."
+          },
+          {
+            "source": "https://api.openfoam.com/2606/classFoam_1_1functionObjects_1_1Lambda2.html",
+            "scope": "v2606 Lambda2: eigenvalue-based vortex identification after Jeong and Hussain (1995)."
+          }
+        ],
+        "integration": [],
+        "workstation": [],
+        "reference": []
+      },
+      "validation": "Solid-body rotation has uniform vorticity equal to twice the rotation rate and positive Q; plane shear has zero Q."
     }
   ],
   "manual_modules": [
@@ -4982,7 +5375,13 @@
         "openfoam_opencfd.suction_pressure_projection",
         "openfoam_opencfd.wall_force_and_moment",
         "openfoam_opencfd.wall_heat_flux_readback",
-        "openfoam_opencfd.open_suction_chamber_pressure"
+        "openfoam_opencfd.open_suction_chamber_pressure",
+        "openfoam_opencfd.force_coefficients",
+        "openfoam_opencfd.wall_shear_stress",
+        "openfoam_opencfd.wall_y_plus",
+        "openfoam_opencfd.heat_transfer_coefficient",
+        "openfoam_opencfd.pressure_coefficient",
+        "openfoam_opencfd.vortex_identification"
       ],
       "gaps": [
         "壁面热流、面积加权、探针、噪声和导出格式待补数据契约。"

@@ -1,0 +1,52 @@
+{
+  "id": "nekrs",
+  "name": "nekRS",
+  "kind": "solver",
+  "domains": [
+    "cfd_incompressible",
+    "turbulence",
+    "conjugate_heat_transfer"
+  ],
+  "summary": {
+    "en": "GPU-ready spectral element CFD solver for incompressible and low-Mach flow, LES and RANS.",
+    "zh": "面向 GPU 的谱元 CFD 求解器，用于不可压与低马赫流动、LES 和 RANS。"
+  },
+  "check_first": {
+    "en": "Needs high-order curvilinear hexahedral meshes and usually an HPC system. Windows and WSL are not supported.",
+    "zh": "需要高阶曲线六面体网格，通常在高性能计算机上运行；不支持 Windows 和 WSL。"
+  },
+  "keywords": [
+    "DNS",
+    "LES",
+    "spectral element",
+    "high order",
+    "直接数值模拟",
+    "大涡模拟",
+    "谱元"
+  ],
+  "license": {
+    "id": "BSD-3-Clause",
+    "source": "https://github.com/Nek5000/nekRS/blob/master/LICENSE"
+  },
+  "links": {
+    "home": "https://nek5000.github.io/",
+    "repository": "https://github.com/Nek5000/nekRS",
+    "documentation": "https://nek5000.github.io/"
+  },
+  "release": {
+    "version": "v26.0",
+    "date": "2026-01-27",
+    "source": "https://github.com/Nek5000/nekRS/releases/tag/v26.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/Nek5000/nekRS",
+      "scope": "README capabilities list and build requirements."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "windows": {
+    "support": "not_supported",
+    "source": "https://github.com/Nek5000/nekRS"
+  }
+}

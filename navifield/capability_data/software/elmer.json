@@ -1,0 +1,48 @@
+{
+  "id": "elmer",
+  "name": "Elmer FEM",
+  "kind": "solver",
+  "domains": [
+    "heat_transfer",
+    "structural_mechanics",
+    "cfd_incompressible",
+    "electromagnetics_low_frequency",
+    "acoustics"
+  ],
+  "summary": {
+    "en": "Multiphysics finite element package with separate model modules for heat, elasticity, flow, electromagnetics and acoustics.",
+    "zh": "多物理场有限元软件，传热、弹性、流动、电磁和声学由独立模型模块提供。"
+  },
+  "check_first": {
+    "en": "Pick the model chapter first, then confirm its equations, boundary conditions and coupling order in the Models Manual.",
+    "zh": "先选定模型章节，再到 Models Manual 核对方程、边界条件和耦合次序。"
+  },
+  "keywords": [
+    "multiphysics",
+    "induction heating",
+    "多物理场",
+    "感应加热"
+  ],
+  "license": {
+    "id": "GPL-2.0",
+    "source": "https://github.com/ElmerCSC/elmerfem/blob/devel/LICENSE.md"
+  },
+  "links": {
+    "home": "https://www.elmerfem.org",
+    "repository": "https://github.com/ElmerCSC/elmerfem",
+    "documentation": "https://www.elmerfem.org"
+  },
+  "release": {
+    "version": "release-26.2",
+    "date": "2026-04-28",
+    "source": "https://github.com/ElmerCSC/elmerfem/releases/tag/release-26.2"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/ElmerCSC/elmerfem",
+      "scope": "Official repository of Elmer FEM."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "indexed_solver": "elmer"
+}

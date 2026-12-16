@@ -1,0 +1,54 @@
+{
+  "id": "capytaine",
+  "name": "Capytaine",
+  "kind": "solver",
+  "domains": [
+    "offshore_hydrodynamics"
+  ],
+  "summary": {
+    "en": "Python boundary element solver for linear wave loads on floating bodies in the frequency domain: added mass, damping and excitation force.",
+    "zh": "频域线性波浪与浮体相互作用的 Python 边界元求解器：附加质量、阻尼和激励力。"
+  },
+  "check_first": {
+    "en": "Linear potential flow: no viscous drag, breaking waves or large motions.",
+    "zh": "线性势流理论：不含黏性阻力、破碎波和大幅运动。"
+  },
+  "keywords": [
+    "wave load",
+    "floating body",
+    "added mass",
+    "seakeeping",
+    "RAO",
+    "ship",
+    "波浪载荷",
+    "浮体",
+    "附加质量",
+    "耐波性",
+    "船舶"
+  ],
+  "license": {
+    "id": "Apache-2.0",
+    "source": "https://github.com/capytaine/capytaine"
+  },
+  "links": {
+    "home": "https://capytaine.org",
+    "repository": "https://github.com/capytaine/capytaine",
+    "documentation": "https://capytaine.org/stable/"
+  },
+  "release": {
+    "version": "v3.1.0",
+    "date": "2026-11-30",
+    "source": "https://github.com/capytaine/capytaine/releases/tag/v3.1.0"
+  },
+  "evidence": [
+    {
+      "source": "https://capytaine.org/stable/features.html",
+      "scope": "Features: linear wave loads on floating structures in the frequency domain, added mass and radiation damping."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "windows": {
+    "support": "native",
+    "source": "https://github.com/capytaine/capytaine"
+  }
+}

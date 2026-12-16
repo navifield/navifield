@@ -1,0 +1,56 @@
+{
+  "id": "kratos",
+  "name": "Kratos Multiphysics",
+  "kind": "framework",
+  "domains": [
+    "structural_mechanics",
+    "contact_mechanics",
+    "cfd_incompressible",
+    "fluid_structure_interaction",
+    "particles_dem"
+  ],
+  "summary": {
+    "en": "Parallel multiphysics framework with applications for structures, contact, incompressible flow, fluid-structure interaction and discrete elements.",
+    "zh": "并行多物理场框架，含结构、接触、不可压流动、流固耦合与离散元应用。"
+  },
+  "check_first": {
+    "en": "Capabilities sit in separate applications that can have their own licences. Confirm the one you need is in the package you install.",
+    "zh": "功能分布在各应用中，许可证可能不同；确认所装包中包含所需应用。"
+  },
+  "keywords": [
+    "FSI",
+    "DEM",
+    "granular",
+    "shell",
+    "composite",
+    "流固耦合",
+    "离散元",
+    "壳",
+    "复合材料"
+  ],
+  "license": {
+    "id": "BSD-4-Clause",
+    "source": "https://github.com/KratosMultiphysics/Kratos/blob/master/kratos/license.txt"
+  },
+  "links": {
+    "home": "https://kratosmultiphysics.github.io/Kratos/",
+    "repository": "https://github.com/KratosMultiphysics/Kratos",
+    "documentation": "https://kratosmultiphysics.github.io/Kratos/"
+  },
+  "release": {
+    "version": "v10.4.4",
+    "date": "2026-10-06",
+    "source": "https://github.com/KratosMultiphysics/Kratos/releases/tag/v10.4.4"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/KratosMultiphysics/Kratos",
+      "scope": "README: list of main applications and supported platforms."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "windows": {
+    "support": "native",
+    "source": "https://github.com/KratosMultiphysics/Kratos"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "code_saturne",
+  "name": "code_saturne",
+  "kind": "solver",
+  "domains": [
+    "cfd_incompressible",
+    "turbulence",
+    "heat_transfer",
+    "combustion",
+    "multiphase_flow"
+  ],
+  "summary": {
+    "en": "EDF's general-purpose finite volume CFD code, with modules for radiation, combustion, MHD, compressible, particle-laden and atmospheric flow.",
+    "zh": "EDF 通用有限体积 CFD 软件，含辐射、燃烧、磁流体、可压、含颗粒两相和大气流动模块。"
+  },
+  "check_first": {
+    "en": "Runs on Linux and UNIX. Particle-laden flow uses the Euler-Lagrange approach, so check it fits your loading.",
+    "zh": "运行于 Linux/UNIX；含颗粒两相流采用欧拉–拉格朗日方法，需核对其适用颗粒载荷。"
+  },
+  "keywords": [
+    "atmospheric flow",
+    "radiative heat transfer",
+    "大气流动",
+    "辐射传热"
+  ],
+  "license": {
+    "id": "GPL-2.0",
+    "source": "https://github.com/code-saturne/code_saturne/blob/master/COPYING"
+  },
+  "links": {
+    "home": "https://www.code-saturne.org",
+    "repository": "https://github.com/code-saturne/code_saturne",
+    "documentation": "https://www.code-saturne.org"
+  },
+  "release": {
+    "version": "v9.2.0",
+    "date": "2026-07-06",
+    "source": "https://github.com/code-saturne/code_saturne/tree/v9.2.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/code-saturne/code_saturne",
+      "scope": "README: incompressible or expandable flows with heat transfer and turbulence; dedicated modules; Linux and UNIX platforms."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}
