@@ -933,6 +933,26 @@ def surface_cp(body, volume, prs, p_ref, q):
 
 
 # ---------------------------------------------------------------- main
+def check_3d_drawing():
+    """Stop with a message where VTK would crash the interpreter.
+
+    Without a usable OpenGL driver on Windows, VTK falls back to Mesa's osmesa.dll,
+    and the first 3D image is an access violation if that library is missing too.
+    """
+    if sys.platform != "win32":
+        return
+    from vtkmodules.vtkRenderingCore import vtkRenderWindow
+    if vtkRenderWindow().GetClassName() != "vtkOSOpenGLRenderWindow":
+        return
+    import ctypes
+    try:
+        ctypes.WinDLL("osmesa.dll", winmode=0)  # 0: the search path VTK uses, PATH included
+    except OSError:
+        raise SystemExit("cannot draw the 3D figures: this Windows session has no usable OpenGL driver and no "
+                         "osmesa.dll. Update the graphics driver, run from a normal desktop session, or install "
+                         "Mesa (https://github.com/pal1000/mesa-dist-win).") from None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("result")
@@ -991,6 +1011,8 @@ def main(argv=None):
     flow = axis_index(args.flow_axis)
     thin = int(np.argmin(span))
     two_d = args.two_d or span[thin] < 0.02 * span.max()
+    if not two_d:
+        check_3d_drawing()
 
     vel = case_io.ensure_vector(volume, case_io.find_field(volume, args.velocity_field, case_io.VELOCITY_NAMES))
     prs = case_io.find_field(volume, args.pressure_field, case_io.PRESSURE_NAMES)

@@ -102,6 +102,25 @@ def figures():
     return cfd_figures
 
 
+def test_missing_opengl_is_reported(figures, monkeypatch):
+    """VTK would crash the interpreter here, so the script has to stop before it draws."""
+    import ctypes
+    from types import SimpleNamespace
+    from vtkmodules import vtkRenderingCore
+
+    def missing(name, **kwargs):
+        raise OSError(name)
+
+    window = SimpleNamespace(GetClassName=lambda: "vtkOSOpenGLRenderWindow")
+    monkeypatch.setattr(figures, "sys", SimpleNamespace(platform="win32"))
+    monkeypatch.setattr(vtkRenderingCore, "vtkRenderWindow", lambda: window)
+    monkeypatch.setattr(ctypes, "WinDLL", missing, raising=False)
+    with pytest.raises(SystemExit, match="no usable OpenGL driver"):
+        figures.check_3d_drawing()
+    monkeypatch.setattr(ctypes, "WinDLL", lambda name, **kwargs: None, raising=False)
+    figures.check_3d_drawing()
+
+
 def _box_with_hole(lo, hi, shape, hole):
     """Box mesh without patch names; hole = (lo, hi) of the cells removed to form a body."""
     import numpy as np
