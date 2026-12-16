@@ -17,10 +17,12 @@ call configure-toolchain.cmd
 
 ```bat
 "%NAVIFIELD_PYTHON%" examples\cli-v01\beam\make_case.py work\beam\case
-navifield.cmd run --project work\beam --cwd case --cores 8 --wall-seconds 870 -- ccx -i beam
+navifield.cmd run --project work\beam --cwd case --cores 4 --wall-seconds 870 -- ccx -i beam
 "%NAVIFIELD_PYTHON%" examples\cli-v01\beam\check.py work\beam\case
 navifield.cmd show --project work\beam --rid r001
 ```
+
+`--cores` 不能超过本机的逻辑处理器数，否则 NaviField 会拒绝启动，并提示 `requested cores unavailable`。
 
 ## 如何核对
 
