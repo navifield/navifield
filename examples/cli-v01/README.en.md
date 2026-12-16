@@ -10,6 +10,7 @@ Choose the quantity you want to calculate. Each worked example includes input ge
 | [Lid-driven cavity velocity](cavity/README.md) | OpenFOAM | Compare velocities along both centrelines with the numerical benchmark by Ghia and colleagues. |
 | [Pipe pressure drop](pipe/README.md) | OpenFOAM and Microsoft MPI | Compare the pressure drop between two stations with the Blasius correlation. |
 | [Brass-fin temperature](brass-fin/README.md) | CalculiX | Compare eight surface temperatures with the paper's simulation and thermocouple measurements, and check the heat balance. |
+| [Thick cylinder under internal pressure](pressurised-cylinder/README.md) | DOLFINx (Linux or Docker) | Compare displacement, von Mises stress and the force balance with the exact Lamé solution, and check mesh convergence. |
 
 To query a workflow for a different problem, start with a sample request for [model selection](model-selection/), [turbulence models](turbulence-selection/) or [equipment workflows](device-chains/). The JSON files in those directories are inputs for the knowledge-base query.
 

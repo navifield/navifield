@@ -9,9 +9,9 @@
 - 新增 `navifield capabilities search`，可用中文或英文日常用语搜索求解器能力、论文、功能和开源软件，并列出未识别的词。
 - 新增 `navifield capabilities software`，按领域浏览 32 个开源仿真软件，给出许可证、最近核对的版本和来源。其中 23 个仅有目录信息，没有能力记录。
 - 新增 OpenFOAM v2606 的力系数、壁面剪切应力、y+、传热系数、压力系数和涡识别六条能力记录，依据官方文档编写，未在本项目中运行验证。
-- DOLFINx 能力记录和功能索引从 0.10.0.post3 更新到 0.12.0：新增 10 条记录，覆盖屈曲后路径、曲面方程、网格分区、区域分解等新示例，并说明已移除的 Newton 求解器接口及 Windows 安装限制。依据官方文档和源码编写，未在本项目中运行验证。
+- DOLFINx 能力记录和功能索引从 0.10.0.post3 更新到 0.12.0：新增 10 条记录，覆盖屈曲后路径、曲面方程、网格分区、区域分解等新示例，并说明已移除的 Newton 求解器接口及 Windows 安装限制。依据官方文档和源码编写；除线弹性和 SuperLU_DIST 线性求解两条外，未在本项目中运行验证。
 - 更正 DOLFINx 混合拓扑示例的说明：该示例求解 Helmholtz 方程，不是泊松方程。记录编号 `dolfinx.mixed_topology_poisson` 保持不变。
-- 新增[内压厚壁圆筒](examples/cli-v01/pressurised-cylinder/README.md)算例和 `solver benchmarks` 流程，在 GitHub Actions 中用 DOLFINx 0.12.0 求解并与 Lamé 精确解比较。
+- 新增[内压厚壁圆筒](examples/cli-v01/pressurised-cylinder/README.md)算例和 `solver benchmarks` 流程，在 GitHub Actions 中用 DOLFINx 0.12.0 求解并与 Lamé 精确解比较，首次运行已通过。
 - `navifield capabilities query` 接受用空格代替下划线的量名；没有结果时在标准错误输出中提示改用 `search`。
 - 能力记录中指向未公开文件的证据路径改为公开示例，或标为 `[internal evidence path withheld]`。
 - 新增知识库测试、目录核对脚本 `tools/check_catalogue.py` 和[知识库维护说明](docs/capability-database.md)。

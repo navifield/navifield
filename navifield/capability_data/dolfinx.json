@@ -74,10 +74,20 @@
           }
         ],
         "integration": [],
-        "workstation": [],
-        "reference": []
+        "workstation": [
+          {
+            "source": "examples/cli-v01/pressurised-cylinder/README.md",
+            "scope": "Native DOLFINx 0.12.0 runs in the official Linux container on GitHub Actions, 16 December 2026: PETSc with a MUMPS direct solve on one and two processes, SuperLU_DIST on two and SciPy on one. Not run on Windows, and the AMG solver of the upstream example was not tested."
+          }
+        ],
+        "reference": [
+          {
+            "source": "examples/cli-v01/pressurised-cylinder/README.md",
+            "scope": "Thick cylinder under internal pressure, plane strain, against the Lamé solution on the finest of three meshes: relative errors 2.05e-7 in nodal displacement, 6.41e-4 in von Mises stress and 8.64e-4 in its peak. Applies to that geometry, load and material only."
+          }
+        ]
       },
-      "validation": "Compare axial displacement and stress with a uniform tension-bar solution away from constraints and check mesh convergence."
+      "validation": "Compare axial displacement and stress with a uniform tension-bar solution away from constraints and check mesh convergence. The pressurised-cylinder example does this comparison with the Lamé solution for a thick cylinder."
     },
     {
       "id": "dolfinx.mixed_poisson",
@@ -2492,10 +2502,20 @@
           }
         ],
         "integration": [],
-        "workstation": [],
-        "reference": []
+        "workstation": [
+          {
+            "source": "examples/cli-v01/pressurised-cylinder/README.md",
+            "scope": "Native DOLFINx 0.12.0 run on two processes in the official Linux container on GitHub Actions, 16 December 2026. Not run on Windows."
+          }
+        ],
+        "reference": [
+          {
+            "source": "examples/cli-v01/pressurised-cylinder/README.md",
+            "scope": "Linear elasticity of a thick cylinder under internal pressure: errors against the Lamé solution equal those of the PETSc and SciPy runs to three digits."
+          }
+        ]
       },
-      "validation": "采用制造解核对误差，并与 PETSc 或 SciPy 直接求解的结果比较。该验证尚未执行。"
+      "validation": "已用内压厚壁圆筒算例与精确解、PETSc 和 SciPy 的结果比较。其他方程、大网格和更多进程尚未验证；换用时应先做同样的比较。"
     }
   ],
   "manual_modules": [

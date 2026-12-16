@@ -15,6 +15,10 @@ Windows MinGW 发行文件标为 v2606。该发行文件中的求解器在实测
 
 串行算例可直接使用对应的安装目录。若 OpenFOAM 默认使用 dummy 通信库，按[圆管案例的八进程配置](examples/cli-v01/pipe/README.md#配置环境)在自己的电脑上选择同一发行包提供的 MS-MPI 变体。此 ZIP 不含求解器、MPI、MinGW 二进制文件或它们的安装程序。
 
+## Linux 容器示例
+
+[内压厚壁圆筒](examples/cli-v01/pressurised-cylinder/README.md)使用 DOLFINx 官方镜像 `dolfinx/dolfinx:v0.12.0`，由用户或 GitHub Actions 从 [Docker Hub](https://hub.docker.com/r/dolfinx/dolfinx) 下载，本项目不分发。DOLFINx 采用 [GNU LGPL v3 或更高版本](https://github.com/FEniCS/dolfinx/blob/v0.12.0/COPYING.LESSER)。镜像还包含 PETSc、MUMPS、SuperLU_DIST 和 SciPy 等组件，各自适用其许可。
+
 ## Python 及其依赖
 
 | 组件 | 用途 | 上游许可 |

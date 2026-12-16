@@ -1,6 +1,6 @@
 # 公开案例
 
-按要计算的物理量选择一例。以下四例均提供生成输入、运行本机求解器和读回结果的步骤。首次使用可先[安装公开版](../../docs/quick-start.md)。
+按要计算的物理量选择一例。以下五例均提供生成输入、运行本机求解器和读回结果的步骤。首次使用可先[安装公开版](../../docs/quick-start.md)。
 
 | 想计算的量 | 本机求解器 | 读回后怎样检查 |
 | --- | --- | --- |
@@ -8,6 +8,7 @@
 | [方腔中心线速度](cavity/README.md) | OpenFOAM | 两条中心线的速度与 Ghia 等人的数值基准比较 |
 | [圆管压降](pipe/README.md) | OpenFOAM + Microsoft MPI | 两个截面之间的压降与 Blasius 关系估算值比较 |
 | [黄铜翅片温度](brass-fin/README.md) | CalculiX | 八个测站的表面温度与论文模拟和热电偶测量比较，并检查热收支 |
+| [内压厚壁圆筒的位移与应力](pressurised-cylinder/README.md) | DOLFINx（Linux 或 Docker） | 位移、等效应力和合力与 Lamé 精确解比较，并检查网格收敛阶 |
 
 ## 用自己的工况查询
 
