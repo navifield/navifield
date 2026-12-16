@@ -34,27 +34,9 @@ jobs:
       # A broken install would otherwise only show up as skipped tests.
       - name: Check that the plotting packages load
         run: python -c "import matplotlib, pyvista; print(pyvista.__version__, pyvista.vtk_version_info)"
-      - name: Probe the message without OpenGL (temporary)
-        shell: bash
-        run: |
-          set +e
-          python -c "import sys; sys.path.insert(0,'tests'); import test_cfd_postprocessing_skill as t; t._cylinder_case('probe.vtu')"
-          python skills/cfd-postprocessing/scripts/cfd_figures.py probe.vtu --out probe --length 0.1 --velocity 1 --density 1000 --p-ref 0 2>&1 | tail -6
-          echo "PROBE exit ${PIPESTATUS[0]}"
-          exit 0
       # The runners have no OpenGL driver, and VTK crashes on the first 3D image
       # without one. This installs Mesa's software renderer.
       - name: Install a software renderer
         uses: pyvista/setup-headless-display-action@10e6efb97af3cd1523828f0e22c39f0e4567f3e4 # v5.2.0
       - name: Run figure tests
         run: pytest -v -rs tests/test_cfd_postprocessing_skill.py
-      - name: Draw the probe case and keep the figures (temporary)
-        shell: bash
-        run: |
-          python skills/cfd-postprocessing/scripts/cfd_figures.py probe.vtu --out probe --length 0.1 --velocity 1 --density 1000 --p-ref 0
-          ls -l probe
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe-${{ matrix.python-version }}
-          path: probe
-          retention-days: 1

@@ -5,6 +5,7 @@
 - 命令行遇到无效运行编号、缺失文件或非法项目路径时，输出一行 JSON 失败信息并返回 1，不再打印 Python 回溯。
 - 新增 `test` 可选依赖、pytest 配置和 Windows GitHub Actions 测试流程；参与开发说明改为用 `pytest` 运行全部测试，并补充英文版。
 - Windows 测试流程安装绘图依赖，并运行 `cfd-postprocessing` 技能的出图测试。
+- `cfd-postprocessing` 技能在没有可用 OpenGL 的 Windows 环境中给出明确提示并退出，不再直接崩溃。
 
 ## 0.2.0
 
