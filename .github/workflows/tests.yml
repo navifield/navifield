@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package with test extra
+        run: python -m pip install ".[test]"
+      # The pytest entry point (not "python -m pytest") keeps the source tree off
+      # sys.path, so the tests exercise the installed package and its package data.
+      - name: Run tests
+        run: pytest -v
