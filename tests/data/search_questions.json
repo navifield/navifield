@@ -42,6 +42,10 @@
     {"text": "creep of a turbine disk", "accept": ["calculix"]},
     {"text": "photonic crystal band structure", "accept": ["meep"]},
     {"text": "流固耦合", "accept": ["precice"]},
+    {"text": "snap-through of a shallow arch", "accept": ["dolfinx.snap_through_buckling"]},
+    {"text": "sound scattered by a rigid obstacle", "accept": ["dolfinx.helmholtz"]},
+    {"text": "声散射", "accept": ["dolfinx.helmholtz"]},
+    {"text": "split a mesh between MPI ranks", "accept": ["dolfinx.mesh_partitioning"]},
     {"text": "plot streamlines from results", "accept": ["paraview"]}
   ]
 }

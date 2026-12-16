@@ -1,7 +1,7 @@
 {
   "domain": "phase_change",
   "solver": "dolfinx",
-  "version": "0.10.0.post3",
+  "version": "0.12.0",
   "assessment": [
     {
       "phenomenon": "melting_solidification",
@@ -11,14 +11,14 @@
       "evidence": [
         {
           "kind": "version_source",
-          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.10.0.post3/python/dolfinx/fem/petsc.py",
-          "locator": "NonlinearProblem 类，约第 1042–1072 行",
+          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.12.0/python/dolfinx/fem/petsc.py",
+          "locator": "NonlinearProblem 类，约第 2012–2130 行",
           "claim": "接受用户给出的 UFL 残差与可选 Jacobian，由 PETSc SNES 求解。API 不定义相变材料关系或界面质量源。"
         },
         {
           "kind": "upstream_case",
-          "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_cahn-hilliard.html",
-          "locator": "Problem statement；Equation differentiation；Time stepping",
+          "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_cahn-hilliard.html",
+          "locator": "Equation and problem definition；Operator split form；Time discretisation",
           "claim": "官方示例联立浓度和化学势求相分离。所示扩散界面方程未包含热焓、潜热或液汽质量交换。"
         }
       ]
@@ -31,14 +31,14 @@
       "evidence": [
         {
           "kind": "version_source",
-          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.10.0.post3/python/dolfinx/fem/petsc.py",
-          "locator": "NonlinearProblem 类，约第 1042–1072 行",
+          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.12.0/python/dolfinx/fem/petsc.py",
+          "locator": "NonlinearProblem 类，约第 2012–2130 行",
           "claim": "接受用户给出的 UFL 残差与可选 Jacobian，由 PETSc SNES 求解。API 不定义相变材料关系或界面质量源。"
         },
         {
           "kind": "upstream_case",
-          "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_navier-stokes.html",
-          "locator": "Problem formulation；incompressible Navier–Stokes demonstration",
+          "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_navier-stokes.html",
+          "locator": "Governing equations；incompressible Navier–Stokes demonstration",
           "claim": "官方示例实现不可压流动弱式及离散，对沸腾或冷凝不提供液汽传质、壁面闭合或验证。"
         }
       ]
@@ -51,14 +51,14 @@
       "evidence": [
         {
           "kind": "version_source",
-          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.10.0.post3/python/dolfinx/fem/petsc.py",
-          "locator": "NonlinearProblem 类，约第 1042–1072 行",
+          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.12.0/python/dolfinx/fem/petsc.py",
+          "locator": "NonlinearProblem 类，约第 2012–2130 行",
           "claim": "接受用户给出的 UFL 残差与可选 Jacobian，由 PETSc SNES 求解。API 不定义相变材料关系或界面质量源。"
         },
         {
           "kind": "upstream_case",
-          "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_navier-stokes.html",
-          "locator": "Problem formulation；incompressible Navier–Stokes demonstration",
+          "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_navier-stokes.html",
+          "locator": "Governing equations；incompressible Navier–Stokes demonstration",
           "claim": "官方示例实现不可压流动弱式及离散，对沸腾或冷凝不提供液汽传质、壁面闭合或验证。"
         }
       ]
