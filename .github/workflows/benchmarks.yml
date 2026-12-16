@@ -1,0 +1,49 @@
+name: solver benchmarks
+
+# Runs a real solver on a case with a known answer. The container image is about 1 GB,
+# so this runs only when the case changes, once a month, or by hand.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 3 * *"
+  pull_request:
+    paths:
+      - "examples/cli-v01/pressurised-cylinder/**"
+      - ".github/workflows/benchmarks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  dolfinx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      # The official v0.12.0 image, fixed by digest so that the run stays comparable.
+      image: dolfinx/dolfinx:v0.12.0@sha256:2f63a6ffb72b59e402631b2957f13a7955501ec3728df139a887c8fdfc21b333
+    defaults:
+      run:
+        shell: bash
+        working-directory: examples/cli-v01/pressurised-cylinder
+    steps:
+      - uses: actions/checkout@v4
+      - name: PETSc, one process
+        run: |
+          python solve.py work/petsc-1
+          python check.py work/petsc-1
+      # The remaining steps run even if an earlier one fails, to show which solver is at fault.
+      - name: PETSc, two processes
+        if: ${{ !cancelled() }}
+        run: |
+          mpirun -n 2 python solve.py work/petsc-2
+          python check.py work/petsc-2
+      - name: SuperLU_DIST, two processes
+        if: ${{ !cancelled() }}
+        run: |
+          mpirun -n 2 python solve.py work/superlu --solver superlu_dist
+          python check.py work/superlu
+      - name: SciPy, one process
+        if: ${{ !cancelled() }}
+        run: |
+          python solve.py work/scipy --solver scipy
+          python check.py work/scipy
