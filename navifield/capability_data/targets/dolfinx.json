@@ -1,7 +1,7 @@
 [
   {
     "solver": "dolfinx",
-    "version": "0.10.0.post3",
+    "version": "0.12.0",
     "target": "pressure_drop",
     "role": "custom",
     "model": "DOLFINx/UFL 自定义有限元弱形式",
@@ -31,17 +31,17 @@
     ],
     "evidence": [
       {
-        "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_elasticity.html",
-        "locator": "0.10.0.post3 线弹性示例和 UFL 有限元框架",
+        "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_elasticity.html",
+        "locator": "0.12.0 线弹性示例和 UFL 有限元框架",
         "claim": "固定版手册、源码或示例支持所列求解或工具范围；不代表目标工况精度已验证。"
       },
       {
-        "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_stokes.html",
+        "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_stokes.html",
         "locator": "Taylor–Hood Stokes，压力零空间",
         "claim": "在黏性线性极限组装速度和压力混合空间，指定压力零空间；求测站压差仍需自编。"
       },
       {
-        "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_navier-stokes.html",
+        "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_navier-stokes.html",
         "locator": "divergence-conforming DG Navier–Stokes",
         "claim": "固定版实例给含惯性的不可压离散与时间推进。"
       }
@@ -66,7 +66,7 @@
   },
   {
     "solver": "dolfinx",
-    "version": "0.10.0.post3",
+    "version": "0.12.0",
     "target": "heat_duty",
     "role": "custom",
     "model": "DOLFINx/UFL 自定义有限元弱形式",
@@ -94,12 +94,12 @@
     ],
     "evidence": [
       {
-        "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_elasticity.html",
-        "locator": "0.10.0.post3 线弹性示例和 UFL 有限元框架",
+        "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_elasticity.html",
+        "locator": "0.12.0 线弹性示例和 UFL 有限元框架",
         "claim": "固定版手册、源码或示例支持所列求解或工具范围；不代表目标工况精度已验证。"
       },
       {
-        "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_poisson.html",
+        "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_poisson.html",
         "locator": "Poisson weak form，Neumann 积分",
         "claim": "给扩散及法向边界积分基本形式；可复用装配 API 自定义能量平流、时间项和热流率。"
       }
@@ -127,7 +127,7 @@
   },
   {
     "solver": "dolfinx",
-    "version": "0.10.0.post3",
+    "version": "0.12.0",
     "target": "wall_temperature",
     "role": "custom",
     "model": "DOLFINx/UFL 自定义有限元弱形式",
@@ -155,12 +155,12 @@
     ],
     "evidence": [
       {
-        "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_elasticity.html",
-        "locator": "0.10.0.post3 线弹性示例和 UFL 有限元框架",
+        "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_elasticity.html",
+        "locator": "0.12.0 线弹性示例和 UFL 有限元框架",
         "claim": "固定版手册、源码或示例支持所列求解或工具范围；不代表目标工况精度已验证。"
       },
       {
-        "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_poisson.html",
+        "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_poisson.html",
         "locator": "Poisson Dirichlet/Neumann 混合边界",
         "claim": "提供导热弱式与边界分组起点；Robin/流固接口条件及温度后处理需自编。"
       }
@@ -188,7 +188,7 @@
   },
   {
     "solver": "dolfinx",
-    "version": "0.10.0.post3",
+    "version": "0.12.0",
     "target": "thermal_stress",
     "role": "custom",
     "model": "DOLFINx/UFL 自定义有限元弱形式，可参考线弹性示例",
@@ -219,12 +219,12 @@
     ],
     "evidence": [
       {
-        "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_elasticity.html",
-        "locator": "0.10.0.post3 线弹性示例和 UFL 有限元框架",
+        "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_elasticity.html",
+        "locator": "0.12.0 线弹性示例和 UFL 有限元框架",
         "claim": "固定版手册、源码或示例支持所列求解或工具范围；不代表目标工况精度已验证。"
       },
       {
-        "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_types.html",
+        "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_types.html",
         "locator": "elasticity(dtype)，σ(v) 定义",
         "claim": "固定版展示线弹性张量和应力构造，需要自行加入热本征应变及应力自由温度。"
       }

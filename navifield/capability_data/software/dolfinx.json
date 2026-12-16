@@ -14,8 +14,8 @@
     "zh": "从弱形式出发用有限元法求解偏微分方程的 Python/C++ 环境。"
   },
   "check_first": {
-    "en": "You write the equations, boundary conditions and stabilisation yourself, so verify against a manufactured or analytic solution.",
-    "zh": "方程、边界和稳定化由使用者自行编写，需用制造解或解析解验证。"
+    "en": "You write the equations, boundary conditions and stabilisation yourself, so verify against a manufactured or analytic solution. Check dolfinx.__version__ before using these records: they describe 0.12.0, while conda-forge still had 0.11.0 on 16 December 2026. The Windows conda package has neither PETSc nor SuperLU_DIST: only serial SciPy solves work there, and most examples need WSL2.",
+    "zh": "方程、边界和稳定化由使用者自行编写，需用制造解或解析解验证。使用前先核对 dolfinx.__version__：能力记录对应 0.12.0，而 2026-12-16 时 conda-forge 仍为 0.11.0。Windows 的 conda 包不含 PETSc 和 SuperLU_DIST，只能用 SciPy 串行求解，多数示例需在 WSL2 中运行。"
   },
   "keywords": [
     "custom PDE",
@@ -42,6 +42,14 @@
     {
       "source": "https://github.com/FEniCS/dolfinx",
       "scope": "Repository description: next generation FEniCS problem solving environment for finite element problems."
+    },
+    {
+      "source": "https://github.com/FEniCS/dolfinx/blob/v0.12.0/README.md",
+      "scope": "Installation routes, and the note that PETSc is not available in the Windows conda package."
+    },
+    {
+      "source": "https://github.com/conda-forge/fenics-dolfinx-feedstock",
+      "scope": "conda-forge recipe: version 0.11.0 for Windows, Linux and macOS on 16 December 2026, with PETSc and SuperLU_DIST off on Windows."
     }
   ],
   "checked_on": "2026-12-16",

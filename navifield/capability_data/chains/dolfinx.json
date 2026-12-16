@@ -1,6 +1,6 @@
 {
   "solver": "dolfinx",
-  "version": "0.10.0.post3",
+  "version": "0.12.0",
   "chains": [
     {
       "id": "outlet_net_vapor",
@@ -131,15 +131,15 @@
         {
           "id": "forms",
           "kind": "version_source",
-          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.10.0.post3/python/dolfinx/fem/petsc.py",
+          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.12.0/python/dolfinx/fem/petsc.py",
           "locator": "NonlinearProblem 类及残差/Jacobian 装配",
           "claim": "接口接收用户给定的 UFL 弱式和 Jacobian，并调用 PETSc SNES。"
         },
         {
           "id": "flow_demo",
           "kind": "upstream_case",
-          "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_navier-stokes.html",
-          "locator": "Problem formulation；Implementation",
+          "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_navier-stokes.html",
+          "locator": "Governing equations；Discrete problem；Implementation",
           "claim": "演示单相不可压 Navier–Stokes 的间断 Galerkin 离散，未实现液汽相变闭合。"
         },
         {
@@ -245,15 +245,15 @@
         {
           "id": "forms",
           "kind": "version_source",
-          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.10.0.post3/python/dolfinx/fem/petsc.py",
+          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.12.0/python/dolfinx/fem/petsc.py",
           "locator": "NonlinearProblem 类及残差/Jacobian 装配",
           "claim": "接口接收用户给定的 UFL 弱式和 Jacobian，并调用 PETSc SNES。"
         },
         {
           "id": "flow_demo",
           "kind": "upstream_case",
-          "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_navier-stokes.html",
-          "locator": "Problem formulation；Implementation",
+          "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_navier-stokes.html",
+          "locator": "Governing equations；Discrete problem；Implementation",
           "claim": "演示单相不可压 Navier–Stokes 的间断 Galerkin 离散，未实现液汽相变闭合。"
         },
         {
@@ -417,15 +417,15 @@
         {
           "id": "forms",
           "kind": "version_source",
-          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.10.0.post3/python/dolfinx/fem/petsc.py",
+          "url": "https://raw.githubusercontent.com/FEniCS/dolfinx/v0.12.0/python/dolfinx/fem/petsc.py",
           "locator": "NonlinearProblem 类及残差/Jacobian 装配",
           "claim": "接口接收用户给定的 UFL 弱式和 Jacobian，并调用 PETSc SNES。"
         },
         {
           "id": "flow_demo",
           "kind": "upstream_case",
-          "url": "https://docs.fenicsproject.org/dolfinx/v0.10.0.post3/python/demos/demo_navier-stokes.html",
-          "locator": "Problem formulation；Implementation",
+          "url": "https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos/demo_navier-stokes.html",
+          "locator": "Governing equations；Discrete problem；Implementation",
           "claim": "演示单相不可压 Navier–Stokes 的间断 Galerkin 离散，未实现液汽相变闭合。"
         },
         {
