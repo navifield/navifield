@@ -1,0 +1,62 @@
+{
+  "id": "su2",
+  "name": "SU2",
+  "kind": "solver",
+  "domains": [
+    "cfd_compressible",
+    "cfd_incompressible",
+    "turbulence",
+    "conjugate_heat_transfer",
+    "shape_optimization"
+  ],
+  "summary": {
+    "en": "CFD suite for compressible and incompressible flow with RANS, transition, turbomachinery and adjoint-based shape optimization.",
+    "zh": "可压与不可压 CFD 软件，支持 RANS、转捩、叶轮机械和基于伴随的外形优化。"
+  },
+  "check_first": {
+    "en": "Choose the SOLVER option (for example RANS or INC_RANS) and non-dimensionalisation before comparing coefficients.",
+    "zh": "比较系数前先确定 SOLVER 选项（如 RANS、INC_RANS）和无量纲化方式。"
+  },
+  "keywords": [
+    "airfoil",
+    "wing",
+    "external aerodynamics",
+    "transonic",
+    "supersonic",
+    "turbomachinery",
+    "adjoint",
+    "drag",
+    "lift",
+    "翼型",
+    "机翼",
+    "外流气动",
+    "跨声速",
+    "超声速",
+    "伴随优化"
+  ],
+  "license": {
+    "id": "LGPL-2.1",
+    "source": "https://github.com/su2code/SU2/blob/master/LICENSE.md"
+  },
+  "links": {
+    "home": "https://su2code.github.io",
+    "repository": "https://github.com/su2code/SU2",
+    "documentation": "https://su2code.github.io/docs_v7/home/"
+  },
+  "release": {
+    "version": "v8.6.0",
+    "date": "2026-10-30",
+    "source": "https://github.com/su2code/SU2/releases/tag/v8.6.0"
+  },
+  "evidence": [
+    {
+      "source": "https://su2code.github.io/docs_v7/Solver-Setup/",
+      "scope": "Solver table: EULER, NAVIER_STOKES, RANS, incompressible variants, HEAT_EQUATION; setup guides for external aerodynamics, transition, turbomachinery, conjugate heat transfer and shape optimization."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "windows": {
+    "support": "native",
+    "source": "https://su2code.github.io/docs_v7/home/"
+  }
+}

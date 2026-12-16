@@ -1,0 +1,43 @@
+{
+  "id": "mfem",
+  "name": "MFEM",
+  "kind": "framework",
+  "domains": [
+    "pde_framework"
+  ],
+  "summary": {
+    "en": "Modular parallel C++ library for high-order finite element discretisation.",
+    "zh": "模块化并行 C++ 高阶有限元离散库。"
+  },
+  "check_first": {
+    "en": "A library with examples and miniapps. Palace is a ready-made electromagnetic solver built on it.",
+    "zh": "以程序库和示例为主；Palace 是基于它的现成电磁求解器。"
+  },
+  "keywords": [
+    "high order",
+    "custom PDE",
+    "高阶有限元",
+    "自定义方程"
+  ],
+  "license": {
+    "id": "BSD-3-Clause",
+    "source": "https://github.com/mfem/mfem/blob/master/LICENSE"
+  },
+  "links": {
+    "home": "https://mfem.org",
+    "repository": "https://github.com/mfem/mfem",
+    "documentation": "https://mfem.org/examples"
+  },
+  "release": {
+    "version": "v4.10",
+    "date": "2026-09-01",
+    "source": "https://github.com/mfem/mfem/releases/tag/v4.10"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/mfem/mfem",
+      "scope": "README: supported finite element spaces, mesh types and discretisations."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

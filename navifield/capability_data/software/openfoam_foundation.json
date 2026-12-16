@@ -1,0 +1,50 @@
+{
+  "id": "openfoam_foundation",
+  "name": "OpenFOAM (Foundation, openfoam.org)",
+  "kind": "solver",
+  "domains": [
+    "cfd_incompressible",
+    "cfd_compressible",
+    "turbulence",
+    "multiphase_flow",
+    "free_surface_flow",
+    "heat_transfer",
+    "conjugate_heat_transfer",
+    "combustion"
+  ],
+  "summary": {
+    "en": "OpenFOAM line released by the OpenFOAM Foundation, covering turbulence, heat transfer, reactions and multiphase flow.",
+    "zh": "OpenFOAM Foundation 发布的分支，覆盖湍流、传热、化学反应和多相流。"
+  },
+  "check_first": {
+    "en": "Numbered releases such as 14. The database's OpenFOAM records describe the OpenCFD line (v2606), so check names and dictionaries again here.",
+    "zh": "版本号为整数（如 14）。本库的 OpenFOAM 记录对应 OpenCFD 分支（v2606），用于此分支时需重新核对名称与字典。"
+  },
+  "keywords": [
+    "aerodynamics",
+    "pipe flow",
+    "气动",
+    "管流"
+  ],
+  "license": {
+    "id": "GPL-3.0-or-later",
+    "source": "https://github.com/OpenFOAM/OpenFOAM-dev/blob/master/COPYING"
+  },
+  "links": {
+    "home": "https://openfoam.org",
+    "repository": "https://github.com/OpenFOAM/OpenFOAM-dev",
+    "documentation": "https://openfoam.org/resources/"
+  },
+  "release": {
+    "version": "version-14",
+    "date": "2026-07-10",
+    "source": "https://github.com/OpenFOAM/OpenFOAM-dev/tree/version-14"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/OpenFOAM/OpenFOAM-dev",
+      "scope": "README: fluid flows involving chemical reactions, turbulence and heat transfer, solid dynamics and electromagnetics."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

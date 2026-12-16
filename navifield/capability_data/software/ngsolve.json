@@ -1,0 +1,47 @@
+{
+  "id": "ngsolve",
+  "name": "Netgen/NGSolve",
+  "kind": "framework",
+  "domains": [
+    "pde_framework",
+    "structural_mechanics",
+    "cfd_incompressible",
+    "electromagnetics_high_frequency",
+    "meshing"
+  ],
+  "summary": {
+    "en": "Multiphysics finite element software with a Python interface and its own mesh generator, used for solid mechanics, fluid dynamics and electromagnetics.",
+    "zh": "带 Python 接口和自有网格生成器的多物理场有限元软件，用于固体力学、流体力学和电磁学。"
+  },
+  "check_first": {
+    "en": "Equations are written in Python; check element order and boundary conditions on a benchmark first.",
+    "zh": "方程用 Python 编写；先用基准算例核对单元阶次和边界条件。"
+  },
+  "keywords": [
+    "custom PDE",
+    "high order",
+    "自定义方程",
+    "高阶有限元"
+  ],
+  "license": {
+    "id": "LGPL-2.1",
+    "source": "https://github.com/NGSolve/ngsolve/blob/master/LICENSE"
+  },
+  "links": {
+    "home": "https://ngsolve.org/",
+    "repository": "https://github.com/NGSolve/ngsolve",
+    "documentation": "https://docu.ngsolve.org/latest/"
+  },
+  "release": {
+    "version": "v6.2.2607",
+    "date": "2026-10-01",
+    "source": "https://github.com/NGSolve/ngsolve/releases/tag/v6.2.2607"
+  },
+  "evidence": [
+    {
+      "source": "https://ngsolve.org/",
+      "scope": "Project page: widely used for models from solid mechanics, fluid dynamics and electromagnetics."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

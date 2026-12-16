@@ -1,0 +1,48 @@
+{
+  "id": "modflow6",
+  "name": "MODFLOW 6",
+  "kind": "solver",
+  "domains": [
+    "groundwater",
+    "porous_media"
+  ],
+  "summary": {
+    "en": "USGS modular model for groundwater flow.",
+    "zh": "美国地质调查局的模块化地下水流动模型。"
+  },
+  "check_first": {
+    "en": "Check the conceptual model, boundary packages and water budget before reading heads.",
+    "zh": "读取水头前先核对概念模型、边界程序包和水量平衡。"
+  },
+  "keywords": [
+    "aquifer",
+    "hydraulic head",
+    "well drawdown",
+    "hydrology",
+    "含水层",
+    "水头",
+    "抽水降深",
+    "水文地质"
+  ],
+  "license": {
+    "id": "CC0-1.0",
+    "source": "https://github.com/MODFLOW-ORG/modflow6/blob/develop/LICENSE.md"
+  },
+  "links": {
+    "home": "https://water.usgs.gov/ogw/modflow/MODFLOW.html",
+    "repository": "https://github.com/MODFLOW-ORG/modflow6",
+    "documentation": "https://modflow6.readthedocs.io/"
+  },
+  "release": {
+    "version": "6.8.2",
+    "date": "2026-10-30",
+    "source": "https://github.com/MODFLOW-ORG/modflow6/releases/tag/6.8.2"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/MODFLOW-ORG/modflow6",
+      "scope": "README: USGS Modular Hydrologic Model."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

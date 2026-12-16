@@ -1,0 +1,49 @@
+{
+  "id": "dolfinx",
+  "name": "FEniCSx / DOLFINx",
+  "kind": "framework",
+  "domains": [
+    "pde_framework",
+    "structural_mechanics",
+    "heat_transfer",
+    "cfd_incompressible",
+    "electromagnetics_high_frequency"
+  ],
+  "summary": {
+    "en": "Python and C++ environment for solving partial differential equations with the finite element method from their weak form.",
+    "zh": "从弱形式出发用有限元法求解偏微分方程的 Python/C++ 环境。"
+  },
+  "check_first": {
+    "en": "You write the equations, boundary conditions and stabilisation yourself, so verify against a manufactured or analytic solution.",
+    "zh": "方程、边界和稳定化由使用者自行编写，需用制造解或解析解验证。"
+  },
+  "keywords": [
+    "custom PDE",
+    "weak form",
+    "finite element library",
+    "自定义方程",
+    "弱形式"
+  ],
+  "license": {
+    "id": "LGPL-3.0",
+    "source": "https://github.com/FEniCS/dolfinx"
+  },
+  "links": {
+    "home": "https://fenicsproject.org",
+    "repository": "https://github.com/FEniCS/dolfinx",
+    "documentation": "https://docs.fenicsproject.org/dolfinx/main/python/"
+  },
+  "release": {
+    "version": "v0.12.0",
+    "date": "2026-12-11",
+    "source": "https://github.com/FEniCS/dolfinx/releases/tag/v0.12.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/FEniCS/dolfinx",
+      "scope": "Repository description: next generation FEniCS problem solving environment for finite element problems."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "indexed_solver": "dolfinx"
+}

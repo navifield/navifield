@@ -1,0 +1,44 @@
+{
+  "id": "freefem",
+  "name": "FreeFEM",
+  "kind": "framework",
+  "domains": [
+    "pde_framework",
+    "fluid_structure_interaction"
+  ],
+  "summary": {
+    "en": "Finite element solver for nonlinear multiphysics systems in 2D and 3D, programmed in its own script language.",
+    "zh": "用自带脚本语言编写的二维/三维非线性多物理场有限元求解器。"
+  },
+  "check_first": {
+    "en": "You write the variational form. Check the formulation and interpolation between meshes against a known solution.",
+    "zh": "变分形式由使用者编写；需用已知解核对格式与网格间插值。"
+  },
+  "keywords": [
+    "custom PDE",
+    "variational form",
+    "自定义方程",
+    "变分形式"
+  ],
+  "license": {
+    "id": "LGPL-3.0-or-later",
+    "source": "https://github.com/FreeFem/FreeFem-sources"
+  },
+  "links": {
+    "home": "https://freefem.org/",
+    "repository": "https://github.com/FreeFem/FreeFem-sources",
+    "documentation": "https://doc.freefem.org"
+  },
+  "release": {
+    "version": "v4.17",
+    "date": "2026-07-13",
+    "source": "https://github.com/FreeFem/FreeFem-sources/releases/tag/v4.17"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/FreeFem/FreeFem-sources",
+      "scope": "README: PDE solver for nonlinear multi-physics systems in 2D and 3D, including fluid-structure interaction."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

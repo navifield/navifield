@@ -313,7 +313,17 @@ def _main(argv=None):
     selection.add_argument('--solver')
     selection.add_argument('--version')
     selection.add_argument('--brief', action='store_true', help='Best matches by solver with deduplicated references')
-    cap_query = caps.add_parser('query')
+    from .software_catalog import DOMAINS as SOFTWARE_DOMAINS, KINDS as SOFTWARE_KINDS
+    search = caps.add_parser('search', help='Search everything in plain words, English or Chinese')
+    search.add_argument('text', nargs='+', help="Quantity, process or question, e.g. drag coefficient")
+    search.add_argument('--solver', help='Only records and features of one indexed solver')
+    search.add_argument('--limit', type=int, default=8, help='Number of capability records, 1 to 50')
+    software = caps.add_parser('software', help='Browse open-source packages by field, with licence and latest checked release')
+    software.add_argument('--id', help='Return one complete entry with sources')
+    software.add_argument('--domain', choices=tuple(SOFTWARE_DOMAINS), metavar='DOMAIN')
+    software.add_argument('--kind', choices=SOFTWARE_KINDS)
+    software.add_argument('--domains', action='store_true', help='List the fields and how many packages cover each')
+    cap_query = caps.add_parser('query', help='Exact lookup of one output quantity; use search for plain words')
     cap_query.add_argument('--output', required=True)
     cap_query.add_argument('--condition', action='append', default=[])
     cap_query.add_argument('--solver')
@@ -463,8 +473,20 @@ def _main(argv=None):
                 result = capability_kb.field_couplings(args.solver, field=args.field, implementation=args.implementation)
             elif args.capability_action == 'show':
                 result = capability_kb.show(args.id)
+            elif args.capability_action == 'search':
+                from .capability_search import search
+                result = search(' '.join(args.text), args.solver, limit=args.limit)
+            elif args.capability_action == 'software':
+                from contextlib import closing
+                from . import software_catalog
+                with closing(capability_kb.connect()) as db:
+                    result = (software_catalog.domains(db) if args.domains else
+                              software_catalog.query(db, identifier=args.id, domain=args.domain, kind=args.kind))
             else:
                 result = [{k: c[k] for k in ('id', 'solver', 'version', 'scope')} for c in capability_kb.query(args.output, args.condition, args.solver, args.version)]
+                if not result:
+                    print(f'No record lists exactly "{args.output}" with these filters. '
+                          f'Try: navifield capabilities search {args.output}', file=sys.stderr)
         except (OSError, ValueError, TypeError, KeyError, OverflowError, __import__('sqlite3').Error) as error:
             print(json.dumps({'status': 'invalid', 'message': str(error)}, ensure_ascii=False))
             return 1

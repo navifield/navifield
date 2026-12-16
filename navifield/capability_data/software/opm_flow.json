@@ -1,0 +1,52 @@
+{
+  "id": "opm_flow",
+  "name": "OPM Flow",
+  "kind": "solver",
+  "domains": [
+    "reservoir",
+    "porous_media"
+  ],
+  "summary": {
+    "en": "Fully implicit black-oil reservoir simulator with options for CO2 and H2 storage, thermal, solvent and polymers, using Eclipse-format decks.",
+    "zh": "全隐式黑油油藏模拟器，支持 CO2/H2 封存、热采、溶剂和聚合物，采用 Eclipse 格式输入。"
+  },
+  "check_first": {
+    "en": "Needs a reservoir deck with rock, fluid and well data. Check material balance and time-step convergence.",
+    "zh": "需要包含岩石、流体和井数据的油藏输入文件；检查物质平衡与时间步收敛。"
+  },
+  "keywords": [
+    "oil reservoir",
+    "CO2 storage",
+    "hydrogen storage",
+    "well",
+    "油藏",
+    "二氧化碳封存",
+    "储氢",
+    "油井"
+  ],
+  "license": {
+    "id": "GPL-3.0",
+    "source": "https://github.com/OPM/opm-simulators/blob/master/LICENSE"
+  },
+  "links": {
+    "home": "https://opm-project.org",
+    "repository": "https://github.com/OPM/opm-simulators",
+    "documentation": "https://opm-project.org/?page_id=955"
+  },
+  "release": {
+    "version": "release/2026.10/final",
+    "date": "2026-12-01",
+    "source": "https://github.com/OPM/opm-simulators/releases/tag/release/2026.10/final"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/OPM/opm-simulators",
+      "scope": "README: fully implicit black-oil simulator and its options; supported platforms include WSL2."
+    }
+  ],
+  "checked_on": "2026-12-16",
+  "windows": {
+    "support": "wsl",
+    "source": "https://github.com/OPM/opm-simulators"
+  }
+}

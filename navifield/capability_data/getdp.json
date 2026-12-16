@@ -83,19 +83,19 @@
         ],
         "integration": [
           {
-            "source": "examples/cli-v01/busbar/busbar.pro",
+            "source": "[internal evidence path withheld]",
             "scope": "Conductivity weak form, derived J and volumetric Joule heating"
           }
         ],
         "workstation": [
           {
-            "source": "examples/cli-v01/busbar/README.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Windows GetDP 3.5.0 recorded for fine mesh r005"
           }
         ],
         "reference": [
           {
-            "source": "examples/cli-v01/busbar/README.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Public example: fine-mesh terminal ∫|J| +6.95%, copper-integrated Joule heat +12.60%; no reference for signed current or local J"
           }
         ]
@@ -166,19 +166,19 @@
         ],
         "integration": [
           {
-            "source": "examples/cli-v01/busbar/busbar.pro",
+            "source": "[internal evidence path withheld]",
             "scope": "Steady, constant conductivity and Robin convection driven by GetDP Joule source"
           }
         ],
         "workstation": [
           {
-            "source": "examples/cli-v01/busbar/README.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Windows r004/r005/r006, heat generation and convection ledger; 3.5.0 identified for r005"
           }
         ],
         "reference": [
           {
-            "source": "examples/cli-v01/busbar/README.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Selected temperatures compared with public tutorial values, temperature-rise deviations reported; no acceptance threshold"
           }
         ]
@@ -333,19 +333,19 @@
         ],
         "integration": [
           {
-            "source": "examples/cli-v01/valve/run_case.py",
+            "source": "[internal evidence path withheld]",
             "scope": "Fixed-pose field and force dispatch via GetDP standard magnetostatics library"
           }
         ],
         "workstation": [
           {
-            "source": "examples/cli-v01/valve/README.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Direct Windows field evaluations in valve equilibrium examples; binary version absent from this record"
           }
         ],
         "reference": [
           {
-            "source": "examples/cli-v01/valve/README.md",
+            "source": "[internal evidence path withheld]",
             "scope": "Separate TEAM20 3D comparison; geometry and nonlinear material differ from the linear-axisymmetric example"
           }
         ]

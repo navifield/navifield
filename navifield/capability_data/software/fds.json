@@ -1,0 +1,49 @@
+{
+  "id": "fds",
+  "name": "FDS (Fire Dynamics Simulator)",
+  "kind": "solver",
+  "domains": [
+    "fire_smoke",
+    "turbulence",
+    "heat_transfer"
+  ],
+  "summary": {
+    "en": "NIST large-eddy simulation code for low-speed flow, with emphasis on smoke and heat transport from fires.",
+    "zh": "NIST 低速流动大涡模拟程序，侧重火灾烟气与热量输运。"
+  },
+  "check_first": {
+    "en": "For low-speed flow. Check the ratio of fire diameter to cell size, and how the fire is prescribed.",
+    "zh": "适用于低速流动；检查火源特征直径与网格尺寸之比以及火源给定方式。"
+  },
+  "keywords": [
+    "fire",
+    "smoke",
+    "building fire",
+    "tunnel fire",
+    "火灾",
+    "烟气",
+    "建筑火灾",
+    "隧道火灾"
+  ],
+  "license": {
+    "id": "NIST-Software",
+    "source": "https://github.com/firemodels/fds/blob/master/LICENSE.md"
+  },
+  "links": {
+    "home": "https://pages.nist.gov/fds-smv/",
+    "repository": "https://github.com/firemodels/fds",
+    "documentation": "https://pages.nist.gov/fds-smv/manuals.html"
+  },
+  "release": {
+    "version": "FDS-6.11.2",
+    "date": "2026-11-17",
+    "source": "https://github.com/firemodels/fds/releases/tag/FDS-6.11.2"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/firemodels/fds",
+      "scope": "README: LES code for low-speed flows, with an emphasis on smoke and heat transport from fires."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

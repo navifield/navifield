@@ -1,0 +1,48 @@
+{
+  "id": "gromacs",
+  "name": "GROMACS",
+  "kind": "solver",
+  "domains": [
+    "molecular_dynamics"
+  ],
+  "summary": {
+    "en": "Molecular dynamics package, fast for non-bonded interactions and used for biomolecules and other molecular systems.",
+    "zh": "分子动力学软件，非键相互作用计算快，用于生物分子及其他分子体系。"
+  },
+  "check_first": {
+    "en": "Choose force field and water model together, and confirm equilibration before reading properties.",
+    "zh": "力场与水模型需配套选择；读取性质前确认体系已平衡。"
+  },
+  "keywords": [
+    "protein",
+    "biomolecule",
+    "membrane",
+    "solvent",
+    "MD",
+    "蛋白质",
+    "生物分子",
+    "膜",
+    "溶剂"
+  ],
+  "license": {
+    "id": "LGPL-2.1",
+    "source": "https://github.com/gromacs/gromacs/blob/main/COPYING"
+  },
+  "links": {
+    "home": "https://www.gromacs.org",
+    "repository": "https://github.com/gromacs/gromacs",
+    "documentation": "https://manual.gromacs.org"
+  },
+  "release": {
+    "version": "v2026.4",
+    "date": "2026-10-02",
+    "source": "https://github.com/gromacs/gromacs/tree/v2026.4"
+  },
+  "evidence": [
+    {
+      "source": "https://www.gromacs.org/about.html",
+      "scope": "Project page: versatile package for molecular dynamics, also used for non-biological systems."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

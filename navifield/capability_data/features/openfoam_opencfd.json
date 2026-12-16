@@ -6517,9 +6517,11 @@
       "name": "Lambda2",
       "section": "src/functionObjects/field/Lambda2/Lambda2.H",
       "source": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2606/src/functionObjects/field/Lambda2/Lambda2.H",
-      "status": "unmapped",
-      "records": [],
-      "reason": "固定版本官方参考手册已列出该项，目前能力库没有对应该命名功能的独立工程范围与输入输出。",
+      "status": "covered",
+      "records": [
+        "openfoam_opencfd.vortex_identification"
+      ],
+      "reason": "记录覆盖 Lambda2 涡识别。",
       "details": {
         "selector": "Lambda2"
       }
@@ -6556,9 +6558,11 @@
       "name": "Q",
       "section": "src/functionObjects/field/Q/Q.H",
       "source": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2606/src/functionObjects/field/Q/Q.H",
-      "status": "unmapped",
-      "records": [],
-      "reason": "固定版本官方参考手册已列出该项，目前能力库没有对应该命名功能的独立工程范围与输入输出。",
+      "status": "covered",
+      "records": [
+        "openfoam_opencfd.vortex_identification"
+      ],
+      "reason": "记录覆盖速度梯度第二不变量。",
       "details": {
         "selector": "Q"
       }
@@ -6989,9 +6993,11 @@
       "name": "heatTransferCoeff",
       "section": "src/functionObjects/field/heatTransferCoeff/heatTransferCoeff.H",
       "source": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2606/src/functionObjects/field/heatTransferCoeff/heatTransferCoeff.H",
-      "status": "unmapped",
-      "records": [],
-      "reason": "固定版本官方参考手册已列出该项，目前能力库没有对应该命名功能的独立工程范围与输入输出。",
+      "status": "covered",
+      "records": [
+        "openfoam_opencfd.heat_transfer_coefficient"
+      ],
+      "reason": "记录覆盖四种参考温度定义和努塞尔数输出。",
       "details": {
         "selector": "heatTransferCoeff"
       }
@@ -7301,9 +7307,11 @@
       "name": "pressure",
       "section": "src/functionObjects/field/pressure/pressure.H",
       "source": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2606/src/functionObjects/field/pressure/pressure.H",
-      "status": "unmapped",
-      "records": [],
-      "reason": "固定版本官方参考手册已列出该项，目前能力库没有对应该命名功能的独立工程范围与输入输出。",
+      "status": "partial",
+      "records": [
+        "openfoam_opencfd.pressure_coefficient"
+      ],
+      "reason": "覆盖静压、总压及其系数；等熵压力与静水压选项未覆盖。",
       "details": {
         "selector": "pressure"
       }
@@ -7574,9 +7582,11 @@
       "name": "vorticity",
       "section": "src/functionObjects/field/vorticity/vorticity.H",
       "source": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2606/src/functionObjects/field/vorticity/vorticity.H",
-      "status": "unmapped",
-      "records": [],
-      "reason": "固定版本官方参考手册已列出该项，目前能力库没有对应该命名功能的独立工程范围与输入输出。",
+      "status": "covered",
+      "records": [
+        "openfoam_opencfd.vortex_identification"
+      ],
+      "reason": "记录覆盖速度旋度。",
       "details": {
         "selector": "vorticity"
       }
@@ -7628,9 +7638,11 @@
       "name": "wallShearStress",
       "section": "src/functionObjects/field/wallShearStress/wallShearStress.H",
       "source": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2606/src/functionObjects/field/wallShearStress/wallShearStress.H",
-      "status": "unmapped",
-      "records": [],
-      "reason": "固定版本官方参考手册已列出该项，目前能力库没有对应该命名功能的独立工程范围与输入输出。",
+      "status": "covered",
+      "records": [
+        "openfoam_opencfd.wall_shear_stress"
+      ],
+      "reason": "记录覆盖壁面剪切应力矢量、量纲与符号检查。",
       "details": {
         "selector": "wallShearStress"
       }
@@ -7667,9 +7679,11 @@
       "name": "yPlus",
       "section": "src/functionObjects/field/yPlus/yPlus.H",
       "source": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2606/src/functionObjects/field/yPlus/yPlus.H",
-      "status": "unmapped",
-      "records": [],
-      "reason": "固定版本官方参考手册已列出该项，目前能力库没有对应该命名功能的独立工程范围与输入输出。",
+      "status": "covered",
+      "records": [
+        "openfoam_opencfd.wall_y_plus"
+      ],
+      "reason": "记录覆盖首层 y+ 及 useWallFunction 选项。",
       "details": {
         "selector": "yPlus"
       }
@@ -7706,9 +7720,11 @@
       "name": "forceCoeffs",
       "section": "src/functionObjects/forces/forceCoeffs/forceCoeffs.H",
       "source": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2606/src/functionObjects/forces/forceCoeffs/forceCoeffs.H",
-      "status": "unmapped",
-      "records": [],
-      "reason": "固定版本官方参考手册已列出该项，目前能力库没有对应该命名功能的独立工程范围与输入输出。",
+      "status": "covered",
+      "records": [
+        "openfoam_opencfd.force_coefficients"
+      ],
+      "reason": "记录覆盖各力与力矩系数、分量输出和参考量要求。",
       "details": {
         "selector": "forceCoeffs"
       }

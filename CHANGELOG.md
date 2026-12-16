@@ -6,6 +6,12 @@
 - 新增 `test` 可选依赖、pytest 配置和 Windows GitHub Actions 测试流程；参与开发说明改为用 `pytest` 运行全部测试，并补充英文版。
 - Windows 测试流程安装绘图依赖，并运行 `cfd-postprocessing` 技能的出图测试。
 - `cfd-postprocessing` 技能在没有可用 OpenGL 的 Windows 环境中给出明确提示并退出，不再直接崩溃。
+- 新增 `navifield capabilities search`，可用中文或英文日常用语搜索求解器能力、论文、功能和开源软件，并列出未识别的词。
+- 新增 `navifield capabilities software`，按领域浏览 32 个开源仿真软件，给出许可证、最近核对的版本和来源。其中 23 个仅有目录信息，没有能力记录。
+- 新增 OpenFOAM v2606 的力系数、壁面剪切应力、y+、传热系数、压力系数和涡识别六条能力记录，依据官方文档编写，未在本项目中运行验证。
+- `navifield capabilities query` 接受用空格代替下划线的量名；没有结果时在标准错误输出中提示改用 `search`。
+- 能力记录中指向未公开文件的证据路径改为公开示例，或标为 `[internal evidence path withheld]`。
+- 新增知识库测试、目录核对脚本 `tools/check_catalogue.py` 和[知识库维护说明](docs/capability-database.md)。
 
 ## 0.2.0
 

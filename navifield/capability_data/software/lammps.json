@@ -1,0 +1,51 @@
+{
+  "id": "lammps",
+  "name": "LAMMPS",
+  "kind": "solver",
+  "domains": [
+    "molecular_dynamics",
+    "particles_dem"
+  ],
+  "summary": {
+    "en": "Classical molecular dynamics code for materials, with many interatomic potentials and coarse-grained or granular particle models.",
+    "zh": "材料领域经典分子动力学程序，提供多种原子间势以及粗粒化、颗粒模型。"
+  },
+  "check_first": {
+    "en": "The force field decides the result. Confirm it was fitted for your material, temperature and property.",
+    "zh": "结果由力场决定；确认其针对所研究的材料、温度和性质拟合。"
+  },
+  "keywords": [
+    "diffusion",
+    "polymer",
+    "MD",
+    "interatomic potential",
+    "nanoscale",
+    "granular",
+    "扩散",
+    "高分子",
+    "聚合物",
+    "原子势",
+    "颗粒"
+  ],
+  "license": {
+    "id": "GPL-2.0",
+    "source": "https://github.com/lammps/lammps/blob/develop/LICENSE"
+  },
+  "links": {
+    "home": "https://www.lammps.org",
+    "repository": "https://github.com/lammps/lammps",
+    "documentation": "https://docs.lammps.org"
+  },
+  "release": {
+    "version": "stable_30Sep2026_update2",
+    "date": "2026-12-13",
+    "source": "https://github.com/lammps/lammps/releases/tag/stable_30Sep2026_update2"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/lammps/lammps/blob/develop/doc/src/Intro_features.rst",
+      "scope": "LAMMPS features: classical molecular dynamics, particle and model types, force fields."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

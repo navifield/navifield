@@ -1,0 +1,49 @@
+{
+  "id": "pybamm",
+  "name": "PyBaMM",
+  "kind": "solver",
+  "domains": [
+    "electrochemistry_battery"
+  ],
+  "summary": {
+    "en": "Python package of battery models and parameter sets for simulating cells, charge-discharge experiments and design changes.",
+    "zh": "Python 电池仿真包，含电池模型与参数集，可模拟电芯、充放电实验和设计变化。"
+  },
+  "check_first": {
+    "en": "Cell-level models. For the temperature of a whole pack with coolant, pair it with a thermal or CFD solver.",
+    "zh": "以电芯级模型为主；带冷却液的整包温度需配合热或 CFD 求解器。"
+  },
+  "keywords": [
+    "lithium-ion",
+    "battery",
+    "discharge",
+    "cell voltage",
+    "battery heat",
+    "锂离子电池",
+    "电池",
+    "放电",
+    "电芯电压",
+    "电池产热"
+  ],
+  "license": {
+    "id": "BSD-3-Clause",
+    "source": "https://github.com/pybamm-team/PyBaMM/blob/main/LICENSE.txt"
+  },
+  "links": {
+    "home": "https://www.pybamm.org/",
+    "repository": "https://github.com/pybamm-team/PyBaMM",
+    "documentation": "https://docs.pybamm.org/en/latest/"
+  },
+  "release": {
+    "version": "pybamm-v26.12.0.0",
+    "date": "2026-12-08",
+    "source": "https://github.com/pybamm-team/PyBaMM/releases/tag/pybamm-v26.12.0.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/pybamm-team/PyBaMM",
+      "scope": "README: framework, library of battery models and parameters, and tools for battery experiments."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

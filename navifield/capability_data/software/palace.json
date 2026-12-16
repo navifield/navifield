@@ -1,0 +1,53 @@
+{
+  "id": "palace",
+  "name": "Palace",
+  "kind": "solver",
+  "domains": [
+    "electromagnetics_high_frequency",
+    "electromagnetics_low_frequency"
+  ],
+  "summary": {
+    "en": "Parallel finite element solver for full-wave 3D electromagnetics: eigenmodes, driven frequency response with ports, transient fields, and capacitance or inductance matrices.",
+    "zh": "并行三维全波电磁有限元求解器：本征模、带端口的频域激励响应、瞬态场以及电容/电感矩阵提取。"
+  },
+  "check_first": {
+    "en": "Needs an external volume mesh with named boundaries. Check port definitions and adaptive refinement before using S-parameters.",
+    "zh": "需要外部体网格及命名边界；使用 S 参数前核对端口定义与自适应加密。"
+  },
+  "keywords": [
+    "S-parameters",
+    "waveguide",
+    "resonator",
+    "cavity",
+    "microwave",
+    "RF",
+    "antenna",
+    "S参数",
+    "波导",
+    "谐振腔",
+    "微波",
+    "射频",
+    "天线"
+  ],
+  "license": {
+    "id": "Apache-2.0",
+    "source": "https://github.com/awslabs/palace/blob/main/LICENSE"
+  },
+  "links": {
+    "home": "https://awslabs.github.io/palace",
+    "repository": "https://github.com/awslabs/palace",
+    "documentation": "https://awslabs.github.io/palace/stable"
+  },
+  "release": {
+    "version": "v0.20.0",
+    "date": "2026-11-23",
+    "source": "https://github.com/awslabs/palace/releases/tag/v0.20.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/awslabs/palace",
+      "scope": "README key features: eigenmodes, driven simulations with lumped or wave ports, time domain solver, lumped capacitance and inductance extraction."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

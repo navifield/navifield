@@ -1,0 +1,51 @@
+{
+  "id": "dualsphysics",
+  "name": "DualSPHysics",
+  "kind": "solver",
+  "domains": [
+    "free_surface_flow",
+    "offshore_hydrodynamics"
+  ],
+  "summary": {
+    "en": "Weakly compressible SPH solver for free-surface flow, wave generation, floating bodies and moorings on CPU or NVIDIA GPU.",
+    "zh": "弱可压 SPH 求解器，用于自由液面流动、造波、浮体与系泊，可在 CPU 或 NVIDIA GPU 上运行。"
+  },
+  "check_first": {
+    "en": "Forces depend on particle spacing and boundary method. Check convergence with particle size.",
+    "zh": "受力结果依赖粒子间距和边界处理方法；需做粒径收敛检查。"
+  },
+  "keywords": [
+    "wave impact",
+    "dam break",
+    "sloshing",
+    "breakwater",
+    "floating body",
+    "SPH",
+    "波浪冲击",
+    "溃坝",
+    "晃荡",
+    "防波堤",
+    "浮体"
+  ],
+  "license": {
+    "id": "LGPL-2.1",
+    "source": "https://github.com/DualSPHysics/DualSPHysics/blob/master/LICENSE"
+  },
+  "links": {
+    "home": "https://dual.sphysics.org/",
+    "repository": "https://github.com/DualSPHysics/DualSPHysics",
+    "documentation": "https://github.com/DualSPHysics/DualSPHysics"
+  },
+  "release": {
+    "version": "v6.0.0",
+    "date": "2026-12-15",
+    "source": "https://github.com/DualSPHysics/DualSPHysics/tree/v6.0.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/DualSPHysics/DualSPHysics",
+      "scope": "README capabilities table: free-surface SPH, waves, floating bodies, Project Chrono and MoorDynPlus coupling."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}

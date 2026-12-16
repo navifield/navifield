@@ -1,0 +1,52 @@
+{
+  "id": "openems",
+  "name": "openEMS",
+  "kind": "solver",
+  "domains": [
+    "electromagnetics_high_frequency"
+  ],
+  "summary": {
+    "en": "3D FDTD electromagnetic field solver with absorbing boundaries, lumped elements, far-field transformation and SAR, scripted from Python or Octave/Matlab.",
+    "zh": "三维 FDTD 电磁场求解器，支持吸收边界、集总元件、远场变换和 SAR，可用 Python 或 Octave/Matlab 编写脚本。"
+  },
+  "check_first": {
+    "en": "Accuracy depends on the structured mesh at edges and thin layers. Check ports and far field on a known antenna.",
+    "zh": "精度取决于边缘和薄层处的结构网格；先用已知天线核对端口与远场。"
+  },
+  "keywords": [
+    "antenna",
+    "S-parameters",
+    "RF",
+    "microwave",
+    "far field",
+    "radiation pattern",
+    "SAR",
+    "天线",
+    "S参数",
+    "射频",
+    "微波",
+    "远场",
+    "方向图"
+  ],
+  "license": {
+    "id": "GPL-3.0",
+    "source": "https://github.com/thliebig/openEMS/blob/master/COPYING"
+  },
+  "links": {
+    "home": "https://openEMS.de",
+    "repository": "https://github.com/thliebig/openEMS",
+    "documentation": "https://docs.openems.de"
+  },
+  "release": {
+    "version": "v0.37.0",
+    "date": "2026-10-09",
+    "source": "https://github.com/thliebig/openEMS/releases/tag/v0.37.0"
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/thliebig/openEMS",
+      "scope": "README features list."
+    }
+  ],
+  "checked_on": "2026-12-16"
+}
