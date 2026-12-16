@@ -211,7 +211,7 @@ def _windows_background(root, rid, executable, folder):
     raise RuntimeError('Background controller did not confirm startup; inspect controller.log.')
 
 
-def main(argv=None):
+def _main(argv=None):
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(prog='navifield')
@@ -743,6 +743,20 @@ def main(argv=None):
                      record=f'.navifield/records/{args.rid}.json', full_output='status --full')
         print(json.dumps({'status': result['status'], 'data': short}))
     return 0 if result.get('status') == 'ok' else 1
+
+
+def main(argv=None):
+    """Print expected user errors as one JSON line instead of a Python traceback."""
+    arguments = sys.argv[1:] if argv is None else list(argv)
+    if arguments[:1] == ['_controller']:
+        # The background controller records its own failure file and must re-raise.
+        return _main(arguments)
+    try:
+        return _main(arguments)
+    except (FileNotFoundError, FileExistsError, NotADirectoryError, ValueError) as error:
+        print(json.dumps({'status': 'failed', 'error': type(error).__name__,
+                          'message': str(error)}, ensure_ascii=False), flush=True)
+        return 1
 
 
 if __name__ == '__main__':

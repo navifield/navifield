@@ -38,6 +38,17 @@ class DistributionTest(unittest.TestCase):
             self.assertEqual(json.loads(wait.stdout)['state'], 'completed')
             self.assertTrue((root / '.navifield/records' / (rid + '.json')).is_file())
 
+    def test_invalid_run_id_reports_json_not_traceback(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result = subprocess.run([sys.executable, '-m', 'navifield.local_cli', 'show',
+                                     '--project', temp, '--rid', 'not-a-run'],
+                                    cwd=temp, capture_output=True, text=True, timeout=40)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertNotIn('Traceback', result.stderr)
+            failure = json.loads(result.stdout.strip().splitlines()[-1])
+            self.assertEqual(failure['status'], 'failed')
+            self.assertIn('invalid run id', failure['message'])
+
     @unittest.skipUnless(os.name == 'posix' and not hasattr(os, 'sched_getaffinity'),
                          'only on POSIX platforms without CPU pinning')
     def test_owner_refuses_without_cpu_pinning(self):

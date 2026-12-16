@@ -1,0 +1,176 @@
+{
+  "source": {
+    "source": "r049-5600.vtu",
+    "time": 5600,
+    "times": []
+  },
+  "velocity_field": "U",
+  "pressure_field": "p",
+  "reference": {
+    "length": 0.5292,
+    "velocity": 60.3665,
+    "velocity_note": "given",
+    "p_ref": 99685.149,
+    "p_ref_note": "given",
+    "kinematic_pressure": false
+  },
+  "two_d": false,
+  "boundary_groups": [
+    "farfield",
+    "symmetry plane",
+    "wall airframe",
+    "wall flap",
+    "wall fuselage",
+    "wall main wing",
+    "wall nacelle",
+    "wall slat"
+  ],
+  "figures": [
+    {
+      "file": "fig01_domain.png",
+      "caption": "Computational domain: boundary groups, flow direction, extents."
+    },
+    {
+      "file": "fig02_mesh.png",
+      "caption": "Mesh on plane y = -1.77 m: overview and close-up; 3458035 cells in total."
+    },
+    {
+      "file": "fig03_plane_y3.png",
+      "plane": "y = -3.345L",
+      "streamlines": false,
+      "panels": [
+        {
+          "field": "|U|/U_ref (–)",
+          "range": [
+            0.0,
+            1.8084208138064395
+          ],
+          "colormap": "viridis",
+          "clipped_percentiles": false
+        },
+        {
+          "field": "C_p (–)",
+          "range": [
+            -3.4332051889126145,
+            0.7357504884372628
+          ],
+          "colormap": "RdBu_r",
+          "clipped_percentiles": false
+        },
+        {
+          "field": "C_p0 = (p0 − p_ref)/(½ρU²) (–)",
+          "range": [
+            -1.413694693115289,
+            1.1577546664054883
+          ],
+          "colormap": "magma",
+          "clipped_percentiles": false
+        }
+      ]
+    },
+    {
+      "file": "fig04_plane_x4.png",
+      "plane": "x = 7.407L",
+      "streamlines": false,
+      "panels": [
+        {
+          "field": "|U|/U_ref (–)",
+          "range": [
+            0.0,
+            1.8084208138064395
+          ],
+          "colormap": "viridis",
+          "clipped_percentiles": false
+        },
+        {
+          "field": "C_p (–)",
+          "range": [
+            -3.4332051889126145,
+            0.7357504884372628
+          ],
+          "colormap": "RdBu_r",
+          "clipped_percentiles": false
+        },
+        {
+          "field": "C_p0 = (p0 − p_ref)/(½ρU²) (–)",
+          "range": [
+            -1.413694693115289,
+            1.1577546664054883
+          ],
+          "colormap": "magma",
+          "clipped_percentiles": false
+        }
+      ]
+    },
+    {
+      "file": "fig05_plane_x5.png",
+      "plane": "x = 8.352L",
+      "streamlines": false,
+      "panels": [
+        {
+          "field": "|U|/U_ref (–)",
+          "range": [
+            0.0,
+            1.8084208138064395
+          ],
+          "colormap": "viridis",
+          "clipped_percentiles": false
+        },
+        {
+          "field": "C_p (–)",
+          "range": [
+            -3.4332051889126145,
+            0.7357504884372628
+          ],
+          "colormap": "RdBu_r",
+          "clipped_percentiles": false
+        },
+        {
+          "field": "C_p0 = (p0 − p_ref)/(½ρU²) (–)",
+          "range": [
+            -1.413694693115289,
+            1.1577546664054883
+          ],
+          "colormap": "magma",
+          "clipped_percentiles": false
+        }
+      ]
+    },
+    {
+      "file": "fig_streamlines_3d.png",
+      "seed": "9 on a line [2.05, -1.96, -0.39]→[2.05, -1.4, -0.39]; 9 on a line [3.14, -2.32, -0.09]→[3.14, -2.14, -0.09] (18 seeds in the fluid)",
+      "n_lines": 18,
+      "caption": "3D streamtubes coloured by velocity magnitude; seeds in red (9 on a line [2.05, -1.96, -0.39]→[2.05, -1.4, -0.39]; 9 on a line [3.14, -2.32, -0.09]→[3.14, -2.14, -0.09] (18 seeds in the fluid))."
+    },
+    {
+      "file": "fig_composite_3d_upstream.png",
+      "field": "C_p0 = (p0 − p_ref)/(½ρU²) (–)",
+      "range": [
+        -1.413694693115289,
+        1.1577546664054883
+      ],
+      "planes": [
+        "x = 7.41L",
+        "x = 8.35L"
+      ],
+      "seeds": "9 on a line [2.05, -1.96, -0.39]→[2.05, -1.4, -0.39]; 9 on a line [3.14, -2.32, -0.09]→[3.14, -2.14, -0.09] (18 seeds in the fluid)",
+      "n_lines": 18,
+      "caption": "Total pressure (C_p0 = (p0 − p_ref)/(½ρU²) (–)) on wake planes at x = 7.41L, x = 8.35L, drawn only where Cp0 is 2% below its free-stream value; grey frames mark the plane extents; streamtubes coloured by |U|/U; body displayed in grey; view from upstream; seeds: 9 on a line [2.05, -1.96, -0.39]→[2.05, -1.4, -0.39]; 9 on a line [3.14, -2.32, -0.09]→[3.14, -2.14, -0.09] (18 seeds in the fluid)."
+    },
+    {
+      "file": "fig_composite_3d_downstream.png",
+      "field": "C_p0 = (p0 − p_ref)/(½ρU²) (–)",
+      "range": [
+        -1.413694693115289,
+        1.1577546664054883
+      ],
+      "planes": [
+        "x = 7.41L",
+        "x = 8.35L"
+      ],
+      "seeds": "9 on a line [2.05, -1.96, -0.39]→[2.05, -1.4, -0.39]; 9 on a line [3.14, -2.32, -0.09]→[3.14, -2.14, -0.09] (18 seeds in the fluid)",
+      "n_lines": 18,
+      "caption": "Total pressure (C_p0 = (p0 − p_ref)/(½ρU²) (–)) on wake planes at x = 7.41L, x = 8.35L, drawn only where Cp0 is 2% below its free-stream value; grey frames mark the plane extents; streamtubes coloured by |U|/U; body displayed in grey; view from downstream; seeds: 9 on a line [2.05, -1.96, -0.39]→[2.05, -1.4, -0.39]; 9 on a line [3.14, -2.32, -0.09]→[3.14, -2.14, -0.09] (18 seeds in the fluid)."
+    }
+  ]
+}

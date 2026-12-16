@@ -12,3 +12,7 @@ Choose the quantity you want to calculate. Each worked example includes input ge
 | [Brass-fin temperature](brass-fin/README.md) | CalculiX | Compare eight surface temperatures with the paper's simulation and thermocouple measurements, and check the heat balance. |
 
 To query a workflow for a different problem, start with a sample request for [model selection](model-selection/), [turbulence models](turbulence-selection/) or [equipment workflows](device-chains/). The JSON files in those directories are inputs for the knowledge-base query.
+
+## Flow visualization
+
+[Outer-wing and wingtip flow on the JAXA landing configuration](jaxa-jsm/README.md) shows two views of one steady solution. Follow tracers in the dark-background clip, or use the speed scale in the close-up clip.
