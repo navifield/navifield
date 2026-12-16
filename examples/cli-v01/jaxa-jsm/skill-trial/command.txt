@@ -1,0 +1,24 @@
+Skill source revision: 7105032917607be14f3f80de72a1a8d45a8e80ad
+Input: r049-5600.vtu
+Input SHA-256: 31f842512f4cb81d696054edcd7e6a61def53d60be7ea70a8b6820061fa88be1
+
+Run from skills/cfd-postprocessing in the tested checkout, with the input in the current directory.
+The following commands use PowerShell line continuations and an off-screen VTK window.
+
+$env:PYVISTA_OFF_SCREEN = 'true'
+python scripts/inspect_case.py r049-5600.vtu
+python scripts/cfd_figures.py r049-5600.vtu `
+  --out skill-cli --length 0.5292 --velocity 60.36650 --density 1.13283978 `
+  --p-ref 99685.149 --flow-axis x `
+  --plane 'y:-1.77' --plane 'x:3.92' --plane 'x:4.42' --plane-fields speed,cp,cp0 `
+  --seed-line 'x=2.05,y=-1.96:-1.40,z=-0.39,n=11' `
+  --seed-line 'x=3.14,y=-2.32:-2.14,z=-0.09,n=11' `
+  --composite-plane 'x:3.92' --composite-plane 'x:4.42' `
+  --composite-crop 'y=-2.85:-1.3,z=-0.64:0.68' `
+  --composite-field cp0 --composite-view upstream,downstream --stream-color speed `
+  --body-field grey --crop 'x=3.35:8.7,y=-5.45:1.25,z=-1.2:1.28'
+
+Observed on Windows with PyVista 0.47.3 / VTK 9.3.1 / Matplotlib 3.10.8:
+  fig01_domain.png and fig02_mesh.png written before the failure
+  figure_plane > draw_streamplot > triang.get_trifinder()
+  RuntimeError: Triangulation is invalid

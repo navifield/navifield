@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+[Real-case trial of the CFD post-processing skill](skill-trial/README.md) covers the computational domain, mesh, cross-sections, 3D wake views, wind tunnel comparison and the compatibility issue found during the run.
+
 ![Tracers moving along steady streamlines near the outer wing and wingtip of the JAXA half-model](wingtip-preview.gif)
 
 [Play or download the tracer video · 8 s, 1.29 MB](wingtip-tracers.mp4?raw=1)
