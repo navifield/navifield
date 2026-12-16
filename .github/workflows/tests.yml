@@ -36,3 +36,26 @@ jobs:
         run: python -c "import matplotlib, pyvista; print(pyvista.__version__, pyvista.vtk_version_info)"
       - name: Run figure tests
         run: pytest -v -rs tests/test_cfd_postprocessing_skill.py
+      - name: Diagnose 3D drawing (temporary)
+        if: always()
+        shell: bash
+        env:
+          PYTHONFAULTHANDLER: "1"
+        run: |
+          cat > "$RUNNER_TEMP/t.py" <<'PY'
+          import sys, pyvista as pv
+          p = pv.Plotter(off_screen=True, window_size=(400, 300))
+          print("window", type(p.ren_win).__name__, p.ren_win.GetClassName(), flush=True)
+          p.add_mesh(pv.Sphere(), color="red")
+          if "aa" in sys.argv: p.enable_anti_aliasing("ssaa")
+          if "peel" in sys.argv: p.enable_depth_peeling(number_of_peels=6)
+          img = p.screenshot(None)
+          print("drawn", img.shape, int(img[..., 0].max()), int(img[..., 1].min()), flush=True)
+          print(p.ren_win.ReportCapabilities()[:300], flush=True)
+          PY
+          pip show -f vtk | grep -iE "mesa|opengl32" || echo "no mesa in the vtk wheel"
+          for w in "" vtkOSOpenGLRenderWindow; do for a in "" aa "aa peel"; do
+            echo "=== window=[$w] options=[$a]"
+            if [ -n "$w" ]; then export VTK_DEFAULT_OPENGL_WINDOW=$w; else unset VTK_DEFAULT_OPENGL_WINDOW; fi
+            python "$RUNNER_TEMP/t.py" $a 2>&1 | tail -25; echo "exit ${PIPESTATUS[0]}"
+          done; done
