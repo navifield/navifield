@@ -26,3 +26,17 @@ jobs:
       # sys.path, so the tests exercise the installed package and its package data.
       - name: Run tests
         run: pytest -v
+      # The figure tests of the CFD skill skip themselves without the plotting
+      # packages. Run them second, so the run above still covers an install
+      # without plotting.
+      - name: Install plotting packages
+        run: python -m pip install ".[test,plots]"
+      # A broken install would otherwise only show up as skipped tests.
+      - name: Check that the plotting packages load
+        run: python -c "import matplotlib, pyvista; print(pyvista.__version__, pyvista.vtk_version_info)"
+      # The runners have no OpenGL driver, and VTK crashes on the first 3D image
+      # without one. This installs Mesa's software renderer.
+      - name: Install a software renderer
+        uses: pyvista/setup-headless-display-action@10e6efb97af3cd1523828f0e22c39f0e4567f3e4 # v5.2.0
+      - name: Run figure tests
+        run: pytest -v -rs tests/test_cfd_postprocessing_skill.py

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -933,6 +934,26 @@ def surface_cp(body, volume, prs, p_ref, q):
 
 
 # ---------------------------------------------------------------- main
+def check_3d_drawing():
+    """Stop with a message where VTK would crash the interpreter.
+
+    Without a usable OpenGL driver on Windows, VTK falls back to Mesa's osmesa.dll,
+    and drawing is an access violation if that library is missing too. Creating a
+    window can be enough to crash, so try it in a separate process.
+    """
+    if sys.platform != "win32":
+        return
+    code = ("import os, pyvista as pv; p = pv.Plotter(off_screen=True, window_size=(64, 64)); "
+            "p.add_mesh(pv.Sphere()); p.screenshot(None); os._exit(0)")
+    trial = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, errors="replace")
+    if trial.returncode:
+        reason = (trial.stderr.strip().splitlines() or ["no error text"])[-1]
+        raise SystemExit("cannot draw the 3D figures: a small test image failed, usually because this Windows session "
+                         "has no usable OpenGL driver. Update the graphics driver, run from a normal desktop session, "
+                         "or install Mesa (https://github.com/pal1000/mesa-dist-win).\n"
+                         f"Exit code {trial.returncode}: {reason}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("result")
@@ -991,6 +1012,8 @@ def main(argv=None):
     flow = axis_index(args.flow_axis)
     thin = int(np.argmin(span))
     two_d = args.two_d or span[thin] < 0.02 * span.max()
+    if not two_d:
+        check_3d_drawing()
 
     vel = case_io.ensure_vector(volume, case_io.find_field(volume, args.velocity_field, case_io.VELOCITY_NAMES))
     prs = case_io.find_field(volume, args.pressure_field, case_io.PRESSURE_NAMES)

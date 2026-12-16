@@ -102,6 +102,17 @@ def figures():
     return cfd_figures
 
 
+def test_missing_opengl_is_reported(figures, monkeypatch):
+    """VTK would crash the interpreter here, so the script has to stop before it draws."""
+    trial = subprocess.CompletedProcess([], 3221225477, "", "osmesa.dll not found\n")
+    monkeypatch.setattr(figures.sys, "platform", "win32")
+    monkeypatch.setattr(figures.subprocess, "run", lambda *args, **kwargs: trial)
+    with pytest.raises(SystemExit, match="(?s)no usable OpenGL driver.*osmesa.dll not found"):
+        figures.check_3d_drawing()
+    trial.returncode = 0
+    figures.check_3d_drawing()
+
+
 def _box_with_hole(lo, hi, shape, hole):
     """Box mesh without patch names; hole = (lo, hi) of the cells removed to form a body."""
     import numpy as np
