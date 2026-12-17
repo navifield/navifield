@@ -1,7 +1,8 @@
 name: solver benchmarks
 
-# Runs a real solver on a case with a known answer. The container image is about 1 GB,
-# so this runs only when the case changes, once a month, or by hand.
+# Runs real solvers on cases with a known answer. The downloads are large (about 1 GB for
+# DOLFINx, 0.4 GB for FreeCAD), so this runs only when a case or its setup scripts change,
+# once a month, or by hand.
 on:
   workflow_dispatch:
   schedule:
@@ -9,6 +10,9 @@ on:
   pull_request:
     paths:
       - "examples/cli-v01/pressurised-cylinder/**"
+      - "examples/cli-v01/beam/**"
+      - "configure-toolchain.cmd"
+      - "navifield.cmd"
       - ".github/workflows/benchmarks.yml"
 
 permissions:
@@ -47,3 +51,70 @@ jobs:
         run: |
           python solve.py work/scipy --solver scipy
           python check.py work/scipy
+
+  # Follows examples/cli-v01/beam/README.md on a clean Windows machine, through navifield.cmd.
+  calculix:
+    name: calculix ${{ matrix.version }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: "2.22" # the version and download named in THIRD_PARTY_NOTICES.md
+            source: freecad
+          - version: "2.24" # the current release
+            source: conda-forge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install NaviField
+        shell: cmd
+        run: |
+          python -m venv .venv || exit /b 1
+          call .venv\Scripts\activate.bat || exit /b 1
+          python -m pip install . || exit /b 1
+      - name: Get CalculiX from the FreeCAD 1.1.1 package
+        if: matrix.source == 'freecad'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $archive = "$env:RUNNER_TEMP\freecad.7z"
+          curl.exe --fail --location --retry 3 --silent --show-error --output $archive `
+            https://github.com/FreeCAD/FreeCAD/releases/download/1.1.1/FreeCAD_1.1.1-Windows-x86_64-py311.7z
+          $expected = "aef51acb6725d5667bbae73494d04794a1e1725e17c6589650b044c15808144f"
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $expected) { throw "Checksum mismatch" }
+          # Only the solver and the libraries next to it are needed, not FreeCAD itself.
+          7z x $archive "-o$env:RUNNER_TEMP\solver" ccx.exe *.dll -r -y | Select-Object -Last 8
+      - name: Get CalculiX from conda-forge
+        if: matrix.source == 'conda-forge'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          & "$env:CONDA\Scripts\conda.exe" create --yes --quiet --prefix "$env:RUNNER_TEMP\solver" `
+            --override-channels --channel conda-forge "calculix=${{ matrix.version }}" "libblas=*=*openblas"
+          # "conda activate" would add this folder too. ccx.exe cannot start without libarpack.dll.
+          $libraries = "$env:RUNNER_TEMP\solver\Library\mingw-w64\bin"
+          if (-not (Test-Path "$libraries\libarpack.dll")) { throw "libarpack.dll is not in $libraries" }
+          $libraries | Out-File -Append $env:GITHUB_PATH
+      - name: Find ccx.exe
+        shell: pwsh
+        run: |
+          $found = @(Get-ChildItem "$env:RUNNER_TEMP\solver" -Recurse -Filter ccx.exe)
+          if ($found.Count -ne 1) { throw "Expected one ccx.exe, found $($found.Count)" }
+          "NAVIFIELD_CCX_BIN=$($found[0].DirectoryName)" | Tee-Object -Append $env:GITHUB_ENV
+      # In a script, a .cmd file needs "call", or the lines after it are skipped.
+      - name: Solve the beam and check it
+        shell: cmd
+        run: |
+          call .venv\Scripts\activate.bat || exit /b 1
+          call configure-toolchain.cmd || exit /b 1
+          ccx -v > "%RUNNER_TEMP%\version.txt"
+          echo ccx -v returned %ERRORLEVEL%. 201 is normal, -1073741515 means a missing DLL.
+          findstr /C:"Version ${{ matrix.version }}" "%RUNNER_TEMP%\version.txt" || exit /b 1
+          "%NAVIFIELD_PYTHON%" examples\cli-v01\beam\make_case.py work\beam\case || exit /b 1
+          call navifield.cmd run --project work\beam --cwd case --cores 4 --wall-seconds 870 -- ccx -i beam || exit /b 1
+          "%NAVIFIELD_PYTHON%" examples\cli-v01\beam\check.py work\beam\case || exit /b 1
+          call navifield.cmd show --project work\beam --rid r001
