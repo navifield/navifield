@@ -95,6 +95,10 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           & "$env:CONDA\Scripts\conda.exe" create --yes --quiet --prefix "$env:RUNNER_TEMP\solver" `
             --override-channels --channel conda-forge "calculix=${{ matrix.version }}" "libblas=*=*openblas"
+          # "conda activate" would add this folder too. ccx.exe cannot start without libarpack.dll.
+          $libraries = "$env:RUNNER_TEMP\solver\Library\mingw-w64\bin"
+          if (-not (Test-Path "$libraries\libarpack.dll")) { throw "libarpack.dll is not in $libraries" }
+          $libraries | Out-File -Append $env:GITHUB_PATH
       - name: Find ccx.exe
         shell: pwsh
         run: |
@@ -107,7 +111,9 @@ jobs:
         run: |
           call .venv\Scripts\activate.bat || exit /b 1
           call configure-toolchain.cmd || exit /b 1
-          ccx -v | findstr /C:"Version ${{ matrix.version }}" || exit /b 1
+          ccx -v > "%RUNNER_TEMP%\version.txt"
+          echo ccx -v returned %ERRORLEVEL%. 201 is normal, -1073741515 means a missing DLL.
+          findstr /C:"Version ${{ matrix.version }}" "%RUNNER_TEMP%\version.txt" || exit /b 1
           "%NAVIFIELD_PYTHON%" examples\cli-v01\beam\make_case.py work\beam\case || exit /b 1
           call navifield.cmd run --project work\beam --cwd case --cores 4 --wall-seconds 870 -- ccx -i beam || exit /b 1
           "%NAVIFIELD_PYTHON%" examples\cli-v01\beam\check.py work\beam\case || exit /b 1
