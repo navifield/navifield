@@ -2,9 +2,15 @@
 
 [English](quick-start.en.md) · **简体中文**
 
-在 Codex 中打开一个新项目目录，在 WorkBuddy 中选择本地工作区，或在项目目录启动 DeepSeek Harness。把[中文首页](../README.zh-CN.md)的提示词连同论文 DOI 或问题发给它，显式读取 [AGENT.md](../AGENT.md)。助手需要能读仓库、在工作区写文件并运行本地命令。无法执行命令时，可手动执行下文的查询，再将输出带回会话。
+在 Codex 中打开一个新项目目录，在 WorkBuddy 中选择本地工作区，或在项目目录启动 DeepSeek Harness。把[中文首页](https://github.com/navifield/navifield/blob/0e6f8c09e1402f74e5989d48e40e43df73160d26/README.zh-CN.md)的提示词连同论文 DOI 或问题发给它，显式读取 [AGENT.md](../AGENT.md)。助手需要能读仓库、在工作区写文件并运行本地命令。无法执行命令时，可手动执行下文的查询，再将输出带回会话。
 
 助手先用 `python -m pip show navifield`、`navifield capabilities --help` 检查版本和查询子命令。环境可用就复用；需要准备环境时，按下节安装公开发行版并记录解释器路径。已有 DOI 就直接查询；普通问题由助手把原话写入 JSON。首答给出命中的论文或模型、依据、推断和影响目标量的缺项。再次提问沿用同一工作区与解释器，变更工况时分开保存输入与结果。
+
+## 使用当前开发源码
+
+下方 v0.2.0 安装说明适用于此前公开版本。试用新增功能时，在独立环境中从本版源码根目录执行 `python -m pip install .`，再用 `navifield doctor --task evidence --json` 检查。可依次阅读[选型评估](assessment.md)、[数据对比](compare-table.md)和[样本归档](sample-bundle.md)。
+
+[导热板试验](cpu-experiments.md)使用合成观测和 POD 加高斯过程，在同一环境安装 `.[experiment]` 即可。需要 Sobol 采样时安装 `.[sobol]`。基于 PyTorch 的[场模型](field-surrogates.md)需要 `.[surrogate]`。从同版源码运行示例，结果只用于检查软件行为。
 
 ## 安装公开版
 
@@ -57,7 +63,7 @@ navifield capabilities select-chains examples\cli-v01\device-chains\evaporator-n
 
 ## 运行一个公开案例
 
-打开[公开案例目录](../examples/cli-v01/README.md)，按想计算的量选择案例。每页都列出所需求解器、建模和运行命令、读回量与比较方法。按[第三方程序与官方下载地址](../THIRD_PARTY_NOTICES.md)安装该例使用的求解器及配套库，再回到源码根目录运行案例。基础安装可生成运行记录和文字 HTML 报告，绘图可选装 `python -m pip install ".[plots]"`。
+打开[公开案例目录](https://github.com/navifield/navifield/blob/0e6f8c09e1402f74e5989d48e40e43df73160d26/examples/cli-v01/README.md)，按想计算的量选择案例。每页都列出所需求解器、建模和运行命令、读回量与比较方法。按[第三方程序与官方下载地址](../THIRD_PARTY_NOTICES.md)安装该例使用的求解器及配套库，再回到源码根目录运行案例。基础安装可生成运行记录和文字 HTML 报告，绘图可选装 `python -m pip install ".[plots]"`。
 
 运行后可用项目路径和运行号查看日志、输入副本和终态。[运行记录与监控](local-runs.md)
 
@@ -65,9 +71,9 @@ navifield capabilities select-chains examples\cli-v01\device-chains\evaporator-n
 
 请助手先指出能执行的案例脚本，核对几何、物理假设、边界条件、目标量读法及参考值。举例来说，圆翅片侧壁换热系数可以改，绝热端部改为对流则要调整建模、端部散热读回和热平衡校核。冷板选型可给出流固换热候选，实际最高壁温还需要工况、网格、求解和芯片区域的温度读回。
 
-- **条件齐备就算。** 确认模型适用、参数与单位齐全、本机求解器可运行，选公开模板或你已有的兼容输入实际求解。请助手从原生文件读出目标量，给出数值、单位、文件位置、运行号和参考对照，并点明尚缺哪项验证。已有可用结果时可直接读回。
+- **条件齐备就算。** 确认模型适用、参数与单位齐全、本机求解器可运行，请助手汇总方案，待你明确确认后，再用公开模板或你已有的兼容输入实际求解。请助手从原生文件读出目标量，给出数值、单位、文件位置、运行号和参考对照，并点明尚缺哪项验证。已有可用结果时可直接读回。
 - **少一个参数就先问它。** 例如梁的长度、材料和截面均已给出，只有端面总载荷未知。助手应问载荷是多少牛顿，说明它决定挠度；补齐后继续原工况求解。如果缺的是本机可执行文件或 DLL，先按所选案例配置。首轮查无结果或部分命中时，先按 DOI、目标量或具体工况复查。
-- **需要新开发再起草需求。** 说明现有工具能完成的步骤、缺少的模型或接口，以及受影响的目标量。用可公开的信息拟好标题和正文，写明场景或论文、目标量、试过的路线、具体缺口和已有参考。展示草稿后询问：“你愿意把这份需求作为公开 GitHub Issue 提交给 NaviField 维护者吗？”明确同意公开该稿后，客户端可代发一次并返回真实链接，或由用户将草稿贴进[提交论文或仿真需求](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml)。拒绝或未答复时草稿留在本会话。已有功能可稳定复现的故障走[反馈 Bug](https://github.com/navifield/navifield/issues/new?template=bug-report.yml)。
+- **需要开发或协助。** 请助手说明已查到的途径、还缺的模型或接口和受影响的目标量。愿意公开时可[提交仿真需求](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml)，已有功能故障可[反馈 Bug](https://github.com/navifield/navifield/issues/new?template=bug-report.yml)。课题需保密时可[准备本地咨询草稿](feedback.zh-CN.md)，也可以只在工作区继续。助手代发前须展示完整内容，单独取得本次发送许可。
 
 ## 客户端实测
 
@@ -78,3 +84,9 @@ navifield capabilities select-chains examples\cli-v01\device-chains\evaporator-n
 | Codex CLI 0.171.0-alpha.13 | 打开项目工作区，粘贴首页提示词。 | 空工作区首次查 DOI 时复用了另一份 0.2.0 构建。另行提供已校验的 GitHub wheel 后，Codex 安装并查到论文。首答说明了目标量和来源，漏写完整记录 ID 和 DOI。对于翅片，助手只追问缺少的侧壁换热系数，补齐后在同一工作区启动 CalculiX，读回并核对了八站温度。 |
 | DeepSeek Harness 0.2.2-rc.1 | 配好模型服务，在项目目录中启动会话，再发送提示词。 | 原生客户端已接收提问，模型服务在首次答复和工具调用前返回 `MISSING_CREDENTIAL`。认证后的首答及环境复用未测。 |
 | WorkBuddy | 登录客户端、选择本地工作区，粘贴提示词。 | 本轮未测。 |
+
+## 逐项检查选型答复
+
+只想知道该用什么软件时，可以先用 `navifield route request.json --brief` 查软件名称、适用范围、出处和还要核实的条件。若已经整理了目标，用 `navifield assess selection requirements.json --output first.json` 逐项查看。已有数据需要读数、新建模型需要独立求解时，分别说明。
+
+客户助手查好候选和缺口后，可运行 `navifield assess selection requirements.json --proposals proposals.json --require-answer` 检查交付。返回 1 时，`missing_target_ids` 列出仍需补答的目标；返回 0 说明每项目标都有符合检查条件的答复。选型过程在本地完成。[补交候选的示例](assessment.md#check-a-selection-handoff)

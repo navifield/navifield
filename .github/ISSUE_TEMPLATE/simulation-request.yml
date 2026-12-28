@@ -1,35 +1,38 @@
-name: 提交论文或仿真需求
-description: 给我们一篇论文或一个工况，告诉我们你最想得到哪个结果。
+name: 提交论文或仿真需求 / Request a simulation
+description: 说明场景和目标量。Describe your scenario and the quantity you want.
 title: "[需求] "
 body:
   - type: markdown
     attributes:
-      value: 这是公开 Issue。论文可以只贴链接，附件请使用你有权公开的内容。
+      value: |
+        这是公开 Issue。请勿填写个人联系方式、未发表正文、客户参数或私密附件。课题需保密时，可先[准备本地咨询草稿](https://github.com/navifield/navifield/blob/main/docs/feedback.zh-CN.md)，团队尚未公布私下收件地址。
+
+        This issue will be public. Keep contact details, unpublished text, customer parameters and private attachments out. For confidential work, [prepare a local inquiry](https://github.com/navifield/navifield/blob/main/docs/feedback.md). A private inbox has yet to be listed.
   - type: textarea
     id: scenario
     attributes:
-      label: 论文链接或场景描述
-      description: 有论文可贴 DOI 或链接；没有论文，直接描述对象和工况也可以。
+      label: 论文链接或场景描述 / Paper or scenario
+      description: 有论文可贴 DOI 或链接；没有论文，直接描述对象和工况也可以。 Give a DOI or public link, or describe the object and conditions.
     validations:
       required: true
   - type: textarea
     id: desired-result
     attributes:
-      label: 你最想得到哪个结果？
-      description: 例如“复算图 4 的流量–压降曲线”，或“求改变冷却水流量后底板的最高温度”。
+      label: 你最想得到哪个结果？ / Desired quantity
+      description: 例如“复算图 4 的流量–压降曲线”，或“求改变冷却水流量后底板的最高温度”。 For example, pressure drop versus flow rate in Fig. 4, or maximum baseplate temperature as coolant flow changes.
     validations:
       required: true
   - type: textarea
     id: available-material
     attributes:
-      label: 已有资料和参考结果
-      description: 可填写原软件、已知参数、公开输入或参考图号。如果你已有希望达到的误差范围，也可以写在这里。
+      label: 已有资料和参考结果 / Available references
+      description: 可填写原软件、已知参数、公开输入或参考图号。如果你已有希望达到的误差范围，也可以写在这里。 Optionally list public inputs, software, figure numbers or a target tolerance.
     validations:
       required: false
   - type: textarea
     id: trial-feedback
     attributes:
-      label: 是否愿意试跑？
-      description: 可说明是否方便用自己的电脑复算、反馈结果，以及使用的系统。
+      label: 是否愿意试跑？ / Interested in a trial?
+      description: 可说明是否方便用自己的电脑复算、反馈结果，以及使用的系统。 Optionally tell us whether you can try a local run, share results, and which OS you use.
     validations:
       required: false

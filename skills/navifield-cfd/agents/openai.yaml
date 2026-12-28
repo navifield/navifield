@@ -1,0 +1,4 @@
+interface:
+  display_name: "NaviField Open 仿真工具"
+  short_description: "脚本接管多轮网格优化和长作业监控，按需复核工况和结果"
+  default_prompt: "用 $navifield-cfd 复核当前工程，让本地脚本完成重复操作并只返回关键结果。"

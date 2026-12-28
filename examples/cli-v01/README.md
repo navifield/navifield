@@ -1,6 +1,8 @@
 # 公开案例
 
-按要计算的物理量选择一例。以下五例均提供生成输入、运行本机求解器和读回结果的步骤。首次使用可先[安装公开版](../../docs/quick-start.md)。
+按要计算的物理量选择一例。这里提供生成输入、运行本机求解器和读回结果的步骤。首次使用可先[安装公开版](../../docs/quick-start.md)。
+
+有自己的目标量？可以先[准备本地咨询草稿](../../docs/feedback.zh-CN.md)，或[公开提交目标量](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml)。
 
 | 想计算的量 | 本机求解器 | 读回后怎样检查 |
 | --- | --- | --- |

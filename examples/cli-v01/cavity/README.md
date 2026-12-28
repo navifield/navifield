@@ -11,20 +11,33 @@ set "NAVIFIELD_FOAM_ROOT=<OpenFOAM 项目根目录>"
 call configure-toolchain.cmd
 ```
 
+速度切面需要安装 NaviField 的 `plots` 可选依赖。从当前源码安装时可执行 `python -m pip install ".[plots]"`。
+
 ## 顺序运行
 
-给生成器指定一个新案例目录，依次生成 80 × 80 × 1 网格、检查网格、串行求解，再在最新输出场上执行后处理。下面的 r003 指本例新项目内的求解记录，查看报告时使用本次求解返回的运行号。[输入生成脚本](make_case.py) · [结果检查脚本](check.py)
+给生成器指定一个新案例目录，依次生成 80 × 80 × 1 网格、检查网格和串行求解。原生探针跟随写场时刻采样，包括 SIMPLE 提前收敛时的末场。每步成功后再执行下一步。[输入生成脚本](make_case.py)
 
 ```bat
 "%NAVIFIELD_PYTHON%" examples\cli-v01\cavity\make_case.py work\cavity\case
 navifield.cmd run --project work\cavity --cwd case --wall-seconds 30 -- blockMesh
 navifield.cmd run --project work\cavity --cwd case --wall-seconds 30 -- checkMesh -allTopology -allGeometry
 navifield.cmd run --project work\cavity --cwd case --wall-seconds 780 -- simpleFoam
-navifield.cmd run --project work\cavity --cwd case --wall-seconds 30 -- simpleFoam -postProcess -latestTime
-"%NAVIFIELD_PYTHON%" examples\cli-v01\cavity\check.py work\cavity\case
-navifield.cmd report --project work\cavity --rid r003
+set "CAVITY_RID=r003"
+navifield.cmd wait --project work\cavity --rid %CAVITY_RID%
+navifield.cmd status --project work\cavity --rid %CAVITY_RID% --full
+```
+
+将 `CAVITY_RID` 设为 `simpleFoam` 实际返回的运行号。从该运行的 `velocity_outputs` 选取最新的 `time`，将值原样填入 `CAVITY_TIME`。生成 z = 0.005 m 中平面上的速度模量图。将速度图命令返回的 `details` 项目相对路径填入 `CAVITY_DETAILS`，再运行校核。[结果检查脚本](check.py)
+
+```bat
+set "CAVITY_TIME=<velocity_outputs 中的 time>"
+navifield.cmd report --project work\cavity --rid %CAVITY_RID% --velocity-time %CAVITY_TIME% --field-axis z --field-position 0.005
+set "CAVITY_DETAILS=<上一步返回的 details>"
+"%NAVIFIELD_PYTHON%" examples\cli-v01\cavity\check.py work\cavity --run %CAVITY_RID% --time %CAVITY_TIME% --field-report "%CAVITY_DETAILS%" --json
 ```
 
 ## 如何核对
 
-竖向中心线取 15 个内点的水平速度，水平中心线取 15 个内点的竖向速度，均按顶盖速度归一化。检查脚本读取最新探针表，与文献逐点比较。通过条件为这 30 个值的最大绝对差不超过 0.05，且输出场中顶盖与固定壁的速度边界设置正确。该对照适用于本例 Re 和边界条件，评估网格敏感性需另行加密网格。
+竖向中心线取 15 个内点的水平速度，水平中心线取 15 个内点的竖向速度，均按顶盖速度归一化。脚本检查两个剖面对应的 30 个探针坐标，并读取与速度切面同次运行、同一写场时刻的原生探针行。通过条件为这 30 个值的最大绝对差不超过 0.05，且输出场中顶盖和固定壁的速度边界设置正确。`--json` 输出逐点对照、源文件路径、探针行号与 SHA-256。任一时刻不匹配时退出 1。
+
+对已保存的独立案例可以继续用 `check.py CASE_DIRECTORY` 检查活动目录中的最新 U 和最新探针行。这个入口也要求两者时刻相同，输出为 `same_run_verified=False`。该对照适用于本例 Re 和边界条件，评估网格敏感性需另行加密网格。

@@ -10,6 +10,7 @@ import tempfile
 from . import project
 from .foam_readers import complete_internal_field, field_header, open_native_foam
 from .postprocess import EngineeringReport, ReportFigure, ReportParagraph, ReportSection, _digest, _html
+from .run_sources import velocity_archive
 
 _TIME = re.compile(r'^(?:0|[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$')
 _MESH = ('points', 'faces', 'owner', 'neighbour', 'boundary')
@@ -21,7 +22,7 @@ def _time_mesh_at_or_before(name, requested):
             and float(parts[0]) <= requested and parts[1] == 'polyMesh')
 
 
-def resolve_source(root, rid, time_name, field_case=None):
+def resolve_source(root, rid, time_name, field_case=None, *, retained=None):
     """A recorded input snapshot or an explicitly selected project case, never cwd fallback."""
     run = project.read_run(root, rid)
     if not isinstance(time_name, str) or not _TIME.fullmatch(time_name) or not math.isfinite(float(time_name)):
@@ -32,6 +33,10 @@ def resolve_source(root, rid, time_name, field_case=None):
         kind = 'user_selected_case'
         note = ('User-selected case: association with this run is unverified; '
                 'the field may have been changed or produced by another run.')
+    elif retained:
+        base = project.resolve_path(root, retained['path'])
+        kind = 'run_output'
+        note = 'Retained native solver output; field and mesh hashes match the run record.'
     else:
         snapshot = run.get('input_snapshot') or {}
         if not isinstance(snapshot.get('path'), str):
@@ -67,9 +72,29 @@ def resolve_source(root, rid, time_name, field_case=None):
     return base, needed, kind, note
 
 
-def generate(root, rid, time_name, *, field_case=None, axis=None, position=None):
+def generate(root, rid, time_name, *, field_case=None, axis=None, position=None, candidate=None):
     root = Path(root).resolve()
-    base, needed, kind, note = resolve_source(root, rid, time_name, field_case)
+    if not isinstance(time_name, str) or not _TIME.fullmatch(time_name) or not math.isfinite(float(time_name)):
+        raise ValueError('Select an explicit finite nonnegative OpenFOAM time directory.')
+    mismatch = None
+    try:
+        retained = velocity_archive(root, rid, time_name, candidate)
+    except ValueError as error:
+        if field_case is None:
+            raise
+        retained = None
+        mismatch = str(error)
+    if candidate is not None and retained is None and field_case is None:
+        raise ValueError('No retained velocity field for the selected candidate.')
+    base, needed, kind, note = resolve_source(root, rid, time_name, field_case, retained=retained)
+    u_sha = _digest(base / time_name / 'U')
+    if retained and field_case is not None:
+        if any(_digest(base / name) != retained['files'][name] for name in needed):
+            mismatch = 'User-selected field or mesh does not match the retained run/candidate output.'
+    if mismatch:
+        note += ' ' + mismatch
+    opening = retained.get('opening_mm') if retained and field_case is None else None
+    label = f' | opening {opening:.6g} mm' if opening is not None else ''
     try:
         import numpy as np
         from .core_section import axis_section
@@ -113,7 +138,7 @@ def generate(root, rid, time_name, *, field_case=None, axis=None, position=None)
         _render_one(section, 'speed', chosen.upper(), str(png), bar_title='Speed magnitude (m/s)',
                     time_tag=time_name, association='cell', isometric=True,
                     scalar_range=(low, high) if low < high else None, plane_normal_view=True,
-                    annotation=f'{rid} | {kind} | native cell\n{chosen} = {pos:.6g}; range {low:.6g} to {high:.6g} m/s')
+                    annotation=f'{rid}{label} | {kind} | native cell\n{chosen} = {pos:.6g}; range {low:.6g} to {high:.6g} m/s')
         figure_hash = _digest(png)
         identity = json.dumps({'time': time_name, 'kind': kind, 'source': base.relative_to(root).as_posix(),
                                'axis': chosen, 'position': pos, 'figure': figure_hash}, sort_keys=True)
@@ -123,14 +148,16 @@ def generate(root, rid, time_name, *, field_case=None, axis=None, position=None)
         shutil.copyfile(png, output_png)
     info = {'run_id': rid, 'time_directory': time_name, 'field': 'U', 'unit': 'm/s',
             'source_kind': kind, 'source_path': base.relative_to(root).as_posix(),
-            'source_note': note, 'produced_by_run_verified': False,
+            'source_note': note, 'produced_by_run_verified': kind == 'run_output',
+            'candidate': candidate, 'opening_mm': opening, 'mismatch': mismatch,
+            'u_sha256': u_sha, 'figure_sha256': figure_hash,
             'association': 'native cell', 'section_axis': chosen, 'section_position_mesh_units': pos,
             'speed_min_m_s': low, 'speed_max_m_s': high,
             'figure': output_png.relative_to(root).as_posix()}
     detail = outdir / f'velocity-{tag}.json'
     detail.write_text(json.dumps(info, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    caption = f'{rid} | {kind} | U magnitude (m/s) | time {time_name} | {chosen}={pos:.6g} (mesh coordinates); native cell range {low:.6g} to {high:.6g} m/s. {note}'
-    report = EngineeringReport(summary=f'Velocity field for selected run {rid}; provenance limitations apply.', sections=(
+    caption = f'{rid}{label} | {kind} | U magnitude (m/s) | time {time_name} | {chosen}={pos:.6g} (mesh coordinates); native cell range {low:.6g} to {high:.6g} m/s. {note}'
+    report = EngineeringReport(summary=f'Velocity field for selected run {rid}.', sections=(
         ReportSection(key='field', title='Native cell velocity section', blocks=(
             ReportFigure(relative_path=info['figure'], sha256=figure_hash, caption=caption, alt_text=caption),)),
         ReportSection(key='source', title='Source and limitations', blocks=(
@@ -139,4 +166,4 @@ def generate(root, rid, time_name, *, field_case=None, axis=None, position=None)
     html = outdir / f'velocity-{tag}.html'
     html.write_text(_html(report, root, html, self_contained=True, title='Velocity field'), encoding='utf-8')
     return {'report': html.relative_to(root).as_posix(), 'details': detail.relative_to(root).as_posix(),
-            'figure': info['figure'], 'source_kind': kind, 'produced_by_run_verified': False}
+            'figure': info['figure'], 'source_kind': kind, 'produced_by_run_verified': kind == 'run_output'}

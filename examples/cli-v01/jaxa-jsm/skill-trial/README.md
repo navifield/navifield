@@ -4,6 +4,8 @@
 
 The trial used a real OpenFOAM solution with **3,458,035 cells**. The original skill inspected both fields, then stopped on its first cut-plane plot. A local adapter retained the skill's VTK streamline integration and produced the nine figures below. [Skill pull request #11](https://github.com/navifield/navifield/pull/11) · [Tested source revision](https://github.com/navifield/navifield/tree/7105032917607be14f3f80de72a1a8d45a8e80ad/skills/cfd-postprocessing)
 
+Need a specific slice or sampling line from an existing field? [Draft a local inquiry](../../../../docs/feedback.md) or [share your target publicly](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml).
+
 ![Speed-colored streamlines over the outer wing and two low-total-pressure regions in the wake](figures/fig_composite_3d_upstream.png)
 
 | Result | Details |

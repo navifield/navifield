@@ -4,6 +4,8 @@
 
 Choose the quantity you want to calculate. Each worked example includes input generation, a local solver command, result readback and a reference check. The linked walkthroughs are in Chinese. [User guide](../../docs/quick-start.en.md)
 
+Have a quantity of your own to calculate? [Draft a local inquiry](../../docs/feedback.md) or [share your target publicly](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml).
+
 | Quantity | Local solver | What you can check |
 | --- | --- | --- |
 | [Cantilever tip deflection](beam/README.md) | CalculiX | Compare the mean tip deflection with the Euler–Bernoulli beam solution. |

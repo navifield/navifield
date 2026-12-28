@@ -12,8 +12,7 @@ import sys
 import time
 import tempfile
 
-from . import local_execution as execution, project, records
-from .job_manager import JobOwner
+from . import project, records
 
 
 def _write(path, value):
@@ -68,6 +67,7 @@ def _location(root, rid):
 
 
 def _controller_run(root, rid, executable):
+    from .job_manager import JobOwner
     run = project.read_run(root, rid)
     folder = _location(root, rid)
     env_file = folder / 'controller-env.json'
@@ -216,6 +216,19 @@ def _main(argv=None):
         sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(prog='navifield')
     sub = parser.add_subparsers(dest='action', required=True)
+    from . import assessment_cli, compare_table, continuation_cli, doctor, evidence_cli, extension_cli
+    doctor.register(sub)
+    continuation_cli.register(sub)
+    assessment_cli.register(sub)
+    extension_cli.register(sub)
+    evidence_cli.register(sub)
+    compare_table.register(sub)
+    from . import decision_digest, mesh_loop, review, watch, field_task
+    field_task.register(sub)
+    review.register(sub)
+    watch.register(sub)
+    mesh_loop.register(sub)
+    decision_digest.register(sub)
     fin = sub.add_parser('fin', help='Model a steady cylindrical fin in SI units and read its CalculiX output')
     fin_actions = fin.add_subparsers(dest='fin_action', required=True)
     fin_build = fin_actions.add_parser('build', help='Generate a DC3D8 input deck from a JSON model')
@@ -393,6 +406,28 @@ def _main(argv=None):
     worker.add_argument('--rid', required=True)
     worker.add_argument('--exe', required=True)
     args = parser.parse_args(argv)
+    if args.action == 'doctor':
+        return doctor.run(args, sub)
+    if args.action == 'continue':
+        return continuation_cli.run(args)
+    if args.action == 'assess':
+        return assessment_cli.run(args)
+    if args.action == 'extensions':
+        return extension_cli.run(args)
+    if args.action == 'evidence':
+        return evidence_cli.run(args)
+    if args.action == 'compare-table':
+        return compare_table.run(args)
+    if args.action in ('preflight', 'review'):
+        return review.run(args)
+    if args.action in ('mesh-block', 'watch-run', 'verify-report'):
+        return field_task.run(args)
+    if args.action == 'mesh-loop':
+        return mesh_loop.run(args)
+    if args.action == 'decision-digest':
+        return decision_digest.run(args)
+    if args.action == 'watch':
+        return watch.run(args)
     if args.action == 'fin':
         try:
             from .fin_conduction import build_fin_input, read_fin_dat
@@ -520,9 +555,12 @@ def _main(argv=None):
             endpoint = os.environ.get("NAVIFIELD_RESEARCH_AGENT_URL")
             if not (text_only or args.brief or args.emit_gaps or args.with_evidence or args.research_cache or endpoint):
                 from contextlib import closing
-                from . import capability_kb, chain_intake
+                from . import capability_kb, chain_intake, selection_leads
                 with closing(capability_kb.connect()) as db:
                     plans = chain_intake.discover(db, requirement, requirement.get('solver'), requirement.get('version'))
+                    leads = selection_leads.for_request(db, requirement)
+                if leads or (not plans and result['route_readiness']['status'] == 'no_candidate'):
+                    result.update(selection_leads.guidance(leads))
                 if plans:
                     result['engineering_plans'] = plans
             if text_only or 'strip' in requirement or args.brief or args.emit_gaps or args.with_evidence or args.research_cache or endpoint:
@@ -631,6 +669,7 @@ def _main(argv=None):
             resource['memory_bytes'] = int(args.memory_gib * 1024**3)
         if args.wall_seconds is not None:
             resource['wall_seconds'] = args.wall_seconds
+        from . import local_execution as execution
         with execution._case_writer(root, root):
             project.open_project(root)
             result = execution.register_case(root, {'path': args.cwd})
@@ -689,8 +728,16 @@ def _main(argv=None):
             output_stream = sys.stdout
             try:
                 from .cli_native_field import generate as field_report
+                from .run_sources import valve_archive
+                try:
+                    valve = valve_archive(root, args.rid)
+                except (OSError, ValueError):
+                    if args.field_case is None:
+                        raise
+                    valve = None
+                candidate = valve['document']['result']['candidate'] if valve else None
                 result = field_report(root, args.rid, args.velocity_time, field_case=args.field_case,
-                                      axis=args.field_axis, position=args.field_position)
+                                      axis=args.field_axis, position=args.field_position, candidate=candidate)
             except (RuntimeError, ValueError, OSError, ImportError) as error:
                 print(json.dumps({'status': 'failed', 'message': str(error)}), file=output_stream, flush=True)
                 return 1
@@ -709,6 +756,15 @@ def _main(argv=None):
                 return 1
             print(json.dumps({'report': output}))
             return 0
+        from .cli_valve_report import generate as valve_report, is_valve_run
+        try:
+            if is_valve_run(root, args.rid):
+                outcome = valve_report(root, args.rid, output=args.output)
+                print(json.dumps(outcome))
+                return 0 if outcome['status'] == 'complete' else 1
+        except (RuntimeError, ValueError, KeyError, OSError, ImportError) as error:
+            print(json.dumps({'status': 'failed', 'message': str(error)}))
+            return 1
         from .postprocess import EngineeringReport, ReportParagraph, ReportSection, ReportTable, _html
         record = json.loads((root / '.navifield' / 'records' / (args.rid + '.json')).read_text(encoding='utf-8'))
         output = project.resolve_path(root, args.output or f'report/{args.rid}/index.html')

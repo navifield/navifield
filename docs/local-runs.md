@@ -1,6 +1,6 @@
 # 运行记录与监控
 
-先按[快速开始](quick-start.md)安装，并按[公开案例](../examples/cli-v01/README.md)配置本机求解器。下列 Windows 命令从发行源码根目录执行。
+先按[快速开始](quick-start.md)安装，并按[公开案例](https://github.com/navifield/navifield/blob/0e6f8c09e1402f74e5989d48e40e43df73160d26/examples/cli-v01/README.md)配置本机求解器。下列 Windows 命令从发行源码根目录执行。
 
 ## 记录、报告和作业控制
 
@@ -23,7 +23,11 @@ navifield.cmd stop --project work\my-project --rid r001
 
 ### 运行监控
 
-`wait` 和 `monitor` 只识别 OpenFOAM 样式日志中的残差。其他求解器仍可查看可识别的监测表和日志末尾。网页最多绘制 8 条残差曲线，其余方程列在数值表中。`monitor` 只监听本机 `127.0.0.1:8790`，按 Ctrl+C 结束；在其他电脑浏览时可通过 SSH 转发该端口。
+`wait` 和 `monitor` 从运行主日志识别 OpenFOAM 样式残差，并显示可读取的监测表与日志末尾。网页每个来源最多绘制 8 条残差曲线，其余方程列在数值表中。`monitor` 监听本机 `127.0.0.1:8790`，按 Ctrl+C 结束；在其他电脑浏览时可通过 SSH 转发该端口。
+
+对于在子求解启动前登记日志的驱动，监控器会分别读取原生子日志。网页可按候选开度、求解器和阶段选择来源。GetDP 显示原生 KSP 迭代号和残差范数，OpenFOAM 显示外步及初始残差。自动取样可访问本机 `/api/samples?rid=<运行号>`，其中 `observed_at` 是监控服务实际读取时间，`line` 是对应原生子日志的行号。子日志不会参与 `wait --residual-below` 的判定，该选项继续使用运行主日志。
+
+普通 `report` 无需绘图库。运行历史曲线 `report --plots` 需要 Matplotlib，原生速度切面 `report --velocity-time <时间目录>` 使用完整绘图依赖组。支持的串行静态网格 `simpleFoam` 作业完成后可用 `status --full` 查保留的速度时刻。场报告会校验留存的文件哈希。已有工程的专用报告可能还需要绘图依赖。本版本不附带电磁阀示例、几何脚本或历史结果。旧版物理路线中的示例位置仅是历史引用，不能作为本版本已安装或已验证的依据。
 
 ## 转换 Gmsh 网格
 

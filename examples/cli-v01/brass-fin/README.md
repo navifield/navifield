@@ -12,6 +12,8 @@
 
 以八个测站为一组，对各站的温差取绝对值再求平均。CalculiX 2.22 相对**论文作者的 COMSOL 5.2 结果**，温度平均绝对差为 **0.042 K**。相对**热电偶实测**，温度平均绝对差为 **1.862 K**。前者比较同一名义工况的两次数值预测，后者比较预测与实物读数。论文中 ST1 和 ST9 因故障缺测，热电偶埋深和整体验收阈值未披露。
 
+也想把翅片温度与实测值逐站对照？可以先[准备本地咨询草稿](../../../docs/feedback.zh-CN.md)，或[公开提交目标量](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml)。
+
 ![八个测站的温度平均绝对差（K）。CalculiX 2.22 相对论文作者的 COMSOL 5.2 结果为 0.042 K，相对热电偶实测为 1.862 K。](../../../docs/images/brass-fin-mae.png)
 
 [公开版工作站复核记录](https://github.com/navifield/navifield/releases/download/v0.2.0/brass-fin-workstation-verification.json)

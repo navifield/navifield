@@ -78,7 +78,7 @@ details summary { cursor: pointer; color: var(--ink2); }
   <table id="stageTable"></table>
 </div>
 <div class="card">
-  <h2>初始残差（纵轴为对数刻度）</h2>
+  <h2 id="residualTitle">初始残差（纵轴为对数刻度）</h2>
   <div class="plot" id="residualPlot"><canvas id="residual" height="320"></canvas><div class="tip" id="residualTip"></div></div>
   <div class="legend" id="legend"></div>
   <div class="note" id="residualNote"></div>
@@ -215,16 +215,20 @@ const residualCanvas = document.getElementById('residual');
 const residualLines = () => keys.slice(0, 8).map((key, i) => ({label: key, color: css(SLOTS[i]), points: series[key] || []}));
 const redrawResidual = hover(residualCanvas, document.getElementById('residualTip'), residualLines, true);
 
-function renderResidual() {
+function renderResidual(source) {
   redrawResidual();
+  const getdp = source && source.solver === 'getdp';
+  const metric = getdp ? 'KSP Residual norm' : '初始残差';
+  const axis = getdp ? '原生迭代号' : '步 / 时间';
+  document.getElementById('residualTitle').textContent = metric + '（纵轴为对数刻度）';
   const drawn = keys.slice(0, 8);
   document.getElementById('legend').innerHTML = drawn.length > 1 ? drawn.map((key, i) =>
     `<span><span class="swatch" style="background:${css(SLOTS[i])}"></span>${esc(key)}</span>`).join('') : '';
   const note = document.getElementById('residualNote');
-  note.textContent = !keys.length ? '日志里还没有读到残差。不是 OpenFOAM 类日志的程序不会有这张图。'
+  note.textContent = !keys.length ? (source && source.issue || '日志里还没有读到支持格式的残差。')
     : keys.length > 8 ? `共 ${keys.length} 个方程，图中画前 8 个，其余见下方数值表。`
     : drawn.length === 1 ? `图中曲线：${drawn[0]}` : '';
-  document.getElementById('latest').innerHTML = '<tr><th>方程</th><th>最新初始残差</th><th>步 / 时间</th><th>点数</th></tr>' +
+  document.getElementById('latest').innerHTML = `<tr><th>${getdp ? '系统' : '方程'}</th><th>最新 ${metric}</th><th>${axis}</th><th>点数</th></tr>` +
     keys.map(key => { const p = series[key] || [], last = p[p.length - 1];
       return `<tr><td>${esc(key)}</td><td class="num">${last ? fmt(last[1]) : '—'}</td><td class="num">${last ? fmt(last[0]) : '—'}</td><td class="num">${p.length}</td></tr>`; }).join('');
 }
@@ -254,8 +258,12 @@ function renderState(data) {
   const [text, color, icon] = STATES[data.state] || STATES.unknown;
   document.getElementById('dot').style.background = css(color);
   document.getElementById('stateText').textContent = icon + ' ' + text + (data.fatal ? '　⚠ 日志里有致命错误信息' : '');
-  const facts = [['程序', data.program], ['当前步 / 时间', fmt(data.last_step)], ['开始', data.started_at], ['结束', data.finished_at],
+  const source = data.selected_source;
+  const axis = source && source.solver === 'getdp' ? 'KSP 迭代号' : '当前步 / 时间';
+  const metric = source && source.solver === 'getdp' ? 'KSP Residual norm' : '初始残差';
+  const facts = [['程序', data.program], [axis, fmt(data.last_step)], ['开始', source ? source.started_at : data.started_at], ['结束', source ? source.ended_at : data.finished_at],
                  ['退出码', data.exit_code], ['日志', data.log],
+                 ['指标', source ? metric : null], ['范数', source && source.norm], ['记录状态', source && (source.issue || source.state)],
                  ['监控表副本', (data.tables_skipped || []).length ? '部分表未保存：' + data.tables_skipped.map(x => x.path + ' (' + x.reason + ')').join('；') : data.tables_source === 'run_partial' || data.tables_source === 'run_unavailable' ? '副本不完整或不可用' : null]];
   document.getElementById('facts').innerHTML = facts.filter(([, v]) => v !== null && v !== undefined && v !== '—')
     .map(([k, v]) => `<span>${k} <b>${esc(String(v))}</b></span>`).join('');
@@ -280,7 +288,11 @@ async function refresh() {
         const data = await response.json(), r = data.residuals;
         const selector = document.getElementById('logSource');
         selector.replaceChildren(new Option('自动（最近姿态）', ''));
-        for (const path of data.log_sources || []) selector.add(new Option(path, path));
+        for (const path of data.log_sources || []) {
+          const source = (data.source_details || {})[path];
+          const label = source ? `${source.candidate} · ${Number(source.opening_mm).toPrecision(7)} mm · ${source.solver} · ${source.phase}` : path;
+          selector.add(new Option(label, path));
+        }
         selector.value = chosen;
         if (activeSource !== data.log) {
           const wasFollowing = generation !== null;
@@ -290,7 +302,7 @@ async function refresh() {
         if (r.reset) series = {};
         generation = r.generation; keys = r.keys;
         for (const key of keys) series[key] = (series[key] || []).concat(r.points[key] || []);
-        renderState(data); renderResidual(); renderTables(data.tables || []);
+        renderState(data); renderResidual(data.selected_source); renderTables(data.tables || []);
         delay = ['completed', 'failed', 'cancelled'].includes(data.state) ? 5000 : (data.stages ? 500 : 300);
       }
     }

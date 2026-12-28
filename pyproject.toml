@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "navifield"
-version = "0.2.0"
+version = "0.2.1.dev2026122801"
 description = "Local command-line tools for simulation workflows"
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -15,6 +15,9 @@ dependencies = ["psutil>=5.9", "pydantic>=2.5"]
 
 [project.optional-dependencies]
 fin = ["numpy>=1.26"]
+experiment = ["numpy>=1.26"]
+sobol = ["numpy>=1.26", "scipy>=1.10"]
+surrogate = ["numpy>=1.26", "torch>=2.2"]
 plots = ["numpy>=1.26", "pyvista>=0.44", "vtk>=9.2", "matplotlib>=3.8"]
 test = ["pytest>=7.4", "numpy>=1.26"]
 
@@ -25,12 +28,27 @@ Changelog = "https://github.com/navifield/navifield/blob/main/CHANGELOG.md"
 
 [project.scripts]
 navifield = "navifield.local_cli:main"
+navifield-preflight = "navifield.preflight:main"
 
 [tool.setuptools.packages.find]
 include = ["navifield*"]
 
-[tool.setuptools.package-data]
-navifield = ["live_monitor.html", "templates/**/*", "capability_data/*.json", "capability_data/*.txt", "capability_data/features/*.json", "capability_data/suitability/*.json", "capability_data/models/*.json", "capability_data/chains/*.json", "capability_data/targets/*.json", "capability_data/readouts/*.json", "capability_data/papers/*.json", "capability_data/software/*.json", "capability_data/search/*.json", "capability_data/*.sqlite3"]
-
+# STEP tests import fixtures from sibling test modules. Keep the same pytest
+# root and import behavior when this repository is nested in another checkout.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Let the installed-package CI import the example adapters without adding the
+# checkout root to sys.path and shadowing the installed navifield package.
+pythonpath = ["examples"]
+addopts = ["--import-mode=prepend"]
+
+[tool.setuptools.data-files]
+"share/navifield" = ["AGENT.md", "THIRD_PARTY_NOTICES.md", "LICENSE", "NOTICE"]
+"share/navifield/docs" = ["docs/*.md"]
+"share/navifield/tools" = ["tools/install_codex_review.py", "tools/cfd-workspace.md", "tools/bind_astra_mesh.py"]
+"share/navifield/skills/navifield-cfd" = ["skills/navifield-cfd/SKILL.md"]
+"share/navifield/skills/navifield-cfd/agents" = ["skills/navifield-cfd/agents/openai.yaml"]
+"share/navifield/skills/navifield-cfd/scripts" = ["skills/navifield-cfd/scripts/nf.py"]
+
+[tool.setuptools.package-data]
+navifield = ["live_monitor.html", "templates/**/*", "capability_data/*.json", "capability_data/*.txt", "capability_data/features/*.json", "capability_data/suitability/*.json", "capability_data/models/*.json", "capability_data/chains/*.json", "capability_data/targets/*.json", "capability_data/readouts/*.json", "capability_data/papers/*.json", "capability_data/software/*.json", "capability_data/search/*.json", "capability_data/selection_leads/*.json", "capability_data/*.sqlite3"]

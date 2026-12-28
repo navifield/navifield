@@ -3,6 +3,8 @@
 from pathlib import Path
 import sys
 
+from benchmark import PROBE_POSITIONS
+
 case_dir = Path(sys.argv[1])
 case_dir.mkdir(parents=True, exist_ok=False)
 # Unit square, lid speed 1 m/s and nu=0.001 m²/s give Re=1000.
@@ -91,47 +93,8 @@ SIMPLE { nNonOrthogonalCorrectors 0; pRefCell 0; pRefValue 0; residualControl { 
 relaxationFactors { fields { p 0.3; } equations { U 0.7; } }
 """,
 )
-vertical_positions = [
-    0.9766,
-    0.9688,
-    0.9609,
-    0.9531,
-    0.8516,
-    0.7344,
-    0.6172,
-    0.5,
-    0.4531,
-    0.2813,
-    0.1719,
-    0.1016,
-    0.0703,
-    0.0625,
-    0.0547,
-]
-horizontal_positions = [
-    0.9688,
-    0.9609,
-    0.9531,
-    0.9453,
-    0.9063,
-    0.8594,
-    0.8047,
-    0.5,
-    0.2344,
-    0.2266,
-    0.1563,
-    0.0938,
-    0.0781,
-    0.0703,
-    0.0625,
-]
-probe_positions = "\n".join(
-    [f"(0.5 {vertical_position} 0.005)" for vertical_position in vertical_positions]
-    + [
-        f"({horizontal_position} 0.5 0.005)"
-        for horizontal_position in horizontal_positions
-    ]
-)
+probe_positions = "\n".join(f"({x} {y} {z})" for x, y, z in PROBE_POSITIONS)
+# Follow actual field writes, including the final write when SIMPLE converges early.
 write_file(
     "system/controlDict",
     foam_header("dictionary", "controlDict")
@@ -140,7 +103,7 @@ startFrom startTime; startTime 0; stopAt endTime; endTime 6000; deltaT 1;
 writeControl timeStep; writeInterval 500; purgeWrite 0; writeFormat ascii; writePrecision 12;
 runTimeModifiable false;
 functions {{ cavityProbes {{ type probes; libs (sampling); fields (U); interpolationScheme cellPoint;
- writeControl timeStep; writeInterval 50; probeLocations (\n{probe_positions}\n); }} }}
+ writeControl writeTime; writeInterval 1; probeLocations (\n{probe_positions}\n); }} }}
 """,
 )
 print(case_dir)

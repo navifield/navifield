@@ -4,6 +4,8 @@
 
 [Real-case trial of the CFD post-processing skill](skill-trial/README.md) covers the computational domain, mesh, cross-sections, 3D wake views, wind tunnel comparison and the compatibility issue found during the run.
 
+Want to compare pressure on your wing with tunnel measurements? [Draft a local inquiry](../../../docs/feedback.md) or [share your target publicly](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml).
+
 ![Tracers moving along steady streamlines near the outer wing and wingtip of the JAXA half-model](wingtip-preview.gif)
 
 [Play or download the tracer video · 8 s, 1.29 MB](wingtip-tracers.mp4?raw=1)

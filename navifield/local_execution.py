@@ -16,6 +16,7 @@ from . import project
 from .backends import native_step, _Cancelled
 from .foam_readers import parse_checkmesh
 from .native_sequence import run_sequence
+from .run_sources import field_baseline, retain_velocity, velocity_inventory
 from .toolchains import resolve_tool, build_environment
 
 
@@ -97,6 +98,19 @@ def _latest(root, run):
 from .monitor_evaluation import _monitors
 
 
+def _serial_foam_case(executable, argv, case):
+    if executable.stem.lower() != 'simplefoam' or '-parallel' in argv:
+        return None
+    if '-case' not in argv:
+        return case
+    index = argv.index('-case') + 1
+    if index < len(argv):
+        destination = (case / argv[index]).resolve()
+        if destination.is_relative_to(case) and destination.is_dir():
+            return destination
+    return None
+
+
 def run_status(root, run_id, request=None):
     try:
         root = Path(root).resolve(); run = project.read_run(root, run_id)
@@ -117,6 +131,10 @@ def run_status(root, run_id, request=None):
                          resume_status='confirmed' if run.get('resume_confirmed') else 'requested_not_confirmed')
         state['findings'] = run.get('findings', []); state['artifacts'] = run.get('artifacts', [])
         state['monitors'] = _monitors(root, (run.get('execution_request') or {}).get('monitors', [])); state['residuals_path'] = run.get('residuals_path')
+        if state['state'] == 'completed':
+            state['velocity_outputs'] = velocity_inventory(root, run_id)
+        if run.get('field_retention_issue'):
+            state['field_retention_issue'] = run['field_retention_issue']
         state['log_tail'] = []
         if state.get('log_path'):
             path = project.resolve_path(root, state['log_path'])
@@ -156,9 +174,18 @@ def execute_run(root, request):
         with _case_writer(root, case):
             _snapshot_inputs(root, run)
             project.save_run(root, run)
+            foam_case = _serial_foam_case(executable, spec['argv'], case)
+            baseline = field_baseline(foam_case) if foam_case is not None else None
             with log.open('w', encoding='utf-8') as output:
                 steps, findings, code = run_sequence(case, env, [('execute', executable, spec['argv'], env)], output,
                     native_step=launch, parse_checkmesh=parse_checkmesh, cancelled_error=_Cancelled, root=root, on_started=on_started)
+            if foam_case is not None and code == 0:
+                try:
+                    archived = retain_velocity(foam_case, baseline, context=(root, run['run_id']))
+                    if not archived:
+                        raise ValueError('No new complete velocity field on a static mesh.')
+                except (OSError, ValueError) as error:
+                    run['field_retention_issue'] = str(error)
             snapshot_tables(root, run)
             project.save_run(root, run)
         state.update(steps=steps, exit_code=code, state='completed' if code == 0 else 'failed', finished_at=project._now())

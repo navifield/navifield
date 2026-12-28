@@ -242,6 +242,8 @@ def build(source=DATA, destination=DATABASE):
             load_software(db, source)
             from .capability_search import load_terms
             load_terms(db, source)
+            from .selection_leads import load_leads
+            load_leads(db, source)
         db.close()
     except Exception:
         if 'db' in locals(): db.close()
@@ -401,7 +403,7 @@ def bind_findings(gap_list, findings):
 
 
 def analyze(req, database=DATABASE, findings=None):
-    from . import chain_intake, paper_cases, strip_control
+    from . import chain_intake, paper_cases, selection_leads, strip_control
     goals = req.get('goals', [])
     known = req.get('known_quantities', [])
     if not isinstance(goals, list) or not isinstance(known, list) or any(not _token(x) for x in goals + known):
@@ -433,6 +435,7 @@ def analyze(req, database=DATABASE, findings=None):
     strip = strip_control.review(req)
     with closing(connect(database)) as db:
         plans = chain_intake.discover(db, req, req.get('solver'), req.get('version'), strip_review=strip)
+        leads = selection_leads.for_request(db, req)
         paper_reproductions = paper_cases.route_reproductions(db, plans)
         paper_text = '\n'.join(str(req.get(key, '')) for key in ('original_request', 'description'))
         paper_reproductions.extend(paper_cases.explicit_reproduction_records(
@@ -549,12 +552,12 @@ def analyze(req, database=DATABASE, findings=None):
         for item in plan['required_inputs']:
             gap('required_input', item['key'], question=item['meaning'], scope=plan['chain'], version=plan['version'])
         gap('integration_unverified', plan['chain'], scope=plan['chain'], version=plan['version'])
-    if not plans and not goals and not transfers and not paper_reproductions and strip is None and req.get('original_request'):
+    if not leads and not plans and not goals and not transfers and not paper_reproductions and strip is None and req.get('original_request'):
         gap('condition_unconfirmed', 'unspecified_engineering_output',
             question='Specify the physical mechanism and the target observable before researching candidates.')
     annotations = bind_findings(list(gaps.values()), findings)
     if not steps and not plans:
-        coverage = 'partial' if paper_reproductions else 'no_match'
+        coverage = 'partial' if paper_reproductions or leads else 'no_match'
     else:
         coverage = 'partial' if gaps else 'full_coverage'
     result = {'status': 'needs_review', 'coverage': coverage, 'capabilities': list(steps.values()),
@@ -571,6 +574,8 @@ def analyze(req, database=DATABASE, findings=None):
         result['strip_control'] = strip
     if paper_reproductions:
         result['paper_reproductions'] = paper_reproductions
+    if leads or coverage == 'no_match':
+        result.update(selection_leads.guidance(leads))
     if research_disabled:
         result["research_dispatch_disabled"] = True
     return result
@@ -640,6 +645,9 @@ def brief(analysis):
             'gaps': [{k: g[k] for k in ('id', 'kind', 'quantity', 'action')} for g in analysis['gaps'] if g['action'] != 'ask_user'],
             'research_findings': findings, 'sources': sources,
             'engineering_plans': chain_intake.compact(analysis.get('engineering_plans', []))}
+    if 'selection_guidance' in analysis:
+        result['selection_guidance'] = analysis['selection_guidance']
+        result['selection_leads'] = analysis['selection_leads']
     if 'pressure_readback' in analysis:
         result['pressure_readback'] = analysis['pressure_readback']
         result['user_inputs'].extend(analysis['pressure_readback'].get('missing', ()))

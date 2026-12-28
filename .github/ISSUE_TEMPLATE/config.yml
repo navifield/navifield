@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 本地咨询草稿 / Draft a local inquiry
+    url: https://github.com/navifield/navifield/blob/main/docs/feedback.md
+    about: 涉及私密课题？先在本地准备摘要。Prepare a confidential summary locally.

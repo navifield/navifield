@@ -1,0 +1,230 @@
+[
+  {
+    "id": "laser_melt_pool_vof",
+    "outside_scope": ["蒸气羽流夹带固体粉粒", "蒸气卷走未熔粉粒", "vapour entrainment of solid powder", "vapor entrainment of solid powder"],
+    "solver": "laserbeamFoam",
+    "solver_id": "laserbeamfoam",
+    "version": "V3.0",
+    "conditions": {
+      "compressibility": ["incompressible", "不可压缩"],
+      "flow_phase": ["two_phase", "two-phase", "metal_gas", "gas_metal", "liquid_gas", "gas_liquid", "两相", "气液两相"],
+      "ejection_mechanism": ["liquid_jet", "liquid_spatter", "melt_ejection", "liquid_metal_ejection", "液态射流", "熔滴飞溅"]
+    },
+    "terms": [
+      [
+        "激光",
+        "粉床熔融",
+        "粉床熔化",
+        "laser",
+        "lpbf",
+        "l-pbf"
+      ],
+      [
+        "熔池",
+        "金属打印",
+        "金属增材",
+        "粉床",
+        "飞溅",
+        "回溅",
+        "熔滴",
+        "melt pool",
+        "melt-pool",
+        "meltpool",
+        "spatter",
+        "powder bed",
+        "powder-bed"
+      ]
+    ],
+    "targets": [
+      "back_spatter_onset_time",
+      "reported_back_spatter_free_window_duration"
+    ],
+    "scope": "液态金属熔池及后向射流的候选。不可压缩金属与气体的 VOF 模型包含激光光线追踪、熔化凝固、表面张力梯度和经验反冲压力。已保存的金属体积分数、速度、温度和液相分数可用于识别液态金属自由表面及其运动。",
+    "limitations": [
+      "LPBF_small 教程用 DEM 生成初始粉床，再计算熔化，明确忽略蒸气羽流对固体粉粒的夹带。若问题只写“粉末飞溅”，需先区分未熔粉粒、连在熔池上的液态射流和已脱离的熔滴。",
+      "识别首次后向飞溅需定义事件及扫描方向，用同一时钟上的前后帧给出时间界限，并核查网格、帧间隔、功率与光束位置历程及实验影像。",
+      "模型用反冲压力近似汽化效应，忽略汽化产生的显式体积膨胀。"
+    ],
+    "sources": [
+      {
+        "title": "laserbeamFoam V3.0 模型与算法",
+        "url": "https://github.com/laserbeamfoam/LaserbeamFoam/blob/f42e08a0bfc1749675beadcf7c6a90334d7aa9f8/README.md",
+        "locator": "Overview / laserbeamFoam；Algorithm；License"
+      },
+      {
+        "title": "LPBF_small 粉床熔化教程",
+        "url": "https://github.com/laserbeamfoam/LaserbeamFoam/blob/f42e08a0bfc1749675beadcf7c6a90334d7aa9f8/tutorials/laserbeamFoam/LPBF_small/README.md",
+        "locator": "Modelling Approach，DEM 铺粉、单向耦合与羽流夹带假设"
+      },
+      {
+        "title": "V3.0 场变量定义",
+        "url": "https://github.com/laserbeamfoam/LaserbeamFoam/blob/f42e08a0bfc1749675beadcf7c6a90334d7aa9f8/applications/solvers/laserbeamFoam/createFields.H",
+        "locator": "U、alpha1/alpha2、T、epsilon1 的定义"
+      }
+    ]
+  },
+  {
+    "id": "high_lift_wmles_surface_pressure",
+    "outside_scope": ["超声速", "高超声速", "supersonic", "hypersonic", "blast wave", "激波主导"],
+    "solver": "OpenCFD OpenFOAM pimpleFoam + libWallModelledLES",
+    "solver_id": "openfoam_opencfd",
+    "version": "v2312",
+    "conditions": {
+      "geometry": ["wing", "airfoil", "aerofoil", "aircraft", "high_lift_wing", "high_lift_aircraft", "multi_element_wing", "multi_element_airfoil", "high_lift_configuration", "landing_configuration", "jsm_landing", "机翼", "翼型", "高升力飞机", "增升构型", "着陆构型"],
+      "compressibility": ["incompressible", "不可压缩"],
+      "flow_phase": ["single_phase", "single-phase", "单相"]
+    },
+    "terms": [
+      [
+        "高升力",
+        "增升",
+        "着陆构型",
+        "缝翼",
+        "襟翼",
+        "机翼",
+        "翼型",
+        "high lift",
+        "high-lift",
+        "landing configuration",
+        "slat",
+        "flap",
+        "wing",
+        "airfoil",
+        "aerofoil"
+      ],
+      [
+        "壁面建模大涡",
+        "壁模大涡",
+        "壁面模型大涡",
+        "wmles",
+        "wall-modelled les",
+        "wall-modeled les",
+        "翼面压力",
+        "表面压力",
+        "表面压强",
+        "压力系数",
+        "压强系数",
+        "风压系数",
+        "surface pressure",
+        "pressure coefficient",
+        "pressure distribution",
+        "cp",
+        "c_p"
+      ]
+    ],
+    "targets": [
+      "surface_pressure_coefficient"
+    ],
+    "scope": "高升力机翼或多翼面着陆构型的低马赫外流候选。pimpleFoam 可求瞬态不可压缩湍流，libWallModelledLES 提供平衡壁面应力模型。给定一致的参考压力和自由来流条件，同版 pressure 功能对象可从壁面压力得到静压系数，供剖面或测压孔对照。",
+    "limitations": [
+      "评估缝翼、襟翼等局部加速区域的可压缩性。自由来流马赫数低，仍可能出现不可压缩近似精度不足的局部区域。",
+      "新求解需配置几何、网格、时间步、壁面模型匹配高度及外层亚格子闭合，并检验所需分辨率和统计时间。",
+      "已有计算场或测压表可先读回。剖面对比需核对攻角、雷诺数、压力基准、测站和测孔位置，以及采样或平均方式。"
+    ],
+    "sources": [
+      {
+        "title": "OpenCFD v2312 湍流社区模型发布说明",
+        "url": "https://www.openfoam.com/news/main-news/openfoam-v2312/solvers-and-physics",
+        "locator": "turbulence-community / wall-modelled LES"
+      },
+      {
+        "title": "OpenCFD v2312 的 pimpleFoam",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2312/applications/solvers/incompressible/pimpleFoam/pimpleFoam.C",
+        "locator": "Description；Fields / p、U"
+      },
+      {
+        "title": "libWallModelledLES 平衡壁面应力模型",
+        "url": "https://raw.githubusercontent.com/timofeymukha/libWallModelledLES/a1e50e1f49338db091aa1533c84fd6b02fc74399/wallModels/EquilibriumODEWallModelFvPatchScalarField.H",
+        "locator": "EquilibriumODEWallModel 类说明，壁面至匹配高度的总剪应力假设"
+      },
+      {
+        "title": "OpenCFD v2312 静压系数读回",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/blob/OpenFOAM-v2312/src/functionObjects/field/pressure/pressure.H",
+        "locator": "pressure 类说明，staticCoeff、运动学压力、参考压力及自由来流条件"
+      },
+      {
+        "title": "高升力外流 WMLES 的局部马赫数与表面压力验证",
+        "url": "https://doi.org/10.1017/flo.2021.17",
+        "locator": "§2 Numerical methods；近最大升力条件的缝翼压力讨论。该文采用其他求解器。"
+      }
+    ]
+  },
+  {
+    "id": "smooth_pipe_dns",
+    "outside_scope": ["矩形管", "方形管", "粗糙壁", "多相流", "两相流", "可压缩流", "rectangular duct", "square duct", "rough pipe", "rough wall", "multiphase", "two phase", "compressible pipe"],
+    "solver": "Openpipeflow",
+    "solver_id": "openpipeflow",
+    "version": "1.22",
+    "conditions": {
+      "geometry": ["circular_pipe", "round_pipe", "straight_circular_pipe", "smooth_circular_pipe", "smooth_round_pipe", "smooth_pipe", "圆管", "直圆管", "光滑圆管"],
+      "compressibility": ["incompressible", "不可压缩"],
+      "flow_phase": ["single_phase", "single-phase", "单相"],
+      "axial_boundary": ["periodic", "streamwise_periodic", "轴向周期", "周期"]
+    },
+    "terms": [
+      [
+        "光滑圆管",
+        "光滑管",
+        "圆管",
+        "圆形直管",
+        "圆形管道",
+        "圆截面管",
+        "smooth pipe",
+        "smooth-wall pipe",
+        "smooth-walled pipe",
+        "circular pipe",
+        "straight pipe",
+        "pipe flow",
+        "pipe turbulence"
+      ],
+      [
+        "湍流",
+        "紊流",
+        "直接数值模拟",
+        "直接模拟",
+        "摩阻系数",
+        "摩擦因子",
+        "摩擦系数",
+        "速度剖面",
+        "dns",
+        "turbulent",
+        "direct numerical simulation",
+        "darcy",
+        "friction factor",
+        "velocity profile",
+        "turbulence"
+      ]
+    ],
+    "targets": [
+      "darcy_friction_factor",
+      "mean_axial_velocity_profile"
+    ],
+    "scope": "用于光滑直圆管中不可压缩流动的直接数值模拟，可设置恒流量、轴向周期和无滑移壁面。程序输出速度状态及摩擦速度时序，可用同一统计窗的壁面剪应力和截面平均速度求 Darcy 摩阻系数，由轴向速度得到壁面单位均速剖面。",
+    "limitations": [
+      "先确认 Darcy 或 Fanning 定义，以及雷诺数采用管径与主体速度还是摩擦速度与半径。已有作者统计表时，可直接校核相同定义的量。",
+      "重新求解需另行确定周期长度、周向范围、谱截断、径向网格、发展与平均时长，并评估可用并行资源。软件家族的已发表高雷诺数算例不能证明目标工况的成本或精度。"
+    ],
+    "sources": [
+      {
+        "title": "Openpipeflow 官方源码发布",
+        "url": "https://openpipeflow.org/index.php?title=Download",
+        "locator": "Openpipeflow-1.22 源码包"
+      },
+      {
+        "title": "Openpipeflow 控制方程与无量纲化",
+        "url": "https://openpipeflow.org/index.php?title=Equations_and_parameters",
+        "locator": "固定流量、轴向周期长度、雷诺数定义和壁面无滑移条件"
+      },
+      {
+        "title": "Openpipeflow 输入输出手册",
+        "url": "https://openpipeflow.org/index.php?title=Getting_started",
+        "locator": "parameters；Output files / state*.cdf、vel_friction.dat"
+      },
+      {
+        "title": "Yao 等的圆管 DNS 与统计量",
+        "url": "https://doi.org/10.1017/jfm.2022.1013",
+        "locator": "§2、表 1，Openpipeflow 软件家族的独立算例；文中未标注 1.22 版。"
+      }
+    ]
+  }
+]

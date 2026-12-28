@@ -4,6 +4,8 @@
 
 这次用 **345.8 万单元**的真实 OpenFOAM 结果测试后处理 Skill。原版成功读入速度和压力，在第一张物理切面叠加二维流线时中断。调整案例侧的渲染设置后，沿用 Skill 的三维流线积分和截面绘图，得到以下 9 张图。[Skill PR #11](https://github.com/navifield/navifield/pull/11) · [实测源码版本](https://github.com/navifield/navifield/tree/7105032917607be14f3f80de72a1a8d45a8e80ad/skills/cfd-postprocessing)
 
+需要从已有流场提取特定切面或测线？可以先[准备本地咨询草稿](../../../../docs/feedback.zh-CN.md)，或[公开提交目标量](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml)。
+
 ![外翼速度流线与两个下游截面上的低总压区](figures/fig_composite_3d_upstream.png)
 
 | 图件 | 内容 |
