@@ -19,6 +19,6 @@ https://github.com/navifield/navifield/blob/main/AGENT.md
 
 无需 GitHub 账号即可试用。想在自己的 GitHub 账号下保留或修改项目？[Fork 一份](https://github.com/navifield/navifield/fork)。
 
-[使用指南](docs/quick-start.md) · [公开案例](examples/cli-v01/README.md)
+[使用指南](docs/quick-start.md) · [仿真出图规范](docs/figure-quality.md) · [公开案例](examples/cli-v01/README.md)
 
 [提交论文或仿真需求](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml) · [反馈 Bug](https://github.com/navifield/navifield/issues/new?template=bug-report.yml)
