@@ -2,6 +2,9 @@
 
 ## 未发布
 
+- 新增[可追溯样本导出](docs/sample-bundle.md)与[场代理建模](docs/field-surrogates.md)，支持按工况分组和模型重载。
+- 新增[CPU 试验设计与主动学习](docs/cpu-experiments.md)，可按预算生成训练集，用 POD + GP 预测规则网格上的物理场。见[数值示例与限制](docs/progress.md)。
+- 补充求解路线评估、物理量接口检查、网格和作业监测、按运行号复核证据等工具。见[英文进展摘要](docs/progress.en.md)。
 - 命令行遇到无效运行编号、缺失文件或非法项目路径时，输出一行 JSON 失败信息并返回 1，不再打印 Python 回溯。
 - 新增 `test` 可选依赖、pytest 配置和 Windows GitHub Actions 测试流程；参与开发说明改为用 `pytest` 运行全部测试，并补充英文版。
 - Windows 测试流程安装绘图依赖，并运行 `cfd-postprocessing` 技能的出图测试。

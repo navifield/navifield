@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-NaviField Open 免费提供通用仿真、网格优化、作业监控和工程复核工具。源码另提供可选的[场代理建模接口](docs/field-surrogates.md)，支持 PINN、FNO 和 PINO 训练。NaviField Pro 在此基础上提供企业专用求解器和专用模型。参见[安装与调用](docs/codex-review.md)。
+用 NaviField Open 查找开源求解器、复核仿真结果，再用这些结果训练代理模型。可先用 NumPy 在普通电脑上试试 [CPU 自动采样与 POD + GP](docs/cpu-experiments.md)，也可用 PyTorch 训练 [PINN、FNO 和 PINO](docs/field-surrogates.md)。
 
 <img src="docs/images/research-pixel-cover.webp" width="600" alt="像素画中的研究生在工作站观察仿真网格与流线，桌上放着晶格模型和研究笔记。">
 
@@ -24,4 +24,4 @@ https://github.com/navifield/navifield/blob/main/AGENT.md
 
 无需 GitHub 账号即可试用。想在自己的 GitHub 账号下保留或修改项目？[Fork 一份](https://github.com/navifield/navifield/fork)。
 
-[使用指南](docs/quick-start.md) · [公开案例](examples/cli-v01/README.md)
+[安装与调用](docs/codex-review.md) · [使用指南](docs/quick-start.md) · [公开案例](examples/cli-v01/README.md) · [最新进展与复现示例](docs/progress.md)

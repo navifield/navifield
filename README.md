@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-NaviField Open provides free tools for simulation, mesh automation, job monitoring and case review. The source tree also includes an optional [field surrogate API](docs/field-surrogates.md) for PINN, FNO and PINO training. NaviField Pro adds enterprise solvers and application-specific models. See [local setup](docs/codex-review.md).
+Use NaviField Open to find an open-source solver, check a run and build a surrogate from the results. Try [CPU sampling and POD + GP](docs/cpu-experiments.md) with NumPy, or train [PINN, FNO and PINO models](docs/field-surrogates.md) with PyTorch.
 
 <img src="docs/images/research-pixel-cover.webp" width="600" alt="Pixel art of a graduate researcher studying a simulation mesh and streamlines, with a crystal lattice model and research notes on the desk.">
 
@@ -25,4 +25,4 @@ What are you studying, and what would you like to calculate?<br>
 
 You can try NaviField Open without a GitHub account. Want your own GitHub copy to modify? [Fork the project](https://github.com/navifield/navifield/fork).
 
-[User guide](docs/quick-start.en.md) · [Browse examples](examples/cli-v01/README.en.md)
+[Local setup](docs/codex-review.md) · [User guide](docs/quick-start.en.md) · [Browse examples](examples/cli-v01/README.en.md) · [Development update and examples](docs/progress.en.md)
