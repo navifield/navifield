@@ -32,7 +32,9 @@ For example, the public cylindrical fin accepts a uniform side-film coefficient 
 
 ## Showing field results
 
-When the user wants to see a flow, temperature or stress field, or needs figures for a report or paper, follow [skills/cfd-postprocessing](skills/cfd-postprocessing/SKILL.md). Show the domain and mesh first, then cross-sections and streamlines chosen for a physical reason, then numbers checked against the reference. Look at every image before reporting it. Drawing figures from results that already exist only reads them, so it needs no new plan confirmation; a new or changed run does.
+For plots, field views and simulation reports, use the [figure guidelines](docs/figure-quality.en.md) or [简体中文规范](docs/figure-quality.md). Choose the figures that answer the question. Show where the feature occurs, explain it with sections or profiles and check numerical claims against the source data. Keep comparable views and scales aligned. Inspect each panel at its final size.
+
+For existing field data, follow [CFD post-processing](skills/cfd-postprocessing/SKILL.md) and its [checklist](skills/cfd-postprocessing/references/checklist.md). Drawing figures from existing results needs no new plan confirmation. A new or changed run still requires confirmation.
 
 ## Optional GitHub fork
 

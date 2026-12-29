@@ -20,6 +20,6 @@ or the quantity I want to predict]
 
 You can try NaviField Open without a GitHub account. Want your own GitHub copy to modify? [Fork the project](https://github.com/navifield/navifield/fork).
 
-[User guide](docs/quick-start.en.md) · [Browse examples](examples/cli-v01/README.en.md)
+[User guide](docs/quick-start.en.md) · [Figure guidelines](docs/figure-quality.en.md) · [Browse examples](examples/cli-v01/README.en.md)
 
 [Submit a paper or simulation request](https://github.com/navifield/navifield/issues/new?template=simulation-request.yml) · [Report a bug](https://github.com/navifield/navifield/issues/new?template=bug-report.yml)

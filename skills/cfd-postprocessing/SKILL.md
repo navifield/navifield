@@ -5,7 +5,7 @@ description: Publication-quality post-processing of CFD and other field-simulati
 
 # CFD / simulation post-processing to paper standard
 
-Good papers show results in a fixed order: first *what was computed* (domain, boundaries, mesh), then *the field* (planes chosen for a physical reason, streamlines that reveal the structure), then *the numbers* (profiles and integrals compared with a reference). A reader who skips the first step cannot trust the others, and a colourful picture of an unconverged or mislabelled field is worse than none. Follow that order every time, also for a "quick look": a quick look is the same figures at lower resolution, not different figures.
+Choose panels that answer the engineering question. For a field study, locate the feature on the domain and mesh, show the relevant sections, then quantify the effect with profiles or integrals. For a history or station comparison, go directly to section 6. Apply the [pre-publication checklist](references/checklist.md) to quick looks as well as final figures. Flag incomplete convergence and unavailable data.
 
 ## Workflow
 
@@ -28,7 +28,7 @@ Show the geometry as the reader needs to understand the setup:
 
 ### 3. Figure 2 — mesh
 
-- Overview of the mesh on a representative plane (edges visible), plus at least one close-up of the region where resolution matters (wall boundary layer, wake, shear layer, gap, refinement zone).
+- Show an overview with visible cell edges and a close-up where resolution matters. Match a lettered box to each detail. Preserve aspect ratio, show the local scale and disclose any omitted edges.
 - Caption: cell count, cell types, first-cell height or y+ range if a wall-bounded flow, and the mesh-independence evidence if any (or say it was not checked).
 
 ### 4. Field figures — representative cross-sections
@@ -41,7 +41,7 @@ Choose planes for a physical reason and state it in the caption. Typical choices
 
 Per plane, show velocity magnitude and pressure (and temperature or the quantity the user cares about), side by side with identical geometry framing. Rules:
 - **Colormaps**: sequential, perceptually uniform for magnitudes (`viridis`, `cividis`; `inferno` for temperature); diverging centred on a meaningful zero for signed quantities (`RdBu_r`/`coolwarm` for gauge pressure or Cp, a velocity component, vorticity). Never `jet`/`rainbow`: they invent boundaries that are not in the data.
-- **Colour limits** fixed and shared across panels that will be compared: the same quantity on planes of the same orientation, or the same plane in different cases. Do not force one range on a wing section and a wake plane: a −3 suction peak on the section turns the whole wake plane white. Diverging maps are centred on 0. Default to the full data range, because the extremes are usually the physics (stagnation Cp = 1, suction peak, hot spot). Clip only when the extremes occupy so few points that they wash out everything else (a slat suction peak, a singular corner): then use the 0.5–99.5 percentiles, put extend arrows on the colour bar and say so in the caption. The script applies exactly this rule.
+- **Colour limits.** Match the quantity, units, reference and viewing window before sharing a scale. Start with the full range. If rare extremes obscure the feature, show a separate detail or disclose the clipping bounds, percentiles and overflow directions. Record the actual extrema. Check the final scale against the source data and the options used, especially after a custom `--clip`.
 - **Non-dimensionalise**: x/L, U/U_ref, Cp = (p − p_ref)/(½ρU_ref²), θ = (T − T_ref)/ΔT. Label colour bars with symbol and unit, e.g. `|U|/U∞ (–)` or `p (Pa)`.
 - Overlay geometry (solid bodies in grey) and a few contour lines on top of the colour field when gradients matter.
 - Equal aspect ratio. **Crop to the physics**: a section through a body is framed around the body's cut (about 0.6 body sizes upstream, 1.6 downstream to show the wake, 0.8 to the sides); a cross-flow wake plane is framed around where the flow differs from the free stream. A full 50D domain, or a 3-chord wing in a 30-chord box, shows nothing.
@@ -59,10 +59,10 @@ Streamlines show topology (separation, recirculation, vortices, jets); they are 
 ### 5b. 3D views of external flows (aircraft, cars, wheels, wings, buildings)
 
 The 3D figure is the one readers remember, and the one most often done badly: a grey half-body with a dozen lines and two opaque rectangles. Good aerodynamics papers and workshop reports (high-lift, vehicle and wind-energy CFD) build it from the same elements:
-- **The whole body, coloured by surface Cp.** Mirror a half model about its symmetry plane; a half aircraft looks broken. A patch named `sym*` is found automatically; a file without patch names (a bare `.vtu`) needs `--mirror y`. Use a diverging map centred on 0 so suction (blue) and stagnation (red) read at once, with smooth shading and some specular light so the shape reads.
+- **Geometry and pressure.** Keep enough geometry visible to orient the reader. Only label the surface as Cp when the wall pressure and reference scales support it. Otherwise use neutral geometry or name the actual displayed field. Verify the symmetry plane and any component sign changes before mirroring. Label mirrored parts.
 - **Many streamlines, draped over the body**, not a few rakes. Seed just upstream of area-weighted points on every component (share seeds equally between patches, so slats, flaps and nacelles get lines too, not just the fuselage), and integrate forward. The lines then hug each surface, show suction peaks as fast colours and roll into the tip vortices. Seeds across the inlet of a large domain mostly miss the body.
 - **Vortex cores**: seed small discs at the vortex cores found on the first wake plane (local maxima of streamwise vorticity) and integrate both ways, so the tip and flap-edge vortices appear as twisted ropes. Add a Q-criterion iso-surface, translucent, as the vortex skeleton (level about 10% of the strong-vortex Q; ignore slow near-wall flow when picking it).
-- **Wake planes normal to the flow**, starting just behind the trailing edge of the outer (widest) part of the body, not behind the fuselage tail. Colour by Cp0 (paper style) or streamwise vorticity (showcase style), with opacity fading to zero where the flow equals the free stream: no stair-step cut-outs, no opaque rectangles hiding the body.
+- **Wake planes.** Place sections normal to the flow downstream of the relevant trailing edge. Record the section positions, variable, scale and opacity. Check that foreground planes leave the body visible. For each isosurface record the extraction variable and threshold separately from its colouring field and units.
 - **Frame the body, not the domain.** Clip streamlines to a box from just ahead of the body to the last wake plane; aim the camera at the body and the planes; 3/4 views from above-behind (the wake) and above-front (the suction side).
 - **Two styles**: a white "paper" figure for the article, and a dark-gradient "showcase" figure (posters, talks, the cover image) with the vortex surfaces. Both carry the same colour bars with symbols. VTK fonts lack Greek letters and `|`, so write titles in ASCII (speed / U, vorticity_x L/U).
 - Show the same wake planes as 2D figures (Cp0 and vorticity side by side, with secondary-flow streamlines) for the quantitative detail.
@@ -70,12 +70,14 @@ The 3D figure is the one readers remember, and the one most often done badly: a 
 ### 6. Quantitative figures
 
 - Profiles along lines at the same stations as the planes, plotted against reference data (experiment as markers, other simulations as lines), with the reference cited in the caption.
-- Integral quantities with units (pressure drop, drag/lift coefficients, Nusselt number, mass-flow balance in − out). A mass imbalance above ~0.1% of the inlet flow or an energy-balance error deserves a sentence.
-- Line plots: vector output (PDF/SVG), axes with symbols and units, no chart junk.
+- Report integral quantities with units, sign conventions and any imbalance. Use the case's acceptance criteria and state any missing checks.
+- Use lines for continuous profiles and markers for discrete measurements. Preserve gaps, peaks and sign changes. Label time, iteration, phase or spatial position explicitly. State the sample count and the definition of any error bars or interval.
+- Start bars at zero, group by case and label the difference direction and denominator. Use distinct markers or hatching for greyscale. Keep station IDs traceable to the underlying table.
+- Prefer vector output for line and bar charts. Check labels and units at final publication width.
 
 ### 7. Self-check before reporting
 
-Open and look at every image you produced (use the Read tool on the PNG). Then confirm against `references/checklist.md`. Typical failures to catch: empty or all-one-colour slices (wrong plane position or wrong field association), colour bar without units, streamlines all bunched in one corner, labels overlapping, geometry missing, a plane placed outside the body of interest.
+Inspect every panel at reading size and apply `references/checklist.md`. Verify at least one representative value and the extrema against the original data. Check the formula behind each pressure label. In particular, when `cp0` is computed as total pressure minus reference static pressure divided by dynamic pressure, label it as a total-pressure coefficient. A loss requires an upstream and downstream comparison. Correct inconsistent generated labels before delivery.
 
 Report to the user: each figure with a one-line caption (what, where, which time, colour range), the reference scales used, and anything that looked wrong.
 
